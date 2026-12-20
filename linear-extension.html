@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From nonlinear to linear Sobolev W¹,¹-extensions on bounded Euclidean domains · Tapio Rajala</title>
+<meta name="description" content="Proposed proof, verification incomplete. If every W¹,¹ function on a bounded Euclidean domain has a Sobolev extension, can one choose the extensions linearly?">
+<link rel="canonical" href="https://tmrajala.github.io/ai-mathematics/linear-extension.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "From nonlinear to linear Sobolev W¹,¹-extensions on bounded Euclidean domains",
+  "description": "Unverified proof candidate. If every W¹,¹ function on a bounded Euclidean domain has a Sobolev extension, can one choose the extensions linearly?",
+  "dateCreated": "2026-12-19",
+  "dateModified": "2026-12-20",
+  "version": "0.1",
+  "url": "https://tmrajala.github.io/ai-mathematics/linear-extension.html",
+  "editor": {
+    "@type": "Person",
+    "name": "Tapio Rajala"
+  },
+  "keywords": [
+    "Euclidean domains",
+    "Multicut",
+    "BV functions"
+  ],
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://tmrajala.github.io/ai-mathematics/linear-extension.pdf",
+      "encodingFormat": "application/pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://tmrajala.github.io/ai-mathematics/linear-extension.tex",
+      "encodingFormat": "application/x-tex"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header><a href="index.html" class="brand">Tapio Rajala</a>
+<nav aria-label="Main"><a href="index.html#notes">Research notes</a><a href="index.html#about">About</a><a href="https://github.com/tmrajala/ai-mathematics">GitHub ↗</a>
+</nav>
+</header>
+<main>
+<article class="paper">
+<a href="index.html#notes">← All notes</a>
+<div class="kicker">Note 01 &nbsp; / &nbsp; v0.1 &nbsp; / &nbsp; 20 Dec 2026</div>
+<h1>From nonlinear to linear Sobolev W¹,¹-extensions on bounded Euclidean domains</h1><span class="status">Verification incomplete</span>
+<p>If every W¹,¹ function on a bounded Euclidean domain has a Sobolev extension, can one choose the extensions linearly?</p>
+<div class="buttons"><a class="main" href="linear-extension.pdf">Read PDF · 47 pages</a><a href="linear-extension.tex" download>Download LaTeX</a><a href="https://github.com/tmrajala/ai-mathematics/issues/new?title=Note+01+%28v0.1%29+%E2%80%94+&amp;body=From+nonlinear+to+linear+Sobolev+W%C2%B9%2C%C2%B9-extensions+on+bounded+Euclidean+domains%0A%0APage%2C+lemma+or+equation%3A+%0A%0AQuestion+or+possible+gap%3A+%0A%0ASuggested+correction+or+reference+%28optional%29%3A+">Report a gap ↗</a>
+</div>
+<!-- Add context and questions here, using <h2> for headings and <p> for paragraphs. -->
+<h2>Proposed result and comments</h2>
+<p>Let Ω be a bounded domain in ℝⁿ, n ≥ 2. Suppose the restriction map from W¹,¹(ℝⁿ) to W¹,¹(Ω) is surjective. The proposed conclusion is that this restriction admits a bounded linear right inverse T.</p>
+<div class="formula">T : W¹,¹(Ω) → W¹,¹(ℝⁿ), &nbsp; (Tu)|<sub>Ω</sub> = u</div>
+<p>For background, see <a href="https://doi.org/10.1016/j.jfa.2022.109665">García-Bravo and Rajala, <em>J. Funct. Anal.</em> 283 (2022), no. 10, 109665</a>. <a href="https://doi.org/10.4171/JEMS/1820">Koskela, Rajala and Zhang</a> proved linearity for bounded simply connected planar domains (<em>J. Eur. Math. Soc.</em>, online first, 2026). I suspect that their argument can be adapted fairly directly to the general planar case.</p>
+<p>The proposed proof has two steps. First, we solve an analogous problem on a finite grid. As we refine the grid, we obtain a bounded linear operator from W¹,¹(Ω) to BV(ℝⁿ). Second, we modify the extension outside Ω to remove the variation concentrated on the boundary and then smooth it in the exterior.</p>
+<p>This second step is related to the <a href="nonlinear-extension.html">extension problem for closed BV-extension sets in PI spaces</a>. Since the boundary of Ω has Lebesgue measure zero, any two Sobolev extensions of the same function agree almost everywhere on the closure of Ω. This gives a canonical linear way to pass from Ω to its closure. A linear version of the closed-set result would offer another route if we could also construct a bounded linear extension for <em>all</em> BV functions on the closure. The grid argument here only takes Sobolev functions as inputs.</p>
+<p>I am also exploring an alternative construction that may be easier to adapt to PI spaces. The idea is to average the input function over the Whitney cubes of Ω and use the grid operator to assign values to the Whitney cubes outside the closure of Ω. The challenge is to control the changes as the cubes get smaller, so that no variation accumulates on the boundary.</p>
+<h2>Guide to the proof</h2>
+<ol>
+<li><a href="linear-extension.pdf#page=4">A linear rule on a grid · p. 4</a><br>Turn a fractional multicut into a cut with controlled size. Use separation of convex sets to choose an averaging rule that works for every assignment of terminal data.</li>
+<li><a href="linear-extension.pdf#page=19">The limit on the domain · p. 19</a><br>Use individual Sobolev extensions to bound the costs of comparison arrays. A common subsequence of linear maps gives a BV-valued extension on Sobolev inputs.</li>
+<li><a href="linear-extension.pdf#page=24">Approach the boundary from inside · p. 24</a><br>Estimate how much time curves starting on compact pieces of Lipschitz graphs spend in each region. Shorten the curves so that the estimates can be summed over all pieces.</li>
+<li><a href="linear-extension.pdf#page=35">Cancel the boundary derivative · p. 35</a><br>Compare interior averages with exterior traces. Lift finite step functions to exterior corrections, sum them and smooth the exterior.</li>
+</ol>
+<h2>Provenance and status</h2>
+<p>Tapio Rajala directed the investigation and prompted OpenAI ChatGPT 6.3 Astra. The model proposed substantial parts of the proof and drafted the manuscript. Human verification is incomplete. The draft includes extra detail to make it easier to check each step. Treat this as a proposed argument that may contain errors.</p>
+<p><a href="https://github.com/tmrajala/ai-mathematics/commits/main/linear-extension.tex">Revision history</a> · <a href="https://github.com/tmrajala/ai-mathematics/issues">Open discussions and corrections</a></p>
+<h2>Related note</h2>
+<p><a href="nonlinear-extension.html">Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</a></p>
+</article>
+</main>
+<footer><span>Tapio Rajala · Mathematical research notes</span><a href="https://github.com/tmrajala/ai-mathematics/issues">Questions &amp; corrections ↗</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1055 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{154D59}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Nonlinear Sobolev W\textonesuperior,\textonesuperior-extension from closed BV-extension sets in PI spaces}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\(W^{1,1}\)-extension from closed \(BV\)-extension sets}
+\fancyhead[R]{\small Verification draft\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\W}{W^{1,1}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\mass}{\mathbf M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bd}{\partial}
+\newcommand{\res}{\mathbin{\llcorner}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\less}{\lesssim_{\Om}}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{spt}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\intr}{int}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+
+\newcommand{\sig}{\sigma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\edges}{\mathcal E}
+\newcommand{\avQ}[2]{\langle #1\rangle_{#2}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\lipa}{\operatorname{lip}_{\mathrm a}}
+\newcommand{\bs}{\operatorname{Lip}_{\mathrm{bs}}}
+\DeclareMathOperator{\spt}{spt}
+\DeclareMathOperator{\lip}{lip}
+\setcounter{tocdepth}{2}\hypersetup{bookmarksdepth=2}
+\setcounter{secnumdepth}{2}
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\sffamily\color{ink} VERIFICATION DRAFT \quad / \quad 20 DECEMBER 2026}
+\par\bigskip
+{\noindent\huge\bfseries Nonlinear Sobolev \(W^{1,1}\)-extension\\[3pt] from closed \(BV\)-extension sets\\[3pt] in PI spaces\par}
+\bigskip
+\noindent{\color{ink}\rule{\linewidth}{0.8pt}}
+
+\begin{abstract}
+Let \(E\) be closed in a complete doubling space supporting a
+weak \((1,1)\)-Poincar\'e inequality. We present a proof candidate
+for passing from individual \(BV\) extensions to individual
+\(W^{1,1}\) extensions. We construct a Lipschitz extension at a
+scale chosen separately for each Lipschitz input. We then prove
+approximation in the variation norm on \(E\) and extend a summable
+series of differences. The argument allows unbounded sets, including
+sets with empty interior.
+\end{abstract}
+\section*{Question and proof strategy}
+Suppose every \(BV(E)\) function can be extended to \(BV(X)\)
+with a uniform norm bound. Can each Sobolev input be extended
+with an integrable weak upper gradient? A given \(BV\) extension
+can have singular variation. Smoothing it in the ambient space
+usually changes its values on \(E\).
+
+We use two extensions of a Lipschitz datum. A Lipschitz extension
+\(F\) fixes its values on the closed set. A \(BV\) extension \(V\)
+provides the norm bound. The proof estimates the cost of joining
+\(F\) to a Lipschitz approximation of \(V\) in a shrinking neighborhood
+of the support of the restricted measure. The global Lipschitz
+constant of \(F\) will disappear from the final estimate.
+
+\paragraph{Scope.}
+We impose the geometric hypotheses only on the ambient space.
+All functions are real valued. We use full norms and equality
+almost everywhere. The extension may depend nonlinearly on the
+input. Section 7 gives the Euclidean bound \(C_nM^{n+1}\) for
+an initial extension bound \(M\).
+
+\paragraph{Points for independent verification.}
+The density argument in Section 2 uses one ball for building
+cutoffs and sometimes a larger ball for measuring oscillation.
+Section 5 distinguishes convergence of the sizes of slopes from
+control of differences of functions. Both distinctions are
+essential to the proposed proof.
+
+\vfill
+\noindent{\color{ink}\rule{\linewidth}{0.5pt}}
+\par\smallskip
+{\small\noindent\textbf{Research note v0.1 \quad / \quad Human verification incomplete}\par
+\smallskip\noindent
+Tapio Rajala directed the investigation and prompted OpenAI ChatGPT 6.3 Astra,
+which proposed substantial parts of the arguments and drafted the text.
+The proofs
+may contain errors. Please consult the project page for updates
+and report gaps with a page or equation number.\par
+\smallskip\noindent
+\url{https://tmrajala.github.io/ai-mathematics/nonlinear-extension.html}\par}
+\clearpage
+{\small
+\makeatletter
+\renewcommand*\l@section[2]{\ifnum\c@tocdepth>\z@\addvspace{2pt}\@dottedtocline{1}{0pt}{2em}{#1}{#2}\fi}
+\makeatother
+\makeatletter\renewcommand*\l@subsection[2]{\@dottedtocline{2}{2em}{2.8em}{#1}{#2}}
+\makeatother\tableofcontents
+\par\bigskip
+\noindent\textcolor{ink}{\rule{\linewidth}{0.5pt}}
+\paragraph{Related results and scope.}
+For background on metric extension and perimeter see \cite{Caputo}.
+In \cite[Theorem 1.4]{CKLR} the implication holds for compact
+planar sets whose complement has finitely many components.
+Example 3.7 there shows why the ambient hypotheses matter.
+Theorem 1.5 of \cite{PlanarPI} concerns bounded planar domains
+supporting a weak \((1,1)\)-Poincar\'e inequality. Here \(E\)
+is closed and only \(X\) is assumed to support PI.
+The supplementary checks begin on p.~\pageref{noncheck}.
+
+\paragraph{Four estimates to check independently.}
+\begin{enumerate}
+\item In \eqref{twoballs} the zero set is supplied by the mass
+between the radii, while the extension cost depends on \(b(r)\).
+The proof at unit radius instead uses the full norm.
+\item In \eqref{agreementerror} equality holds on \(K\).
+Lemma~\ref{transition} is needed to estimate the integral over
+the larger set \(K_r\).
+\item In \eqref{restr} the right side involves the ambient pointwise
+slope. This is the slope detected by the chart differential.
+\item In Section 5.5 use the same convex coefficients on all
+pieces. The tail bound uses the scalar majorants and stays
+independent of the chart constants.
+\end{enumerate}
+\paragraph{Tracking the extension bound.}
+The cost of one Lipschitz extension in \eqref{lipbound} is bounded
+by \(C M/\theta\) times the input norm. The series in Section 6
+costs at most twice this. The role of the ambient geometry in the
+Euclidean exponent is isolated on p.~\pageref{euclid}.
+
+}
+\clearpage
+\section{Setting and statement}
+Let \((X,d,\mu)\) be complete, with a doubling Borel measure positive
+and finite on balls, supporting a weak \((1,1)\)-Poincar\'e inequality.
+Such a space is separable and proper. For closed \(E\subset X\) use the
+induced metric and \(m=\mu\res E\). We follow \cite{CKLR}, including
+the \(\infty\)-test-plan convention of Definition~2.5. We write
+\[
+ \|f\|_{BV(E)}=\|f\|_{L^1(m)}+|D_Ef|(E),\qquad
+ \|u\|_{\W(E)}=\|u\|_{L^1(m)}+\|g_u\|_{L^1(m)}
+\]
+with \(g_u\) the minimal weak upper gradient. Ambient variation is
+denoted by \(|DV|\). Restrictions are understood almost everywhere.
+The symbol \(\lesssim\) allows constants from the ambient doubling
+and Poincar\'e data.
+
+The following addresses the PI part of \cite[Question 1.3]{CKLR}.
+\begin{thm}[Individual extensions]
+\label{pimain}
+Suppose every \(f\in BV(E)\) has an extension \(V\in BV(X)\)
+with \(\|V\|_{BV(X)}\le M\|f\|_{BV(E)}\), where \(M\ge1\).
+Then every \(u\in\W(E)\) has an extension \(U\in\W(X)\) satisfying
+\[
+ \|U\|_{\W(X)}\le C\|u\|_{BV(E)}\le C\|u\|_{\W(E)}
+\]
+with \(C\) depending only on \(M\) and the ambient data.
+\end{thm}
+The converse is \cite[Proposition 3.4]{CKLR}. No linear choice
+is claimed. We may suppose \(m\ne0\) and \(X\) has at least two
+points. Put \(K=\spt m\subset E\), so \(m(E\setminus K)=0\), and
+write \(K_r=\{x:d(x,K)<r\}\).
+
+The omitted cases are immediate. For \(m=0\) the data class is
+zero, and for a singleton ambient space one can use the identity
+or zero. A countable base shows that the complement of the support
+is \(m\)-null. Since \(E\) is closed, \(K\subset E\).
+Thus \(\mu(E\setminus K)=0\), although the two sets can differ
+as metric spaces. We keep the original space \(E\) in the definitions.
+
+\paragraph{Ambient constants.}
+Write \(v_B=\mu(B)^{-1}\int_Bv\,d\mu\) and \(aB\) for the concentric
+ball with radius multiplied by \(a\). Doubling means
+\(\mu(2B)\le C_D\mu(B)\). PI means that for an upper gradient \(G\)
+of \(v\), and \(B\) of radius \(r\),
+\[
+ \frac1{\mu(B)}\int_B|v-v_B|\,d\mu
+ \le C_P r\,\frac1{\mu(\lambda B)}\int_{\lambda B}G\,d\mu,
+ \qquad\lambda\ge1.
+\]
+We call \(C_D,C_P,\lambda\) the ambient data. Doubling bounds
+the number of disjoint balls of any fixed relative radius in a ball.
+Completeness then makes closed bounded sets compact.
+
+\newpage
+\subsection{Slopes, variation and weak upper gradients}
+For a Lipschitz function \(F\) define the pointwise upper slope
+\(\lip F(x)=\limsup_{y\to x}|F(y)-F(x)|/d(y,x)\) and the asymptotic
+Lipschitz constant \(\lipa F(x)=\lim_{r\downarrow0}\Lip(F|_{B(x,r)})\),
+with zero slopes at isolated points. Superscripts indicate the space
+when needed. We use \(\lip F\le\lipa F\), and that \(\lip F\) is an
+upper gradient \cite[Lemma 5.8]{AILP}. It is the pointwise slope
+that will be estimated on \(K\).
+
+
+An upper gradient bounds the absolute difference of endpoint
+values by its arc length integral along every rectifiable curve.
+For a Lipschitz function this follows for the pointwise upper slope
+by differentiating the composition along an arc length parametrization.
+Write \(\bs(Y)\) for Lipschitz functions with bounded support on \(Y\).
+
+On \(Y=X\) or \(E\), with measure \(\xi=\mu\) or \(m\), we use
+\[
+ |D_Yv|(Y)=\inf_{v_j\to v}\liminf_j\int_Y\lipa^Y v_j\,d\xi ,
+\]
+using locally Lipschitz approximants with local \(L^1\) convergence
+as in \cite[(2.1)]{CKLR}. The resulting ambient variation measure
+is denoted by \(|Dv|\). We will use lower semicontinuity under
+\(L^1\) convergence. On a compact ball the restriction of a locally
+Lipschitz function is Lipschitz, by a finite cover and a Lebesgue
+number.
+
+A test plan \(\pi\) is a Borel probability on curves
+\(\gamma:[0,1]\to Y\) with a common Lipschitz bound almost surely
+and \((e_t)_\#\pi\le C_\pi\xi\) for every \(t\), where
+\(e_t(\gamma)=\gamma(t)\). This last inequality is bounded
+compression. A nonnegative \(g\in L^1(\xi)\) is a weak upper
+gradient of \(u\) if for every such plan
+\[
+ |u(\gamma(1))-u(\gamma(0))|\le
+ \int_0^1g(\gamma(t))|\dot\gamma(t)|\,dt
+ \quad\text{for }\pi\text{-almost every curve}.
+\]
+Here \(|\dot\gamma|\) is the metric speed. Bounded compression
+makes the definition invariant under null modifications.
+The space \(\W(Y)\) consists of the \(L^1\) functions admitting
+such a gradient. We use the minimal one \(g_u\).
+
+\paragraph{Order of dependencies.}
+Sections 2--4 prove a bound for Lipschitz inputs. Section 5 uses
+only the metric hypotheses to approximate Sobolev data on \(E\).
+Section 6 combines these independent statements. In particular
+the approximation step never assumes the desired extension property.
+
+\newpage
+\section{Uniform lower density on the support}
+\begin{lem}\label{dens}
+For some \(\theta>0\) depending only on \(M\) and the ambient data,
+\(\mu(B(x,r)\cap K)\ge\theta\mu(B(x,r))\) for \(x\in K\), \(0<r\le1\).
+\end{lem}
+
+\subsection{Radial cutoffs and a fixed observation ball}
+We adapt \cite[Proposition 4.2]{CKLR}, using the halving
+argument of \cite{HKT}. The observation radius \(R\) will
+be independent of the cutoff gaps.
+Write \(B_s=B(x,s)\), \(b(s)=m(B_s)\) for a fixed \(x\in K\)
+and \(a(s)=b(s)/\mu(B_s)\). We will only use doubling of \(\mu\).
+By \cite[Proposition 2.11]{CKLR} there are \(p>1\) and \(C\)
+depending only on the ambient data such that for any \(V\in BV(X)\),
+\(R>0\) and \(q>0\),
+\begin{equation}\label{weak}
+ q\left(\frac{\mu(B_R\cap\{|V-V_{B_R}|>q\})}{\mu(B_R)}\right)^{1/p}
+ \le C\,\frac{R |DV|(X)}{\mu(B_R)} .
+\end{equation}
+Set \(\alpha=1-1/p>0\).
+
+Fix \(0<r\le1\). Put \(r_0=r\), \(b_0=b(r)\) and for \(j\ge1\)
+\[
+ r_j=\inf\{s\in(0,r]:b(s)\ge2^{-j}b_0\}.
+\]
+The sets increase with \(j\), and \(b(s)>0\) for all \(s>0\),
+so \(r_j\downarrow0\). We do not require equality of \(b(r_j)\)
+with the threshold. In a nonempty gap choose
+\(r_j<s<t<t'<r_{j-1}\). Then \(b(s)\ge2^{-j}b_0\) and
+\(b(t')\le 2^{1-j}b_0\), also for \(j=1\) by monotonicity.
+
+Let \(f\) be the restriction to \(E\) of the radial function
+which equals one up to \(s\), decreases linearly to zero at \(t\)
+and vanishes beyond \(t\). Its asymptotic slope vanishes outside
+\(B_{t'}\). Hence for a controlled extension \(V\),
+\begin{equation}\label{cost}
+ \|V\|_{BV(X)}\le M(1+(t-s)^{-1})b(t')
+ \le 4M\,2^{-j}b_0/(t-s).
+\end{equation}
+The larger open ball \(B_{t'}\) includes the sphere of radius \(t\).
+No assumption on the measure of spheres is needed.
+
+\newpage
+\subsection{The gap estimate and the anchor at unit radius}
+Take an observation radius \(R\ge r\). Suppose
+\begin{equation}\label{extra}
+ b(R)\ge 2b(r).
+\end{equation}
+There is a set in \(B_R\) of measure at least \(b(r)\) where
+\(V=0\), namely \(E\cap(B_R\setminus B_r)\) up to a null set.
+There is also a set of measure at least \(2^{-j}b_0\) where \(V=1\).
+If \(|V_{B_R}|\le1/2\), use the one set. Otherwise use the zero
+set. In either case the exceptional set in \eqref{weak} at
+\(q=1/3\) has measure at least \(2^{-j}b_0\). Combining
+\eqref{weak} and \eqref{cost} gives
+\[
+ \left(\frac{2^{-j}b_0}{\mu(B_R)}\right)^{1/p}
+ \le C\,\frac{RM\,2^{-j}b_0}{(t-s)\mu(B_R)}.
+\]
+Let \(s\downarrow r_j\), \(t\uparrow r_{j-1}\), choosing \(t'\)
+in between \(t\) and \(r_{j-1}\) each time. This gives
+\[
+ r_{j-1}-r_j\le C RM\,2^{-j\alpha}
+       \left(\frac{b(r)}{\mu(B_R)}\right)^\alpha .
+\]
+An empty gap contributes zero. Sum the geometric series to get
+\begin{equation}\label{twoballs}
+ b(R)\ge2b(r)\quad\Longrightarrow\quad
+ r\le C_0 RM\left(\frac{b(r)}{\mu(B_R)}\right)^\alpha .
+\end{equation}
+The numerator throughout is the mass of the smaller ball.
+
+\paragraph{Unit radius without an extra zero set.}
+Set \(R=r=1\). If the average has magnitude at most \(1/2\)
+the preceding proof works with the one set. In the other case
+\[
+ \mu(B_1)/2\le\int_{B_1}|V|\,d\mu\le4M2^{-j}b(1)/(t-s).
+\]
+Thus \(t-s\le8M2^{-j}a(1)\le8M(2^{-j}a(1))^\alpha\).
+This gives the same gap estimate in both cases. After summation
+\(1\le C_1M a(1)^\alpha\), so \(a(1)\ge c_1=(C_1M)^{-1/\alpha}\).
+Here the mass part of the full extension norm is essential.
+
+\newpage
+\subsection{Propagation to small radii}
+We first record that there is a fixed \(L>1\) with
+\[
+ \mu(B_{Lr})\ge4\mu(B_r)\quad\text{if }Lr\le\diam X/2.
+\]
+Indeed \(X\) is connected. A nontrivial clopen partition would
+give an indicator with zero upper gradient along every curve,
+contradicting PI on a ball meeting both open sides. One can
+localize the indicator by a cutoff constant on the dilated ball.
+For \(4s\le\diam X/2\) there is a point \(y\) at distance \(2s\)
+from \(x\), by connectedness and \(\sup_y d(x,y)\ge\diam X/2\).
+Then \(B(y,s/2)\subset B_{4s}\setminus B_s\) and
+\(B_s\subset B(y,3s)\), giving growth by a factor at least
+\(1+C_D^{-3}\). Iterating gives the assertion for \(L=4^k\)
+with \(k\) fixed by doubling.
+
+Choose \(\delta>0\) so that \(3C_0 LM\delta^\alpha<1\).
+Whenever \(a(r)<\delta\), \eqref{twoballs} forces
+\[
+ b(R)<2b(r)\qquad(r\le R\le\min(3Lr,1)).
+\]
+Indeed failure would imply \(1\le 3C_0LM a(r)^\alpha\), using
+\(\mu(B_R)\ge\mu(B_r)\). Hence if \(Lr\le\min(1,\diam X/2)\),
+then \(a(Lr)\le a(r)/2\).
+
+Starting at any radius of density below \(\delta\), iterate until
+the first radius \(s\le1\) at which \(Ls>\min(1,\diam X/2)\).
+This takes finitely many steps and \(a(s)\le a(r)<\delta\).
+Put \(R=\min(3Ls,1)\). Either \(R=1\) or \(Ls>\diam X/2\)
+and \(B_R=X\). In both cases \(b(R)=b(1)\). We conclude
+\[
+ c_1\le a(1)=b(R)/\mu(B_1)\le 2b(s)/\mu(B_s)=2a(s)\le2a(r).
+\]
+Thus \(\theta=\min(\delta,c_1/2)\) works, proving Lemma~\ref{dens}.
+The argument uses no comparison of \(b(R)\) with \(b(r)\) from
+ambient doubling. Such a comparison for the restricted measure
+would itself need proof.\hfill\(\square\)
+
+\newpage
+\section{Two estimates for the gluing argument}
+\subsection{Moving an integral from a collar to the set}
+Write \(K_r=\{y:d(y,K)<r\}\) and use the constant
+\(0<\theta\le1\) of Lemma~\ref{dens}.
+\begin{lem}\label{transition}
+For \(0<r\le1/2\) and Lipschitz \(w\) with bounded support,
+\[
+ r^{-1}\int_{K_r}|w|\,d\mu\lesssim\theta^{-1}
+ \left(r^{-1}\int_K |w|\,d\mu+\int_{K_{2\lambda r}}\lip w\,d\mu\right),
+\]
+where \(\lambda\) is the Poincar\'e dilation.
+\end{lem}
+
+\begin{proof}
+Choose a maximal \(r\)-separated set of centers in \(K\).
+The collection is countable by separability. Every point of
+\(K_r\) is within \(2r\) of a center. The balls \(B=B(x,2r)\)
+therefore cover the collar. If \(y\in\lambda B\), the ball
+\(B(x,r/2)\) belongs to \(B(y,(2\lambda+1)r)\).
+These smaller balls have disjoint interiors, and each has
+measure at least a fixed proportion of the enclosing ball by
+doubling. Thus the enlarged balls have bounded multiplicity.
+
+For one ball put \(w_B=\mu(B)^{-1}\int_B w\,d\mu\) and
+\(I_B=\int_B|w-w_B|\,d\mu\). Since \(2r\le1\),
+\[
+ \theta\mu(B)|w_B|\le\int_{B\cap K}|w_B|\,d\mu
+ \le\int_{B\cap K}|w|\,d\mu+I_B.
+\]
+Adding the oscillation term to recover \(\int_B|w|\) gives
+\[
+ \int_B|w|\,d\mu
+ \le\theta^{-1}\left(\int_{B\cap K}|w|\,d\mu+2 I_B\right),
+ \qquad
+ I_B\le 2C_P r\int_{\lambda B}\lip w\,d\mu .
+\]
+The last bound uses PI and \(\mu(B)\le\mu(\lambda B)\).
+Divide by \(r\) and sum. All \(\lambda B\) lie in
+\(K_{2\lambda r}\). Bounded multiplicity applies to both sums.
+\end{proof}
+This is the only use of the uniform density constant in the
+Lipschitz construction. The next estimate uses density one
+almost everywhere, a consequence of differentiation of measures.
+
+\newpage
+\subsection{Pointwise slopes at density points}\label{slopeid}
+Let \(A\subset X\) be measurable and \(x\in A\) a density-one
+point. Then for a Lipschitz \(F\),
+\begin{equation}\label{slopeidentity}
+ \lip^X F(x)=\lip^A(F|_A)(x).
+\end{equation}
+To see this, suppose \(y_j\to x\) with \(h_j=d(x,y_j)>0\) and
+\(d(y_j,A)>\varepsilon h_j\) for some fixed \(0<\varepsilon<1\).
+Then \(B(y_j,\varepsilon h_j)\subset B(x,2h_j)\setminus A\)
+has measure comparable to \(\mu(B(x,2h_j))\) by doubling.
+This contradicts density one. Hence for any sequence approaching
+\(x\) we may choose \(z_j\in A\) with \(d(y_j,z_j)=o(h_j)\).
+Now \(d(x,z_j)/h_j\to1\), and replacing \(F(y_j)\) by \(F(z_j)\)
+changes the difference quotient by at most
+\(\Lip(F)d(y_j,z_j)/h_j=o(1)\). This proves the nontrivial
+inequality. Restriction gives the other one.
+
+\subsection{Variation controls the slope on the agreement set}
+\begin{lem}\label{agree}
+If \(F\) is Lipschitz and \(V\in BV(X)\) agrees with \(F\) a.e.\
+on \(K\), then
+\[
+ \lip F(x)\lesssim \frac{d|DV|_{\rm ac}}{d\mu}(x)
+ \quad\text{for }\mu\text{-a.e. }x\in K.
+\]
+\end{lem}
+
+We use the precise representative of \(V\) at its Lebesgue points.
+It equals \(F\) almost everywhere on \(K\). Put \(\nu=|DV|\).
+The local \(BV\) Poincar\'e inequality, for a fixed \(c\ge1\),
+reads
+\[
+ \frac1{\mu(B_s)}\int_{B_s}|V-V_{B_s}|\,d\mu
+ \le C s\,\frac{\nu(B_{cs})}{\mu(B_{cs})}.
+\]
+It follows from PI by relaxing on the open ball \(B_{cs}\) for
+\(c>\lambda\). Indeed approximate \(V\) there by locally Lipschitz
+functions whose slope integrals approach \(\nu(B_{cs})\).
+They converge in \(L^1\) on the compact closure of \(\lambda B_s\).
+On a slightly larger closed ball inside \(B_{cs}\) they are
+Lipschitz and can be extended to \(X\) without changing their
+slopes on \(\lambda B_s\). Apply PI, pass to the limit and use
+doubling for the ratio of the two dilated volumes.
+
+\newpage
+\begin{proof}[Proof of Lemma~\ref{agree}]
+For each positive rational \(t\) and integer \(k\ge1\), let
+\(A_{t,k}\) consist of Lebesgue points \(x\in K\) with precise
+value \(F(x)\) and
+\[
+ \nu(B(x,s))\le t\mu(B(x,s))\qquad (0<s<1/k).
+\]
+Testing rational radii suffices by continuity from below, so these
+are measurable conditions. For \(x,y\in A_{t,k}\) with
+\(0<h=d(x,y)<1/(4ck)\), write \(B_j=B(x,2^{-j}h)\). Then
+\begin{align*}
+ |V_{B_{j+1}}-V_{B_j}|
+ &\le \frac{\mu(B_j)}{\mu(B_{j+1})}
+       \frac1{\mu(B_j)}\int_{B_j}|V-V_{B_j}|\,d\mu\\
+ &\le C\,2^{-j}h\,t .
+\end{align*}
+Indeed all the radii of the dilated balls are less than \(1/k\).
+The averages converge to \(F(x)\), so summing bounds
+\(|F(x)-V_{B(x,h)}|\) by \(Cth\), and likewise at \(y\).
+
+Both initial balls are contained in \(D=B(x,3h)\). By doubling,
+\(\mu(D)/\mu(B(y,h))\) and \(\mu(D)/\mu(B(x,h))\) are bounded.
+Replacing the larger ball by \(D\) in the average comparison
+therefore bounds both differences from \(V_D\) by \(Cth\), since
+\(3ch<1/k\). Adding the four errors gives
+\[
+ |F(x)-F(y)|\le Cth .
+\]
+Thus the restricted slope on \(A_{t,k}\) is bounded by \(Ct\).
+At almost every point there, \eqref{slopeidentity} transfers
+the bound to the ambient slope.
+
+Discard the union of the exceptional sets over this countable
+family. Also discard points where differentiation of \(\nu\)
+relative to the doubling measure \(\mu\) fails. At each remaining
+Lebesgue point of agreement, the ratios of ball measures converge
+to \(q(x)=d\nu_{\rm ac}/d\mu(x)\). For every rational \(t>q(x)\)
+there is a \(k\) with \(x\in A_{t,k}\). Let \(t\downarrow q(x)\).
+\end{proof}
+In particular \(\int_K\lip F\,d\mu\le C\nu(K)\). The possible
+singular part of \(\nu\) need not vanish on \(K\).
+
+\newpage
+\section{Extending Lipschitz inputs}
+\subsection{Two choices of ambient function}
+Fix \(f\in\bs(E)\). If \(f=0\) almost everywhere, choose the zero
+extension. Otherwise put \(L=\Lip(f)\), and truncate the McShane extension \cite{Mc} \(\inf_{z\in E}(f(z)+L d(x,z))\) to the range
+\([-\|f\|_\infty,\|f\|_\infty]\), using the pointwise supremum.
+Multiply by a Lipschitz cutoff of bounded support equal to one on
+the support of \(f\). The resulting \(F\in\bs(X)\) agrees with
+\(f\) everywhere on \(E\), since the input already vanishes off
+its support. No bound for \(\Lip(F)\) in terms of variation is used.
+
+Independently choose \(V\in BV(X)\) extending \(f\) with
+\(B=\|V\|_{BV(X)}\le M\|f\|_{BV(E)}\). Here \(B>0\).
+The two choices agree almost everywhere on \(K\). By Lemma~\ref{agree}
+we know \(\int_K\lip F\,d\mu\le CB\).
+
+\subsection{Global approximation at the chosen error scale}
+For each \(0<r\le1/2\) take \(V_r\in\bs(X)\) with
+\begin{equation}\label{appV}
+ \|V_r-V\|_1\le rB,\qquad \int_X\lip V_r\,d\mu\le2B .
+\end{equation}
+To verify existence, choose \(R\ge4\) large enough that the
+\(L^1\) tail of \(V\) outside \(B(o,R)\) is at most \(rB/2\).
+Use a cutoff \(\zeta\) equal to one on that ball, zero beyond
+\(2R\), with Lipschitz constant \(1/R\). By relaxation take a
+locally Lipschitz \(v\) with error at most \(rB/2\) on the closed
+\(2R\) ball and \(\int_X\lipa v\,d\mu\le|DV|(X)+B/4\).
+The product \(V_r=\zeta v\) is globally Lipschitz by compactness
+on bounded balls and vanishes off the closed \(2R\) ball.
+Its error is bounded by \(\|\zeta(v-V)\|_1+\|(1-\zeta)V\|_1\).
+The slope integral is at most
+\[
+ |DV|(X)+B/4+R^{-1}(\|V\|_1+rB/2)\le2B.
+\]
+The order of choices gives the required global estimate even
+though the relaxation initially supplies only local convergence.
+
+\newpage
+\subsection{The cost of joining the two functions}
+Set \(\eta_r=(1-2d(\cdot,K)/r)_+\) and
+\(U_r=V_r+\eta_r(F-V_r)\). Then \(U_r\in\bs(X)\) extends \(f\).
+
+Indeed \(\eta_r=1\) on \(K\), and \(m(E\setminus K)=0\).
+Subtract the values at two nearby points in the convex combination
+\(U_r=(1-\eta_r)V_r+\eta_r F\). Keep the weights fixed at the
+first point in the two function differences, and use continuity
+in the remaining term. We obtain
+\[
+ \lip U_r\le(1-\eta_r)\lip V_r+\eta_r\lip F+
+ |F-V_r|\lip\eta_r .
+\]
+The weight and its slope both vanish outside \(K_r\), since the
+weight already vanishes at distances at least \(r/2\). Thus
+\[
+ \int_X\lip U_r\,d\mu
+ \le 2B+\int_{K_r}\lip F\,d\mu+\frac2r\int_{K_r}|F-V_r|\,d\mu .
+\]
+The last integral runs over a collar where \(F\) and \(V\)
+need not agree. Apply Lemma~\ref{transition} to \(F-V_r\).
+For its term on \(K\) we have exactly
+\begin{equation}\label{agreementerror}
+ \int_K|F-V_r|\,d\mu=\int_K|V-V_r|\,d\mu
+ \le\|V-V_r\|_{L^1(X)}\le rB .
+\end{equation}
+The equality uses agreement almost everywhere, the first inequality
+uses nonnegativity, and the last uses \eqref{appV}. In particular
+the factor \(1/r\) cancels. The remaining term in the collar
+estimate uses \(\lip(F-V_r)\le\lip F+\lip V_r\). Consequently
+\[
+ \int_X\lip U_r\,d\mu\le
+ C\theta^{-1}\left(B+\int_{K_{2\lambda r}}\lip F\,d\mu\right).
+\]
+The last integral tends to \(\int_K\lip F\,d\mu\le CB\) by
+closedness of \(K\) and integrability of \(\lip F\). Also
+\[
+ \|U_r-V\|_1\le rB+\int_{K_r}|F-V|\,d\mu\longrightarrow0
+\]
+by dominated convergence and agreement. Choose one small \(r\)
+so that both estimates hold with an extra error at most \(B\)
+inside their respective bounds. Using the upper gradient \(\lip U_r\)
+gives
+\begin{equation}\label{lipbound}
+ \|U_r\|_{\W(X)}\lesssim\theta^{-1}M\|f\|_{BV(E)} .
+\end{equation}
+
+We retain this single Lipschitz function. No limit in the
+ambient Sobolev norm is needed.
+
+\newpage
+\section{Approximation in the variation norm}
+\begin{lem}\label{approx}
+Every \(u\in\W(E)\) is a \(BV(E)\)-norm limit of functions in
+\(\bs(E)\), and \(\|u\|_{BV(E)}\le\|u\|_{\W(E)}\).
+\end{lem}
+
+The conclusion requires \(|D_E(f_j-u)|(E)\to0\).
+Convergence of \(|D_E f_j|(E)\) to \(|D_Eu|(E)\) alone would
+not give it. We first obtain control of scalar slopes from metric
+Sobolev theory. We then use the ambient differentiability charts
+to control differences.
+
+\subsection{From endpoint inequalities to scalar approximation}
+We use the curve and relaxed-slope formulations of \cite{AILP}
+with its published correction. The correction adjusts the
+integration-by-parts definition at \(p=1\). We use the equivalence
+of the curve and relaxed-slope formulations. Here is the compatibility check
+between the endpoint definition in Section 1 and the differential
+formulation of \cite[Definition 5.14]{AILP}.
+Fix a test plan and a weak upper gradient \(G\). For any fixed
+\(0\le s<t\le1\), replacing \(\gamma\) by
+\(\tau\mapsto\gamma(s+\tau(t-s))\) preserves the compression
+bound and gives a new test plan. If the convention only requires
+a finite Lipschitz bound curve by curve, first condition on
+\(\Lip(\gamma)\le N\) for each integer \(N\) of positive probability.
+The new compression constant increases by at most the reciprocal
+of the probability. Their union has full measure.
+
+Put \(a(\tau)=u(\gamma(\tau))\) and
+\(b(\tau)=G(\gamma(\tau))|\dot\gamma(\tau)|\). On each bounded
+speed family these are integrable for almost every curve by
+compression and Fubini. Applying the endpoint condition on
+subintervals and using Fubini once more gives, on almost every
+curve,
+\[
+ |a(t)-a(s)|\le\int_s^t b(\tau)\,d\tau
+ \qquad\text{for a.e. pair }s<t .
+\]
+For Lebesgue points \(s<t\) of \(a\), average over two shrinking
+disjoint intervals about them. The indefinite integral of \(b\)
+is continuous, so this gives the inequality at every such pair.
+The values on this dense set extend continuously to the interval.
+The bound by the integral of \(b\) implies absolute continuity
+and the derivative bound a.e. This supplies the curve condition
+without choosing a common exceptional set for all plans.
+
+\newpage
+\paragraph{The precise input from the equivalence theorem.}
+Theorem 7.1 and Lemma 5.4 of \cite{AILP}, on the complete separable
+space \(E\) with boundedly finite measure \(m\), give \(f_j\in\bs(E)\)
+with
+\[
+ f_j\to u,\qquad h_j:=\lipa^E f_j\to g
+ \quad\text{strongly in }L^1(m),\qquad 0\le g\le g_u .
+\]
+
+Here \(g\) is the minimal relaxed slope. The last inequality follows
+from the preceding curve condition with \(G=g_u\). Only the
+equivalence of the curve and relaxed notions is used. Closedness
+gives completeness of \(E\), separability passes to subspaces,
+and \(m\) is finite on bounded sets. Neither doubling nor PI for
+the restricted measure is an input to this step.
+
+By relaxation and \(L^1\) convergence of the scalar slopes,
+\[
+ |D_Eu|(E)\le\liminf_j\int_Eh_j\,dm=\int_Eg\,dm
+ \le\int_Eg_u\,dm.
+\]
+This proves the norm bound of Lemma~\ref{approx}. For
+\(H\in\bs(X)\), the pointwise upper slope of its restriction
+is an upper gradient on \(E\), bounded by the ambient pointwise
+slope. Applying the norm argument to \(H|_E\) gives
+\begin{equation}\label{restr}
+ |D_E(H|_E)|(E)\le\int_E \lip^X H\,dm,
+\end{equation}
+
+It is important that the right hand side uses the pointwise slope.
+Directly inserting a Lipschitz function in the definition of
+relaxed variation would instead give its asymptotic Lipschitz
+constant, which can be larger.
+
+\subsection{Moving the estimates to ambient coordinates}
+Take \(F_j\in\bs(X)\) extending \(f_j\) pointwise as in Section 4.
+Almost every point of \(E\) for \(m\) is a density-one point of
+\(E\) for \(\mu\). Equation~\eqref{slopeidentity} gives
+\[
+ \lip^X F_j(x)=\lip^E f_j(x)\le h_j(x)
+ \quad\text{for all }j\text{ on a common full-measure set in }E.
+\]
+Our aim is to find finite convex combinations \(H_k\) of the
+tails of \(F_j\) with
+\(\int_E\lip^X(H_k-H_p)\,dm\to0\). By \eqref{restr} this controls
+the missing variation of the differences. No estimate off \(E\)
+for these ambient extensions will be needed.
+
+\newpage
+\subsection{Local norms of differentials}
+Use the ambient Lipschitz differentiability theorem of Cheeger
+\cite{Cheeger,BKO}. On countably many disjoint measurable chart
+pieces covering almost all of \(X\) there are Lipschitz coordinates
+\(\phi:X\to\R^q\), with \(q\) depending on the piece. At a.e.\ point
+of the piece each \(F_j\) has a measurable differential \(a_j(x)\)
+satisfying
+\[
+ F_j(y)-F_j(x)=a_j(x)\cdot(\phi(y)-\phi(x))+o(d(x,y)).
+\]
+Here and below discard one null set for the countable family.
+Define \(N_x(a)=\lip^X(a\cdot\phi)(x)\). This is a norm a.e.\
+by uniqueness of the differential of the zero function. It is
+measurable in \(x\) for each \(a\), by separability, and continuous
+in \(a\). Hence we can partition \(E\), up to a null set, into
+countably many pieces \(P_l\) on each of which
+\[
+ c_l|a|\le N_x(a)\le C_l|a|,\qquad 0<c_l\le C_l<\infty .
+\]
+Use the infimum over a countable dense subset of the unit sphere
+for the lower bound. On zero-dimensional pieces the slopes vanish.
+By the expansion, \(N_x(a_j)=\lip^X F_j(x)\) and the same identity
+holds for finite linear combinations.
+
+
+\paragraph{Why the chart norm is legitimate.}
+The symbol \(q\) denotes the dimension of this chart. The
+subadditivity and homogeneity of \(N_x\) follow from those of
+the slope. Also
+\[
+ |N_x(a)-N_x(b)|\le\Lip(\phi)|a-b|.
+\]
+If \(N_x(a)=0\), the coordinate expression with coefficient
+\(a\) approximates zero to order \(o(d(x,y))\). At points of
+uniqueness for the zero function this forces \(a=0\).
+Measurability for fixed \(a\) follows by taking suprema over
+a countable dense set of \(y\) with \(0<d(x,y)<1/j\), followed
+by the limit in \(j\). Compactness of the unit sphere gives a
+positive minimum at each such \(x\). Split by bounds \(1/l\)
+and \(l\) on this minimum and maximum, then disjointify and
+reindex. The resulting constants may vary from piece to piece.
+
+\paragraph{Why differences are visible.}
+The expansion for \(F_j-F_i\) is obtained by subtraction.
+An error of order \(o(d(x,y))\) contributes zero to the upper
+slope. Thus \(\lip^X(F_j-F_i)(x)=N_x(a_j(x)-a_i(x))\).
+All finite linear combinations follow from the same expansions
+on the same full-measure set. A chart formula known only along
+its chart set suffices as well, by \eqref{slopeidentity} at
+density-one points of the chart. This is the place where vector
+information beyond \(h_j\) enters.
+
+\newpage
+\subsection{Weak compactness on each piece}
+On a fixed positive-dimensional \(P_l\) write \(q_l\) for its
+dimension and define \(b_j=a_j/h_j\) where \(h_j>0\), zero elsewhere.
+Since \(c_l|a_j|\le N_x(a_j)\le h_j\), the differential vanishes
+where \(h_j=0\), so \(a_j=b_jh_j\) a.e. and \(|b_j|\le c_l^{-1}\).
+We obtain
+\[
+ \int_{P_l}|b_j|^2g\,dm\le c_l^{-2}\|g\|_{L^1(m)}.
+\]
+The right hand side is finite even if \(m(P_l)=\infty\).
+By weak sequential compactness in the Hilbert space
+\(L^2(P_l,g\,dm;\R^{q_l})\), take a weakly convergent subsequence
+with limit \(b^{(l)}\). Repeating on successive pieces and taking
+a diagonal subsequence gives convergence on every piece. Relabel
+the retained sequence. The scalar convergence of \(h_j\) persists.
+
+The multiplication map \(b\mapsto gb\) is well defined on
+equivalence classes for \(g\,dm\), with output zero on \(\{g=0\}\).
+By Cauchy--Schwarz,
+\[
+ \int_{P_l}|g b|\,dm
+ \le\left(\int_{P_l}g\,dm\right)^{1/2}
+     \left(\int_{P_l}|b|^2g\,dm\right)^{1/2}.
+\]
+It is bounded linear into \(L^1(P_l,m;\R^{q_l})\), so it
+preserves weak convergence. Moreover
+\[
+ \|a_j-g b_j\|_{L^1(P_l,m)}
+ \le c_l^{-1}\|h_j-g\|_{L^1(m)}\longrightarrow0.
+\]
+Thus \(a_j\rightharpoonup a^{(l)}=gb^{(l)}\) weakly in
+\(L^1(P_l,m;\R^{q_l})\). This conclusion includes the case
+\(g=0\) on the piece. Zero-dimensional pieces require no
+extraction, with all differentials set to zero.
+
+\paragraph{Why work piece by piece?}
+The constants \(c_l^{-1}\) need not be uniformly bounded.
+The Hilbert space argument is therefore local to each piece.
+The next step uses the original scalar majorants for the tail,
+where any dependence on these constants would be problematic.
+
+\newpage
+\subsection{One convex combination for finitely many pieces}
+For each \(k\) use the finite direct sum of the first \(k\)
+vector-valued \(L^1\) spaces, with norm
+\(\sum_{l\le k} C_l\|\cdot\|_{L^1(P_l)}\).
+Weak convergence on each component gives weak convergence in this
+sum. By Mazur's lemma \cite[Corollary 3.8]{Brezis} the weak limit is in the norm closure of
+the convex hull of each tail. Choose finitely supported weights
+\(\beta_{kj}\ge0\), zero for \(j<k\), with \(\sum_j\beta_{kj}=1\).
+Use the same weights on every piece and put
+\[
+ H_k=\sum_j\beta_{kj}F_j,\qquad
+ A_k=\sum_j\beta_{kj}a_j,\qquad G_k=\sum_j\beta_{kj}h_j .
+\]
+The weights can be chosen so that
+\[
+ \sum_{l\le k}\int_{P_l}N_x(A_k-a^{(l)})\,dm
+ \le \sum_{l\le k} C_l\|A_k-a^{(l)}\|_{L^1(P_l)}<1/k.
+\]
+Each restriction \(H_k|_E\) is in \(\bs(E)\). Convex combinations
+of tails preserve strong convergence, for instance
+\(\|G_k-g\|_1\le\sup_{j\ge k}\|h_j-g\|_1\). Hence \(G_k\to g\)
+and \(H_k|_E\to u\) in \(L^1(m)\).
+
+For \(k,p\ge L\), the integral of \(N_x(A_k-A_p)\) over the first
+\(L\) pieces is at most \(1/k+1/p\). On \(T_L=\bigcup_{l>L}P_l\)
+use \(N_x(A_k)\le G_k\) to obtain
+\[
+ \int_{T_L} N_x(A_k-A_p)\,dm
+ \le 2\int_{T_L} g\,dm+\|G_k-g\|_1+\|G_p-g\|_1 .
+\]
+Let \(k,p\to\infty\), then \(L\to\infty\). Integrability of \(g\)
+makes the right hand tail vanish. This proves
+\(\int_E\lip^X(H_k-H_p)\,dm\to0\).
+By \eqref{restr} the restrictions are Cauchy in \(BV(E)\).
+For fixed \(k\), lower semicontinuity as \(p\to\infty\) gives
+\[
+ \|H_k|_E-u\|_{BV(E)}
+ \le\liminf_p\|(H_k-H_p)|_E\|_{BV(E)} .
+\]
+The right side tends to zero with \(k\), proving Lemma~\ref{approx}.
+\hfill\(\square\)
+
+\newpage
+\section{Extending a summable series of differences}
+\begin{proof}[Proof of Theorem~\ref{pimain}]
+For \(u=0\) choose zero. Otherwise set \(b=\|u\|_{BV(E)}>0\).
+By Lemma~\ref{approx} choose \(v_k\in\bs(E)\) for \(k\ge1\)
+so that \(\|v_k-u\|_{BV(E)}\le2^{-k-1}b\), and set \(v_0=0\).
+Each \(f_k=v_k-v_{k-1}\) belongs to \(\bs(E)\). For every \(N\),
+\[
+ \sum_{k=1}^N\|f_k\|_{BV(E)}
+ \le b+2\sum_{k=1}^N\|v_k-u\|_{BV(E)}
+ \le b+2b\sum_{k=1}^\infty2^{-k-1}=2b .
+\]
+Here \(b\) comes from the initial error \(\|u-v_0\|\).
+Choose one extension \(U_k\) of each \(f_k\) by \eqref{lipbound}.
+Then
+\[
+ \sum_k\|U_k\|_{\W(X)}\le2C\theta^{-1}M b.
+\]
+The series converges absolutely in the Banach space \(\W(X)\).
+To see the upper gradient bound directly, the sums
+\(\sum_k|U_k|\) and \(\sum_k g_{U_k}\) are integrable.
+For each test plan the first series is finite at both endpoints
+almost surely by compression. All countably many endpoint
+inequalities hold simultaneously outside a plan-null set.
+Adding and passing to the limit by monotone convergence on the
+right gives \(\sum_k g_{U_k}\) as a weak upper gradient for
+\(U=\sum_k U_k\). For a tail starting at \(k=N+1\), both its mass and the integral
+of its upper gradient are bounded together by
+\(\sum_{k>N}\|U_k\|_{\W(X)}\to0\).
+
+Restriction from \(L^1(\mu)\) to \(L^1(m)\) is contractive, so
+\[
+ U|_E=\lim_N\sum_{k=1}^N f_k=\lim_N v_N=u
+ \quad\text{in }L^1(m).
+\]
+The norm estimate follows from the series bound and
+\(\|u\|_{BV(E)}\le\|u\|_{\W(E)}\).
+\end{proof}
+\paragraph{Dependence on the input.}
+The choice of approximating sequence, the individual \(BV\)
+extensions and the gluing radii may all depend on the input.
+The argument controls each extension separately. In particular
+the series makes no compatibility assumption between extensions
+chosen for different differences.
+
+\newpage
+\section{Euclidean specialization}\label{euclid}
+For closed \(E\subset\R^n\), \(n\ge2\), the conclusion holds with
+\[
+ \|U\|_{\W(\R^n)}\le C_n M^{n+1}\|u\|_{BV(E)}.
+\]
+We give the quantitative changes. With \(m=\LL^n\res E\) and
+\(K=\spt m\), we have the density bound with
+\(\theta\ge c_n M^{-n}\). Indeed, assume \(m\ne0\).
+The ambient \(BV\) Sobolev inequality applied to an extension gives
+\(\|f\|_{L^{n/(n-1)}(m)}\le C_n M\|f\|_{BV(E)}\).
+Fix \(x\in K\) and let \(b(t)=m(B(x,t))\).
+For \(0<s<t\le1\), restrict to \(E\) the radial cutoff equal to one
+up to \(s\), linear down to zero at \(t\), and zero beyond \(t\).
+Its \(BV(E)\) norm is at most \(2b(t)/(t-s)\) by relaxation,
+since spheres have zero \(m\)-measure. Thus
+\[
+ (t-s)b(s)^{(n-1)/n}\le C_n M b(t).
+\]
+Continuity and positivity of \(b\) on positive radii give
+\(r_0=r\), \(r_j\downarrow0\) with \(b(r_j)=2^{-j}b(r)\).
+Dividing the cutoff bound by the smaller
+ball mass to the power \((n-1)/n\) gives
+\[
+ r_j-r_{j+1}\le
+ C_n M\,2^{(n-1)/n}2^{-j/n}b(r)^{1/n}.
+\]
+Thus \(r\le C_n M b(r)^{1/n}\) and dividing the resulting lower
+bound for \(b(r)\) by \(\omega_nr^n\) gives \(\theta\ge c_n M^{-n}\).
+
+\paragraph{What simplifies in Euclidean space?}
+At a.e. point of \(K\), \(F\) and \(V\) in the agreement lemma have
+the same approximate differential, by density one and the approximate
+differentiability theorem for Euclidean \(BV\) functions \cite{AFP}.
+
+In particular the agreement estimate follows directly by integration
+of the density of the absolutely continuous derivative.
+The ambient charts in Section 5 are the identity and the norms
+\(N_x\) are Euclidean. The increment bound in Section 6 becomes
+\[
+ 2C_n\theta^{-1}M\|u\|_{BV(E)}
+ \le C'_n M^{n+1}\|u\|_{BV(E)}.
+\]
+The factor \(M^n\) comes from lower density, and the remaining
+factor \(M\) comes from the individual \(BV\) extension.
+No optimality of the exponent is claimed.
+\clearpage
+\section*{Verification notes for Sections 2--5}\label{noncheck}
+\addcontentsline{toc}{section}{Verification notes for Sections 2--5}
+\paragraph{1. The two radii in \eqref{twoballs}.}
+The argument does not divide by a mass difference at a quantile.
+In a nonempty gap set \(m_j=2^{-j}b(r)\). For \(r_j<s<t<t'<r_{j-1}\)
+the one set has mass at least \(m_j\) and the cutoff is supported
+where the restricted mass is at most \(2m_j\). The zero set
+supplied by \(b(R)\ge2b(r)\) has mass at least \(b(r)\ge m_j\).
+Hence both alternatives for the average give
+\[
+ t-s\le C RM\,(m_j/\mu(B_R))^{1-1/p}.
+\]
+This remains a gap bound when two consecutive quantiles coincide,
+since the left hand gap is then zero. Even if a quantile is zero,
+one takes the limit through positive \(s\). The case \(R=r=1\)
+uses the \(L^1\) bound in the large-average alternative. It does
+not require a zero set. At the final scale \(s\) of Section 2.3
+we only need \(b(1)<2b(s)\), which follows by using the test radius
+\(\min(3Ls,1)\). No doubling estimate for \(m\) was invoked.
+
+\paragraph{2. Agreement is only used on \(K\).}
+Because \(K\subset E\) and \(m=\mu\res E\), a failure of agreement
+on an \(m\)-null subset of \(K\) is also \(\mu\)-null.
+The actual bound before absorption of constants is
+\[
+ \frac2r\int_{K_r}|F-V_r|\,d\mu
+ \le \frac{2C}{\theta}
+ \left(\frac{\|V-V_r\|_1}{r}
+ +\int_{K_{2\lambda r}}\lip F\,d\mu
+ +\int_X\lip V_r\,d\mu\right).
+\]
+The first and last terms in parentheses cost at most \(B\)
+and \(2B\) by \eqref{appV}. In the middle term \(F\) is fixed
+while \(r\) varies. This is why convergence on shrinking collars
+applies even for unbounded \(K\). In general, replacing \(F\) by
+\(V\) on the whole collar would fail already for functions that
+agree on a closed half-line and differ immediately outside it.
+
+\newpage
+\paragraph{3. Restriction and the correct slope.}
+For any \(H\in\bs(X)\), write \(h=H|_E\).
+For every Lipschitz curve in \(E\), at a time of existence of
+the metric speed and of the derivative of the composition,
+\[
+ |(h\circ\gamma)'(t)|\le
+ \lip^E h(\gamma(t))|\dot\gamma(t)|.
+\]
+This follows from the difference quotient, including zero speed
+by the global Lipschitz bound. Integration supplies an upper
+gradient. The scalar approximation of Section 5.1 therefore gives
+\[
+ |D_Eh|(E)\le\int_E g_h\,dm
+ \le\int_E\lip^E h\,dm\le\int_E\lip^X H\,dm .
+\]
+The last step needs only restriction. Density one is used later
+in the reverse comparison for \(F_j\). In particular there is no
+assertion that the ambient asymptotic Lipschitz constant is
+determined by the differential at one point.
+
+\paragraph{4. A second check using a single Hilbert space.}
+Here is an alternative to the diagonal extraction and the chart
+tail estimate. On positive-dimensional \(P_l\) put \(w_l=\min(1,c_l)\)
+and \(z_j=w_l a_j/h_j\), with value zero where \(h_j=0\).
+Use the zero vector on zero-dimensional pieces. The fields have
+norm at most one pointwise. They form a bounded sequence in
+\[
+ \mathcal H=\bigoplus_l L^2(P_l,g\,dm;\R^{q_l}),
+ \qquad \|z_j\|_{\mathcal H}^2\le\int_Eg\,dm .
+\]
+After weak extraction use Mazur's lemma on this one space to get
+finite convex combinations \(Z_k=\sum_{j\ge k}\beta_{kj}z_j\)
+converging strongly. The coefficients are automatically common
+to all charts. Along a subsequence \(Z_k\) converges pointwise
+\(g\,dm\)-almost everywhere, by choosing summable squared errors.
+Write \(A_k,H_k\) for the corresponding combinations in Section 5.5.
+On \(P_l\), \(N_x(z_j/w_l)\le1\), and hence
+\[
+ N_x(A_k-gZ_k/w_l)\le\sum_{j\ge k}\beta_{kj}|h_j-g|.
+\]
+The right side tends to zero in \(L^1(m)\). On each piece,
+\(N_x((Z_k-Z_p)/w_l)\to0\) almost everywhere for \(g\,dm\)
+along the subsequence, and this quantity is bounded by two
+on the entire union. Dominated convergence gives the required
+Cauchy estimate for \(A_k\) in the integrated chart norm.
+This also covers \(g=0\) because the first error bound then
+controls the full differential. No uniform lower chart constant
+is needed.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\fancyhead[L]{\small\color{ink}References}
+\begin{thebibliography}{99}
+\small
+\bibitem{AFP} L. Ambrosio, N. Fusco and D. Pallara,
+\emph{Functions of Bounded Variation and Free Discontinuity Problems}.
+\href{https://doi.org/10.1093/oso/9780198502456.001.0001}{Oxford Mathematical
+Monographs, Clarendon Press, Oxford, 2000}, Chapters 3--4.
+\bibitem{AILP} L. Ambrosio, T. Ikonen, D. Lu\v ci\'c and
+E. Pasqualetto, \emph{Metric Sobolev spaces I: equivalence of definitions}.
+\href{https://doi.org/10.1007/s00032-024-00407-7}{Milan J. Math. \textbf{92} (2024), no.~2, 255--347}.
+Correction, \href{https://doi.org/10.1007/s00032-025-00422-2}{Milan J. Math. \textbf{93} (2025), 551--555}.
+Numbering follows \href{https://arxiv.org/abs/2404.11190}{arXiv:2404.11190}.
+\bibitem{BKO} D. Bate, I. Kangasniemi and T. Orponen,
+\emph{Cheeger's differentiation theorem via the multilinear Kakeya inequality}.
+\href{https://wrap.warwick.ac.uk/id/eprint/174838/}{Pure Appl. Funct. Anal.
+\textbf{8} (2023), no.~6, 1587--1602} (published version).
+\href{https://arxiv.org/abs/1904.00808}{arXiv:1904.00808}.
+\bibitem{CKLR} E. Caputo, J. Koivu, D. Lu\v ci\'c and T. Rajala,
+\emph{Closed \(BV\)-extension and \(W^{1,1}\)-extension sets}.
+\href{https://doi.org/10.1016/j.jfa.2025.111319}{J. Funct. Anal. \textbf{290} (2026), no.~7, Paper No.~111319}.
+Numbering follows \href{https://arxiv.org/abs/2503.15716}{arXiv:2503.15716}.
+\bibitem{Cheeger} J. Cheeger, \emph{Differentiability of Lipschitz functions
+on metric measure spaces}. \href{https://doi.org/10.1007/s000390050094}{Geom. Funct. Anal. \textbf{9} (1999), no.~3, 428--517}.
+
+\bibitem{Brezis} H. Brezis,
+\emph{Functional Analysis, Sobolev Spaces and Partial Differential Equations}.
+\href{https://doi.org/10.1007/978-0-387-70914-7}{Universitext, Springer, New York, 2011}.
+\bibitem{Caputo} E. Caputo, J. Koivu and T. Rajala,
+\emph{Sobolev, BV and perimeter extensions in metric measure spaces}.
+\href{https://doi.org/10.54330/afm.143899}{Ann. Fenn. Math.
+\textbf{49} (2024), no.~1, 135--165}.
+\bibitem{Mc} E. J. McShane, \emph{Extension of range of functions}.
+\href{https://doi.org/10.1090/S0002-9904-1934-05978-0}{Bull. Amer. Math. Soc.
+\textbf{40} (1934), no.~12, 837--842}.
+
+\bibitem{HKT} P. Haj{\l}asz, P. Koskela and H. Tuominen,
+\emph{Sobolev embeddings, extensions and measure density condition}.
+\href{https://doi.org/10.1016/j.jfa.2007.11.020}{J. Funct. Anal.
+\textbf{254} (2008), no.~5, 1217--1234}.
+\bibitem{PlanarPI} M. Garc\'ia-Bravo and T. Rajala,
+\emph{Extension properties of planar subsets supporting a weak
+\((1,1)\)-Poincar\'e inequality}.
+Preprint, 7 September 2026,
+\href{https://arxiv.org/abs/2609.07790}{arXiv:2609.07790}.
+\end{thebibliography}
+\end{document}
