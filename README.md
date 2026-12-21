@@ -18,7 +18,7 @@ I direct these investigations with assistance from OpenAI’s ChatGPT 6.3 Astra,
 
 1. **From nonlinear to linear Sobolev W¹,¹-extensions on bounded Euclidean domains** · v0.1 · 20 December 2026  
    [Proof guide](https://tmrajala.github.io/ai-mathematics/linear-extension.html) · [PDF](linear-extension.pdf) · [LaTeX](linear-extension.tex)
-2. **Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces** · v0.1 · 20 December 2026  
+2. **Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces** · v0.2 · 21 December 2026  
    [Proof guide](https://tmrajala.github.io/ai-mathematics/nonlinear-extension.html) · [PDF](nonlinear-extension.pdf) · [LaTeX](nonlinear-extension.tex)
 
 ## Questions and corrections
