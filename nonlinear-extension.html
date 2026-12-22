@@ -61,7 +61,7 @@
 <p>This note addresses <a href="https://arxiv.org/abs/2503.15716">Question 1.3 in the preprint by Caputo, Koivu, Lučić and Rajala</a>. The paper appeared in <a href="https://doi.org/10.1016/j.jfa.2025.111319"><em>J. Funct. Anal.</em> 290 (2026), no. 7, 111319</a>. The authors proved the implication for compact planar sets with finitely many complementary components. In the proposed generalization, the extension may depend nonlinearly on the input.</p>
 <p>I find the current proof strategy conceptually satisfying. By Proposition 3.2 and Remark 3.3 of the cited paper, we may first replace E by the closure of its density-one points. For a Lipschitz function with bounded support, we use a McShane extension near this representative and a Lipschitz approximation of a BV extension farther away. We join the two in a thin transition region.</p>
 <p>To treat a general W¹,¹(E) function, we use the <a href="https://doi.org/10.2140/apde.2024.17.455">density theorem of Eriksson-Bique and Soultanis</a> to approximate it in the Sobolev norm, hence also in the BV(E) norm, by Lipschitz functions with bounded support. Since the extension need not be linear, we choose the approximations so that the successive differences have summable BV(E) norms. We then extend those differences individually and sum the extensions.</p>
-<p>One question that interests me is whether a closed set in a PI space that admits a bounded linear BV-extension operator also admits a bounded linear W¹,¹-extension operator. This is related to the <a href="linear-extension.html">linearity problem for bounded Euclidean domains</a>.</p>
+<p>One question that interests me is whether a closed set in a PI space that admits a bounded linear BV-extension operator also admits a bounded linear W¹,¹-extension operator. This is related to the <a href="linear-extension.html">linear extension problem for closed Euclidean sets and bounded domains</a>.</p>
 <h2>Guide to the proof</h2>
 <ol>
 <li><a href="nonlinear-extension.pdf#page=5">Lemma 2.4 · Approximation in the Sobolev norm · p. 5</a><br>Finite Hausdorff dimension gives Lipschitz density in the Newtonian norm. The equivalence of Sobolev definitions transfers this to the test-plan formulation.</li>
@@ -71,12 +71,12 @@
 </ol>
 <h2>Provenance and status</h2>
 <p>On 21 December 2026, Tapio Rajala completed an initial check of all the arguments, including the quantitative estimate in Theorem 1.1. Both the arguments and the exposition still need revision. The proofs have not been formally verified in Lean.</p>
-<p><a href="https://github.com/tmrajala/ai-mathematics/commits/main/nonlinear-extension.tex">Revision history</a> · <a href="https://github.com/tmrajala/ai-mathematics/issues">Open discussions and corrections</a></p>
+<p><a href="https://github.com/tmrajala/ai-mathematics/commits/main/nonlinear-extension.tex">Revision history</a> · <a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback</a></p>
 <h2>Related note</h2>
-<p><a href="linear-extension.html">From nonlinear to linear Sobolev W¹,¹-extensions on bounded Euclidean domains</a></p>
+<p><a href="linear-extension.html">Linear BV and Sobolev extensions from closed sets in Euclidean spaces</a></p>
 </article>
 </main>
-<footer><span>Tapio Rajala · Mathematical research notes</span><a href="https://github.com/tmrajala/ai-mathematics/issues">Questions &amp; corrections ↗</a>
+<footer><span>Tapio Rajala · Mathematical research notes</span><a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback ↗</a>
 </footer>
 </body>
 </html>

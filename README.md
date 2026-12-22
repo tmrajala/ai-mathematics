@@ -16,13 +16,17 @@ I direct these investigations with assistance from OpenAI’s ChatGPT 6.3 Astra,
 
 ## Notes
 
-1. **From nonlinear to linear Sobolev W¹,¹-extensions on bounded Euclidean domains** · v0.1 · 20 December 2026  
+1. **Linear BV and Sobolev extensions from closed sets in Euclidean spaces** · v0.2 · 22 December 2026  
    [Proof guide](https://tmrajala.github.io/ai-mathematics/linear-extension.html) · [PDF](linear-extension.pdf) · [LaTeX](linear-extension.tex)
 2. **Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces** · v0.3 · 21 December 2026  
    [Proof guide](https://tmrajala.github.io/ai-mathematics/nonlinear-extension.html) · [PDF](nonlinear-extension.pdf) · [LaTeX](nonlinear-extension.tex)  
    **Initial human check complete.** On 21 December 2026, Tapio Rajala completed an initial check of all the arguments, including the quantitative estimate in Theorem 1.1. Both the arguments and the exposition still need revision. The proofs have not been formally verified in Lean.
+3. **Multicuts and linear extension of terminal data on finite grids** · v0.1 · 22 December 2026  
+   [Proof guide](https://tmrajala.github.io/ai-mathematics/grid-multicut.html) · [PDF](grid-multicut.pdf) · [LaTeX](grid-multicut.tex)
 
-## Questions and corrections
+For a first introduction to multicuts, start with the square on page 2 of Note 03. Note 01 uses Proposition 5.1 of Note 03 for the grid step and Note 02 for individual extensions and density. The original domain question is now Corollary 1.2. The PI-space versions of the discrete and linear arguments are under development.
+
+## Comments and feedback
 
 I welcome comments on all the drafts. Please send corrections only for parts of the proofs where I explicitly say that I’ve checked the argument myself. Include the note number, version and relevant page or equation when you [open an issue](https://github.com/tmrajala/ai-mathematics/issues/new). Please check the latest version before relying on an argument.
 

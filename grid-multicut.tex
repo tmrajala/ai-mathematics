@@ -1,0 +1,1032 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{pict2e,lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{154D59}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Multicuts and linear extension of terminal data on finite grids}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Multicuts on finite grids}
+\fancyhead[R]{\small Verification draft\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}\newtheorem{rem}[thm]{Remark}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\W}{W^{1,1}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\mass}{\mathbf M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bd}{\partial}
+\newcommand{\res}{\mathbin{\llcorner}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\less}{\lesssim_{\Om}}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{spt}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\intr}{int}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+
+\newcommand{\sig}{\sigma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\edges}{\mathcal E}
+\newcommand{\avQ}[2]{\langle #1\rangle_{#2}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\lipa}{\operatorname{lip}_{\mathrm a}}
+\newcommand{\bs}{\operatorname{Lip}_{\mathrm{bs}}}
+\DeclareMathOperator{\spt}{spt}
+\DeclareMathOperator{\lip}{lip}
+\setcounter{tocdepth}{2}\hypersetup{bookmarksdepth=2}
+\setcounter{secnumdepth}{2}
+\raggedbottom\widowpenalty=9000\clubpenalty=9000
+
+\newcommand{\la}{\operatorname{lip}_{\rm a}}
+\newcommand{\per}{\operatorname{Per}}
+\newcommand{\av}{\mathop{\mathrm{avg}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Col}{\mathcal C}
+\newcommand{\proofstep}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\guide}[1]{\par\medskip\noindent{\color{ink}\sffamily\bfseries #1}\par\nobreak\smallskip\noindent}
+\newtheorem{cor}[thm]{Corollary}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\sffamily\color{ink}NOTE 03 \quad / \quad v0.1 \quad / \quad VERIFICATION DRAFT \quad / \quad 22 DECEMBER 2026}
+\par\bigskip
+{\noindent\huge\bfseries Multicuts and linear extension of\\terminal data on finite grids\par}
+\bigskip\noindent{\color{ink}\rule{\linewidth}{0.8pt}}
+
+\begin{abstract}
+Suppose certain pairs of vertices in a grid must be disconnected.
+How many edges do we have to remove? We compare this integer problem
+with one in which each edge may be assigned a fractional length.
+We then use the comparison to construct a single linear rule for
+filling in missing values of a function on the grid, with a bound on
+the total variation that depends only on dimension.
+\end{abstract}
+\guide{The result used in Note 01}
+On \(G=\{1,\ldots,2^m\}^n\), join vertices that differ by one in
+one coordinate and agree in all the others. Let \(S\) be any
+nonempty subset, called the terminals. For \(a:S\to\R\) we seek a
+function \(La:G\to\R\) equal to \(a\) on \(S\). The proposed
+Proposition~\ref{completion} gives one positive linear operator
+preserving constants, with
+\[
+ \boxed{\quad\TV_G(La)\le A_n\min_{f|_S=a}\TV_G(f),\qquad
+ \TV_G(f)=\sum_{\{u,v\}\in\edges(G)}|f(u)-f(v)|.\quad}
+\]
+The minimum exists by clamping all values to the range between the
+smallest and largest terminal values and using compactness.
+The same \(L\) must work for every \(a\). The constant is independent
+of both the mesh and the placement of the terminals.
+
+\guide{How to read this note}
+Start with the square on page~\pageref{square}. Section~\ref{statements}
+states the two finite estimates. If the selection proof in
+Section~\ref{localtrace} feels unmotivated, read the first part of
+Section~\ref{rounding} first. It explains which measure we want to
+control. Section~\ref{terminal} can be read independently by assuming
+Theorem~\ref{cut}.
+
+\guide{Scope}
+This is the discrete part of the former Note 01, expanded into a
+separate argument. It uses no Sobolev extension theorem. A version
+for discretizations of PI spaces is under development. All proofs
+here concern full Euclidean grids with unit edge costs.
+
+\vfill\noindent{\color{ink}\rule{\linewidth}{0.5pt}}
+\par\smallskip\noindent{\small\textbf{Human verification incomplete.}
+Tapio Rajala directed this investigation and prompted OpenAI ChatGPT 6.3 Astra,
+which proposed substantial parts of the arguments and drafted the text.
+The proofs may contain errors and have not been verified in Lean.\par}
+\clearpage
+
+\section{A first multicut}\label{square}
+Take the square with vertices \(A,B,C,D\) in cyclic order. Its
+four sides are edges. We want to disconnect \(A\) from \(C\)
+and \(B\) from \(D\) simultaneously. These two pairs are called
+\emph{demands}. The diagonals below mark demands and cannot be
+used as edges of a path.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\newcommand{\vertices}{
+\put(12,9){\circle*{5}}\put(92,9){\circle*{5}}
+\put(12,69){\circle*{5}}\put(92,69){\circle*{5}}
+\put(0,66){\(A\)}\put(98,66){\(B\)}\put(98,6){\(C\)}\put(0,6){\(D\)}}
+\newcommand{\sides}{\put(12,9){\line(0,1){60}}\put(92,9){\line(0,1){60}}}
+\newcommand{\horiz}{\put(12,9){\line(1,0){80}}\put(12,69){\line(1,0){80}}}
+\small
+\begin{tabular}{ccc}
+\begin{picture}(110,87)\thicklines\sides\horiz
+{\color{ink}\multiput(12,9)(10,7.5){8}{\line(4,3){5}}
+\multiput(12,69)(10,-7.5){8}{\line(4,-3){5}}}\vertices\end{picture}
+&
+\begin{picture}(110,87)\thicklines\sides\horiz\vertices
+{\color{ink}\put(46,76){\(\frac12\)}\put(46,17){\(\frac12\)}
+\put(20,36){\(\frac12\)}\put(78,36){\(\frac12\)}}\end{picture}
+&
+\begin{picture}(110,87)\thicklines\sides\vertices
+{\color{ink}\multiput(12,9)(10,0){8}{\line(1,0){5}}
+\multiput(12,69)(10,0){8}{\line(1,0){5}}
+\multiput(48,4)(0,60){2}{\line(1,1){10}}
+\multiput(48,14)(0,60){2}{\line(1,-1){10}}}\end{picture}\\
+Two demands & Fractional lengths & Delete \(AB,CD\)
+\end{tabular}
+\end{center}
+
+\guide{Integer problem}
+A multicut is a set of edges whose deletion leaves no path for any
+demand. Deleting one side leaves a connected path through all four
+vertices. Deleting the two horizontal sides leaves the components
+\(\{A,D\}\) and \(\{B,C\}\), so the minimum is two. Deleting
+two adjacent sides can fail. For instance deleting \(AB,AD\)
+leaves the path \(B,C,D\).
+
+\guide{Fractional problem}
+Assign each side a number \(p_e\ge0\). Require every demand path
+to have sum at least one. It is enough to test simple paths since
+erasing a loop cannot increase length. Here the four tests are
+\[
+\begin{array}{ll}
+p_{AB}+p_{BC}\ge1,&p_{AD}+p_{DC}\ge1,\\
+p_{BA}+p_{AD}\ge1,&p_{BC}+p_{CD}\ge1.
+\end{array}
+\]
+Edges are undirected. Adding the first row gives \(\sum_e p_e\ge2\).
+Giving every side length \(1/2\) attains two. So does assigning
+one to each deleted side in the right picture and zero elsewhere.
+
+\guide{What rounding asks}
+Every integral solution gives a feasible fractional one by its
+indicator. Rounding goes in the more difficult direction. Given
+\emph{any} feasible \(p\), find an integral solution of size at most
+\(C_n\sum_e p_e\). The square happens to have equality of the two
+optima. Even here independently deleting edges with \(p_e>1/2\)
+would delete nothing. The choices must respect whole paths.
+
+\guide{Check the example against the proof}
+For the middle picture the distance from \(A\) takes the values
+\(0,1/2,1,1/2\) in cyclic order. The closed ball of radius \(1/4\)
+is just \(\{A\}\). For the right picture give the two deleted
+edges length one and the other edges length zero. The same ball
+is now \(\{A,D\}\). The grid did not move. Only the assigned
+lengths changed. This is the second geometry in Section~\ref{statements}.
+\clearpage
+\guide{A cube where the two optima differ}
+On the three-dimensional cube \(\{1,2\}^3\), demand separation
+of every pair at graph distance two. These are the twelve face
+diagonals. Again assign \(1/2\) to each edge. Every demand path
+uses at least two edges, so this is feasible and costs six.
+
+At any vertex each pair of incident edges forms a two-edge
+demand path. If the three lengths there are \(a,b,c\), then
+\[
+ a+b\ge1,\quad b+c\ge1,\quad c+a\ge1,\qquad
+ a+b+c\ge3/2 .
+\]
+Summing over eight vertices counts each edge twice, proving the
+fractional lower bound six. In an integral solution at most one
+edge can survive at each vertex. Hence at most four edges survive,
+and the four edges parallel to one coordinate axis work. The
+minimum cut costs \(12-4=8\). Thus a rounding factor of one fails
+even on this small grid.
+
+\guide{Why does a cut problem enter a linear extension problem?}
+A function \(1_D\) has variation exactly equal to the number of
+edges crossing from \(D\) to its complement. For a real function,
+\[
+ |f(u)-f(v)|=\int_{\R}|1_{\{f>t\}}(u)-1_{\{f>t\}}(v)|\,dt.
+\]
+Thus variation is the integral of the costs of these elementary
+cuts. A multicut may create many components. In Section~\ref{terminal}
+we use them to group vertices that can be sent to a single terminal.
+
+\guide{Why a minimizer for each input is insufficient}
+Take the \(4\)-by-\(4\) grid. Prescribe every vertex except
+\(v=(2,2)\). The only part of the cost affected by its value \(t\)
+is \(\sum_{w\sim v}|t-a(w)|\). For any terminal datum equal to one
+at a single neighbor and zero elsewhere the unique minimizer is
+\(t=0\). Adding the four such data gives one at all four neighbors,
+so now the unique minimizer is \(t=1\). Linearity would have given
+zero. This is why a fixed multiplicative loss is meaningful even on
+a very small grid.
+
+\guide{Three separate choices}
+\begin{enumerate}
+\item For each length array we may choose a different multicut.
+\item Using these cuts we find, for every auxiliary metric, a map
+from the vertices to the terminals fixing each terminal. This is
+a \emph{retraction}. It may still depend on that metric.
+\item A separation argument gives one probability distribution of
+retractions that controls every input. Evaluate the terminal
+data at the random image of each vertex and take the expectation.
+\end{enumerate}
+
+\guide{A concrete retraction}
+Return to the square with terminals \(A,C\). After cutting \(AB,CD\)
+map the left component to \(A\) and the right to \(C\). Cutting
+\(AD,BC\) gives another retraction. Averaging the two rules gives
+the value \((a(A)+a(C))/2\) at both free vertices. Each side
+contributes half the difference of the prescribed values, and the
+total is \(2|a(A)-a(C)|\). This is optimal since the two edge-disjoint
+paths from \(A\) to \(C\) each cost at least \(|a(A)-a(C)|\).
+\clearpage
+\section{The two grid estimates}\label{statements}
+Fix integers \(n\ge2\) and \(m\ge0\), \(N=2^m\) and \(d=n-1\). Write \(G=\{1,\ldots,N\}^n\)
+for the vertex set and also for the graph whose edges are the
+unordered pairs \(\{v,w\}\) with \(\sum_j|v_j-w_j|=1\).
+Each edge is counted once. For \(A\subseteq G\), put
+\[
+ \edges(A)=\{e:e\subset A\},\qquad
+ \partial_e A=\{e:|e\cap A|=1\}.
+\]
+Thus \(\partial_e G=\varnothing\). A dyadic cube of side \(s=2^k\),
+\(0\le k\le m\), is a product of intervals of integers
+\(\{js+1,\ldots,(j+1)s\}\) contained in the grid. We denote its
+side by \(s_Q\) and its cardinality by \(|Q|=s_Q^n\).
+The root is \(G\). A proper cube has one parent of twice its side.
+Two intersecting dyadic cubes are nested, possibly equal. At most
+\(2n s_Q^d\) edges leave \(Q\), by counting its faces.
+
+\step{Lengths and costs.}
+Assign each edge a number \(p_e\ge0\). Set
+\[
+ p(Q)=\sum_{e\in\edges(Q)}p_e,\qquad
+ d_p(x,y)=\min_{\gamma:x\to y}\sum_{e\in\gamma}p_e .
+\]
+Here a path is a finite sequence of neighbors. Repetitions can be
+removed when taking the minimum. Paths for \(d_p\) may leave \(Q\)
+even for \(x,y\in Q\). Zero lengths can give distinct vertices
+distance zero. We use closed balls \(B_{d_p}(z,r)=\{v:d_p(z,v)\le r\}\).
+The cubes depend only on the integer coordinates. The balls depend
+on the assigned lengths.
+
+
+\guide{Two ways of being close}
+A cube records the original coordinates. The ball \(B_{d_p}(z,t)\)
+records reachability with budget \(t\), and may be geometrically
+disconnected inside a given cube since paths can leave the cube.
+Write \(d=n-1\) throughout. The power \(s_Q^d\) is the scale of
+a face. A singleton has side one and no internal edges.
+\begin{thm}[Joint concentration]\label{joint}
+Every probability measure \(\lambda\) on \(G\) satisfies
+\[
+ \max_{Q,z}\frac{\lambda(Q\cap B_{d_p}(z,1/4))}{(s_Q/N)^d}
+ \ge \frac{c_n}{1+p(G)/N^d}.
+\]
+The maximum ranges over all dyadic cubes and all \(z\in G\).
+\end{thm}
+
+A \emph{demand} is a pair of vertices to be disconnected. The
+lengths are \emph{feasible} if every path joining the endpoints
+of each demand has length at least one. A \emph{multicut} is an
+edge set \(F\) such that removing \(F\) disconnects each demand.
+Equivalently, every demanded path contains an edge of \(F\).
+Deletion costs one per edge regardless of its length. Assigning
+lengths \(1_F\) to edges gives a feasible length array for every
+multicut. The reverse bound up to a constant is called rounding.
+\begin{thm}[Full-grid multicut]\label{cut}
+For any demand list and any feasible \(p\), some multicut satisfies
+\(|F|\le C_n p(G)\). Constants \(C_n,c_n>0\) in the grid argument
+depend only on \(n\), and may change from line to line.
+\end{thm}
+
+\step{Relation to the multicut literature.}
+Minimizing \(p(G)=\sum_e p_e\) under the path constraints is the
+standard fractional multicut problem with unit edge costs. The lengths
+are variables in the relaxation. They need not be equal, even though
+deleting any edge costs one. For \(k\) demands the general bound is
+\(O(\log(k+1))\) by Garg, Vazirani and Yannakakis \cite{GVY}.
+In dimension two, Theorem~\ref{cut} already follows from the planar
+multiflow--multicut bound of Tardos and Vazirani \cite{TV93}.
+Indeed, the total value of any feasible fractional multiflow is at
+most \(p(G)\) by summing the path inequalities against the flow and
+using the unit edge capacities.
+
+For a study of unweighted rectangular grids see Bentz, Costa and
+Roupin \cite{BCR}. Their work includes hardness of exact optimization
+for unrestricted terminal locations and specific results for
+two-sided terminal placements. We seek a bound on the ratio of
+optima. Our argument uses a minimum cut for comparison and makes
+no claim about running time.
+
+The excluded-minor bounds of \cite{TV93,CF} do not give a constant
+depending only on \(n\) for \(n\ge3\). In two adjacent layers of
+a three-dimensional grid take all \(N\) rows in the first layer
+and all \(N\) columns in the second. These disjoint paths are branch
+sets of a \(K_{N,N}\) minor, since each row is joined to each column
+by a vertical edge. Contracting a perfect matching also gives a
+\(K_N\) minor. Higher-dimensional grids contain the same construction.
+
+\step{What the proof uses.}
+The proof in Section~\ref{rounding} works on the full grid with arbitrary demand pairs.
+It uses the local mass estimate \eqref{goal}, which is stronger than
+the probability formulation of Theorem~\ref{joint}. The separate
+term \(b\) in \eqref{goal} is essential to our argument when
+\(p(G)\ll N^{n-1}\).
+
+\section{Concentration by a localized trace estimate}\label{localtrace}
+For a nonnegative vertex measure \(\lambda\), write
+\(\lambda(A)=\sum_{v\in A}\lambda(v)\), where \(\lambda(v)\) is
+its mass at \(v\). No normalization is required. Put
+\[
+ D=\max_{Q,z}\frac{\lambda(Q\cap B_{d_p}(z,1/4))}{s_Q^d},
+ \qquad b=\max_z\lambda(B_{d_p}(z,1/4)).
+\]
+Our aim is the following estimate with coefficient one on \(b\).
+\begin{equation}\label{goal}
+ \boxed{\lambda(G)\le b+C_nD p(G).}
+\end{equation}
+Taking the root in the definition of \(D\) gives \(b\le DN^d\).
+If \(\lambda(G)=1\), rearranging gives
+\(DN^d\ge(1+C_np(G)/N^d)^{-1}\), which implies Theorem~\ref{joint}.
+We keep \(b\) separate because in Section~\ref{rounding} it will
+have a better bound than \(DN^d\).
+
+\subsection{Coordinate paths and the discrete Poincaré inequality}
+For \(f:G\to\R\) and a cube \(Q\) of side \(s\), use counting measure
+for the mean and the unweighted sum for the variation.
+\[
+ (f)_Q=\frac1{|Q|}\sum_{v\in Q}f(v),\qquad
+ \TV_Q(f)=\sum_{\{v,w\}\in\edges(Q)}|f(v)-f(w)|.
+\]
+For each \emph{ordered} pair \((z,v)\in Q^2\) join \(z\) to \(v\)
+by the path \(\gamma_{zv}\) changing coordinates \(1,\ldots,n\) in
+this order, monotonically in each coordinate. It stays in \(Q\).
+
+\begin{lem}[Path count]\label{paths}
+Every edge of \(Q\) occurs on at most \(s^{n+1}\) of these paths.
+Consequently
+\begin{equation}\label{P}
+ \sum_{v\in Q}|f(v)-(f)_Q|\le s\TV_Q(f).
+\end{equation}
+\end{lem}
+\begin{proof}
+Fix an edge parallel to coordinate \(j\). When the path crosses
+it, the coordinates with index less than \(j\) have their final
+values and those greater than \(j\) have their initial values.
+Hence \(v_i\) is fixed for \(i<j\) and \(z_i\) for \(i>j\).
+There are at most \(s^{n-1}\) choices of the other coordinates
+outside \(j\), and \(s^2\) choices for \((z_j,v_j)\), counting
+both orientations. For example, on a square an edge in the first
+direction fixes the starting row, leaving two columns and the
+ending row free. The triangle inequality now gives
+\[
+ \sum_v|f(v)-(f)_Q|
+ \le s^{-n}\sum_{z,v\in Q}|f(v)-f(z)|
+ \le s^{-n}s^{n+1}\TV_Q(f).
+\]
+\end{proof}
+
+\subsection{The trace inequality on subcubes}
+This is a finite dyadic analogue of the Meyers--Ziemer trace
+inequality \cite{MZ}. We give the local argument to keep the volume
+term explicit and use only edges internal to the cube.
+\begin{lem}\label{tracelem}
+Suppose \(\mu\) is a nonnegative measure on \(Q\) and
+\(\mu(R)\le D s_R^d\) for every dyadic subcube \(R\subseteq Q\),
+including singletons and \(Q\) itself. Then
+\begin{equation}\label{trace}
+ \sum_{v\in Q}|f(v)|\mu(v)
+ \le C_nD\left(\TV_Q(f)+s_Q^{-1}\sum_{v\in Q}|f(v)|\right).
+\end{equation}
+\end{lem}
+\begin{proof}
+First let \(f=1_A\) for \(A\subset Q\). If \(|A|>|Q|/2\), then
+\(\mu(A)\le D s_Q^{n-1}\le 2D|A|/s_Q\). This explains why
+the volume term occurs even when the variation is zero.
+
+Otherwise, for each vertex of \(A\) start at its singleton and
+ascend to the first dyadic ancestor \(R\) with
+\(\beta_R=|A\cap R|/|R|\le1/2\). It exists since \(Q\) qualifies.
+The preceding child has fraction greater than \(1/2\) and volume
+\(2^{-n}|R|\). Thus \(2^{-n-1}<\beta_R\le1/2\).
+Keep the inclusion-maximal cubes among those selected. They are
+disjoint and cover \(A\). On each such cube,
+\[
+ 2^{-n-1}|R|\le 2\beta_R(1-\beta_R)|R|
+ =\sum_{v\in R}|1_A(v)-\beta_R|
+ \le s_R\TV_R(1_A)
+\]
+by \eqref{P}. Therefore
+\[
+ \mu(A)\le \sum_R D s_R^{n-1}
+ \le 2^{n+1}D\sum_R\TV_R(1_A)
+ \le 2^{n+1}D\TV_Q(1_A).
+\]
+The last inequality uses only internal edges of disjoint cubes.
+
+For general \(f\) put \(A_t=\{v\in Q:|f(v)|>t\}\). Integrate
+the indicator estimate over \(0<t<\infty\). At each vertex
+\(\int_0^\infty 1_{A_t}(v)\,dt=|f(v)|\). On an edge \(\{v,w\}\)
+the two indicators differ on an interval of length
+\(\big||f(v)|-|f(w)|\big|\le |f(v)-f(w)|\). This proves
+\eqref{trace}, for instance with \(C_n=2^{n+1}\).
+\end{proof}
+
+\step{Where the measure will come from.}
+For any \(U\subseteq Q\cap B_{d_p}(x,1/4)\), take
+\(\mu(A)=\lambda(A\cap U)\). Then
+\(\mu(R)\le\lambda(R\cap B_{d_p}(x,1/4))\le D s_R^d\)
+even if \(x\notin R\). No such growth bound on unrestricted
+\(\lambda\) will be used.
+
+\subsection{Localizing the edge sum}\label{locdefs}
+Rescale by \(w_e=32p_e\), \(\rho=32d_p\). Thus the radius \(1/4\)
+in the definitions of \(D,b\) is now 8. Define the truncated distance
+and local edge sum by
+\[
+ f_x(v)=\min\{1,\rho(x,v)\},\qquad
+ E_x(Q)=\sum_{\substack{e\in\edges(Q)\\ e\cap B_\rho(x,2)\ne\varnothing}}w_e .
+\]
+These definitions use all the original vertices. In particular an
+edge with just one endpoint in the radius-two ball is counted with
+its full weight. The following three bounds will be used separately.
+\begin{enumerate}
+\item For any edge \(\{v,w\}\),
+\(
+ |f_x(v)-f_x(w)|\le\rho(v,w)\le w_{\{v,w\}}.
+\)
+If the left side is positive, an endpoint is at distance less than
+one from \(x\). Hence \(\TV_Q(f_x)\le E_x(Q)\).
+\item If \(\rho(x,z)\le1/2\), an edge with unequal \(f_z\) values
+has an endpoint within distance \(1+1/2<2\) of \(x\). In particular
+\(\TV_Q(f_z)\le E_x(Q)\), with \(x\) still the center of the sum.
+\item Truncation preserves the triangle inequality because
+\(\min(1,a+b)\le\min(1,a)+\min(1,b)\) for \(a,b\ge0\).
+Thus \(f_y(v)\le f_z(y)+f_z(v)\).
+\end{enumerate}
+
+\begin{lem}[Overlap]\label{ol}
+Suppose \((Q_i,x_i)\) is a finite list with \(x_i\in Q_i\), and
+whenever \(i\ne j\) and \(Q_i\cap Q_j\ne\varnothing\) one has
+\(\rho(x_i,x_j)>8\). Then
+\begin{equation}\label{overlap}
+ \sum_i E_{x_i}(Q_i)\le 2\sum_{e\in\edges(G)}w_e.
+\end{equation}
+\end{lem}
+\begin{proof}
+Fix one edge \(e=\{v,w\}\). Every cube counting \(e\) contains
+both \(v,w\). Among these indices, the radius-two balls are pairwise
+disjoint, since a common vertex would put their centers within
+distance four. At most one such ball contains \(v\), and at most
+one contains \(w\). This gives the factor two, even if an arbitrarily
+long chain of nested cubes contains \(e\).
+\end{proof}
+
+\step{Why use several radii?}
+We will find an auxiliary vertex within radius \(1/2\), truncate its
+distance function at 1, and bound its variation using radius 2.
+At each selection we remove vertices up to radius 8. This last,
+larger radius guarantees the separation in Lemma~\ref{ol}.
+
+\subsection{Proof of the joint concentration theorem}
+\guide{The accounting to check}
+At each step we remove vertices \(U\), paying for their mass with
+one localized edge sum \(E_x(Q)\). We must prove both that the
+payment suffices and that the same edge is never charged more than
+twice. The first is a local estimate. The second uses the order of
+selection and the nesting of dyadic cubes.
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+We prove \eqref{goal} by removing sets of vertices and charging
+their mass to localized edge sums.
+\step{Selection of the cubes.}
+Set \(\alpha=1/8\) and \(\tau=2^{-n-6}\). First set aside
+\(Y_0=\{x:(f_x)_G\le\alpha\}\). For each \(x\in Y_0\),
+\[
+ \tfrac12|G\setminus B_\rho(x,1/2)|
+ \le\sum_{v\in G} f_x(v)\le |G|/8 .
+\]
+Any two of these balls intersect because each contains at least
+three quarters of \(G\). Fixing \(x_0\in Y_0\) when possible gives
+\(Y_0\subseteq B_\rho(x_0,1)\). Hence \(\lambda(Y_0)\le b\),
+also when \(Y_0\) is empty.
+
+\step{The iteration.}
+Initially \(Y=G\setminus Y_0\). Only \(Y\) changes. It records
+which vertices still require a mass estimate.
+\begin{enumerate}
+\item Consider \emph{all} pairs \((Q,x)\) with \(x\in Y\cap Q\).
+A pair is eligible when either of these tests succeeds.
+\[
+ \text{(a)}\quad E_x(Q)>\tau s_Q^d
+ \qquad\text{or}\qquad
+ \text{(b)}\quad (f_x)_Q\le\alpha .
+\]
+\item Choose an eligible pair of largest side among all eligible
+pairs. Break ties arbitrarily. Record \(U=Y\cap Q\cap B_\rho(x,8)\).
+\item Replace \(Y\) by \(Y\setminus U\) and repeat until empty.
+In discussing one iteration, \(Y\) always means its value before
+the removal.
+\end{enumerate}
+A remaining vertex gives an eligible singleton by (b).
+Each \(U\) contains \(x\), so the algorithm terminates. Its sets
+\(U\) partition \(G\setminus Y_0\).
+
+\step{Two consequences of maximal side.}
+An average such as \((f_x)_Q\) always uses all \(|Q|\) vertices,
+even those already removed. Thus a pair can disappear but cannot
+become newly eligible. The selected sides are nonincreasing.
+If a later cube meets an earlier one, the later cube is contained
+in the earlier one, allowing equality. Its selected vertex was
+present at the earlier step and survived the removal. It must
+therefore be farther than 8 from the earlier selected vertex.
+This verifies precisely the hypothesis of \eqref{overlap}.
+
+Also, if \(Q\ne G\) is selected and \(P\) is its parent, then
+\emph{both} (a) and (b) fail on \(P\) for every \(y\in Y\cap Q\).
+Otherwise \((P,y)\) would be eligible and larger. It matters here
+that the maximization was over all centers, not just \(x\).
+
+\step{The mass removed in one iteration.}
+We prove \(\lambda(U)\le C_nD E_x(Q)\). If (a) holds, including
+when both tests hold, this follows directly from
+\[
+ \lambda(U)\le\lambda(Q\cap B_\rho(x,8))
+ \le D s_Q^d < (D/\tau) E_x(Q)
+\]
+when \(D>0\). For \(D=0\) all masses vanish. Assume from now on
+that (a) fails. Then \(E_x(Q)\le\tau s_Q^d\) and \((f_x)_Q\le\alpha\).
+Here \(Q\ne G\), since \(x\notin Y_0\).
+
+\step{Lower bound for the mean distance from each remaining vertex.}
+Write \(s=s_Q\) and let \(P\) be its parent. For every \(y\in Y\cap Q\),
+\((f_y)_P>\alpha\) and \(E_y(P)\le\tau(2s)^d\).
+Using \eqref{P} on \(P\), we have
+\begin{align*}
+ |(f_y)_Q-(f_y)_P|
+ &\le s^{-n}\sum_{v\in Q}|f_y(v)-(f_y)_P|\\
+ &\le s^{-n}(2s)\TV_P(f_y)
+ \le s^{-n}(2s)\tau(2s)^{n-1}=2^n\tau .
+\end{align*}
+In particular
+\begin{equation}\label{far}
+ (f_y)_Q>\alpha-2^n\tau\qquad(y\in Y\cap Q).
+\end{equation}
+
+\step{Upper bound from a vertex chosen in the full cube.}
+Let \(Z=Q\cap B_\rho(x,1/2)\). The same counting argument used
+on \(G\) gives \(|Z|\ge3s^n/4\). For \(z\in Z,v\in Q\), take
+the coordinate path \(\gamma_{zv}\) of Lemma~\ref{paths}. We claim
+\[
+ f_z(v)\le\sum_{\substack{e\in\gamma_{zv}\\
+ e\cap B_\rho(x,2)\ne\varnothing}} w_e.
+\]
+If the path stays in the ball, the right side is its full length.
+Otherwise let \(v'\) be the first vertex outside. Every edge through
+the first exit, including the crossing edge, meets the ball. The
+prefix has length at least \(\rho(z,v')\ge\rho(x,v')-\rho(x,z)>
+2-1/2>1\), whereas \(f_z(v)\le1\). No return after the exit affects
+this estimate.
+
+Summing over \(Z\times Q\) counts each contributing edge at most
+\(s^{n+1}\) times by Lemma~\ref{paths}. Consequently
+\[
+ \frac1{|Z|}\sum_{z\in Z}\sum_{v\in Q} f_z(v)
+ \le \frac{s^{n+1}}{|Z|}E_x(Q)\le\tfrac43 s E_x(Q).
+\]
+
+\step{Why the two bounds are compatible.}
+Choose \(z\in Z\) with inner sum at most the last average.
+Divide the sum by \(s^n\) and use the failure of (a). The localized
+variation estimate from Section~\ref{locdefs} gives the third bound.
+\begin{equation}\label{small}
+ \sum_{v\in Q} f_z(v)\le 2s E_x(Q),\qquad
+ (f_z)_Q\le 2\tau,\qquad \TV_Q(f_z)\le E_x(Q).
+\end{equation}
+The selected \(x\) must belong to \(Y\), while \(z\) was chosen
+in the full set \(Z\). In fact \(z\) cannot be in \(Y\).
+Indeed, for \(y\in Y\cap Q\) average the inequality
+\(f_y(v)\le f_z(y)+f_z(v)\) over \(v\in Q\).
+By \eqref{far} and \eqref{small},
+\[
+ f_z(y)\ge(f_y)_Q-(f_z)_Q>
+ \tfrac18-2^{-6}-2^{-n-5}\ge\tfrac1{16}.
+\]
+In particular this excludes \(y=z\). The apparent tension between
+the two bounds is exactly what gives a pointwise lower bound for
+\(f_z\) on every vertex being removed.
+
+\step{Applying the trace inequality.}
+On \(Q\) take \(\mu=\lambda\res U\). For every \(R\subseteq Q\)
+dyadic we have \(\mu(R)\le\lambda(R\cap B_\rho(x,8))\le Ds_R^d\).
+Therefore
+\begin{align*}
+ \lambda(U)
+ &\le16\sum_{y\in Q} f_z(y)\mu(y)\\
+ &\le16 C_nD\left(\TV_Q(f_z)+s^{-1}\sum_{v\in Q} f_z(v)\right)
+ \le48 C_nD E_x(Q).
+\end{align*}
+This also shows why the sum estimate in \eqref{small} is needed.
+A bound only on the variation would leave the volume term uncontrolled.
+
+\step{Summing over the iterations.}
+Index the triples \((Q_i,x_i,U_i)\) by their selection order.
+Combining the two cases, the partition and \eqref{overlap} gives
+\[
+ \lambda(G)=\lambda(Y_0)+\sum_i\lambda(U_i)
+ \le b+C_n D\sum_i E_{x_i}(Q_i)
+ \le b+2 C_nD\sum_e w_e=b+64C_nD p(G).
+\]
+Absorbing 64 into the constant proves \eqref{goal} and hence
+Theorem~\ref{joint}. The number of scales appears nowhere in this
+bound. The exponent \(n-1\) enters twice, in the indicator estimate
+for the trace and in the cancellation of powers of \(s\) in the
+parent comparison.
+\end{proof}
+
+
+\guide{A check on the less obvious selection case}
+Why might \(x\) still be present while \(z\) has already been
+removed? Take \(n=2,\ N=256\) and a corner \(x\). In the
+\emph{rescaled} lengths \(w=32p\), give the two edges incident
+to \(x\) length \(a=1/8+2^{-18}\) each. All other lengths are
+zero. This is a test of concentration, which assumes no demands.
+All vertices except \(x\) are at mutual distance zero. Their
+root means are \(a/256^2\), so they all belong to \(Y_0\).
+For a corner square \(Q_s\) of side \(s\ge2\),
+\[
+ (f_x)_{Q_s}=a(1-s^{-2}),\qquad E_x(Q_s)=2a .
+\]
+The mean exceeds \(1/8\) at \(s=256\) and is less than \(1/8\)
+at \(s=128\), by direct substitution. The energy test fails at
+both scales since \(2a<128/256\) and \(\tau=1/256\).
+Thus the first selected square has side 128, only test (b) succeeds,
+and \(U=\{x\}\). Any other \(z\) in the square gives \(f_z(x)=a\)
+and \(f_z=0\) elsewhere on it. Restricting the choice of \(z\)
+to the remaining vertices would lose the small mean in
+\eqref{small}.
+
+\section{From concentration to full-grid rounding}\label{rounding}
+
+\guide{How concentration will be used}
+Put half of the cost of each edge of a minimum multicut at each
+endpoint. Its total mass is the unknown integer optimum. We can
+bound its mass near any center by replacing part of the cut.
+The point of \eqref{goal} is that it converts those local bounds
+into a bound on the total. First read through the case with a
+growth bound on \(p\). The remaining argument removes that extra
+assumption without using a theorem on grids with holes.
+\begin{proof}[Proof of Theorem~\ref{cut}]
+We first estimate the mass of cut edges near a metric ball in a
+dyadic cube. This gives the result under a growth bound on the
+lengths. We then remove that bound by modifying one cube at a time.
+\step{Local comparison for a minimum cut.}
+Fix feasible lengths and take a multicut \(F\) of least cardinality.
+This exists because deleting all edges works and the grid is finite.
+For each set of vertices \(A\), define
+\[
+ \lambda(A)=\tfrac12\sum_{e\in F}|e\cap A|.
+\]
+An internal cut edge contributes one, a leaving cut edge contributes
+one half, and \(\lambda(G)=|F|\). We claim that
+\begin{equation}\label{near}
+ \lambda(Q\cap B_{d_p}(z,1/4))\le |\partial_e Q|+4p(Q).
+\end{equation}
+
+The use of a variable distance threshold is related to the
+region-growing argument in \cite{GVY}. Here the comparison is with
+a minimum integral multicut. The threshold is chosen only to
+estimate its local mass.
+\step{The replacement.}
+Write \(g(v)=d_p(z,v)\), \(A=Q\cap\{g\le1/4\}\) and
+\(U=Q\cap\{g<t\}\), where \(1/4<t<1/2\).
+Any two vertices in \(U\) have \(d_p\)-distance less than
+\(2t<1\). Feasibility excludes a demand between them. Consider
+\[
+ F'=(F\setminus\edges(U))\cup\partial_e U .
+\]
+This isolates \(U\), restores all its internal edges and changes
+nothing on edges with both endpoints outside. Any surviving path
+is wholly inside or wholly outside, so \(F'\) is feasible.
+Minimality gives
+\[
+ |F\cap\edges(U)|\le|\partial_e U\setminus F|.
+\]
+Every edge meeting \(A\subset U\) either lies in \(U\) or leaves it.
+Counting such edges of \(F\) with weight at most one yields
+\[
+ \lambda(A)\le |F\cap\edges(U)|+|F\cap\partial_e U|
+ \le |\partial_e U|.
+\]
+An internal edge can cross the threshold only for \(t\) between
+its endpoint values of \(g\). The interval of thresholds has width
+\(1/4\). Thus for uniform \(t\in(1/4,1/2)\) each edge \(e=\{v,w\}\) inside
+\(Q\) crosses the threshold with probability at most
+\(4|g(v)-g(w)|\le4p_e\). Edges leaving \(Q\) contribute at most
+\(|\partial_e Q|\). Averaging proves \eqref{near}.
+
+\step{The estimate under a growth bound.}
+Suppose every dyadic \(Q\), including the root, satisfies
+\(p(Q)\le \Lambda s_Q^d\), where \(\Lambda=8n\). By \eqref{near},
+\[
+ D\le 2n+4\Lambda=34n,\qquad b\le4p(G).
+\]
+For \(b\) we use the root and \(\partial_e G=\varnothing\).
+Consequently \eqref{goal} gives \(|F|\le K_0 p(G)\) with
+\(K_0=4+34n C_n\), using the constant of \eqref{goal}.
+This reasoning works on any dyadic cube as a graph in its own
+right. Its edge boundary in that graph is empty.
+
+\step{Removing the growth bound.}
+First replace \(p_e\) by \(\min(p_e,1)\). A path affected by
+this change already contains a unit edge after truncation. All
+other paths keep their lengths. It suffices to bound the cost by
+a constant times the new, smaller sum.
+
+\step{Inside a violating cube.}
+If the bound fails, take a cube \(Q\) of smallest violating side
+\(s\). A singleton has no internal edges, so \(s\ge2\).
+Every proper dyadic descendant satisfies the bound. Split \(Q\)
+into its \(2^n\) children and delete the edges between children.
+Each coordinate contributes \(s^d\) edges along its middle slice.
+In a child \(R\) retain only demands internal to \(R\), and use
+the induced grid. Every path there was a path in \(G\), so the
+restricted lengths remain feasible. The preceding estimate applies
+to \(R\) and all its descendants. The cost inside \(Q\) is at most
+\[
+ ns^d+K_0\sum_{R\text{ child of }Q}p(R)\le ns^d+K_0p(Q).
+\]
+Using this estimate directly on \(Q\) would overlook the failure
+at its root.
+
+\step{The next instance.}
+Retain only demands with both endpoints outside \(Q\). Keep
+\emph{all} vertices and edges of \(G\), and define
+\[
+ p'_e=\begin{cases}
+ 0&e\in\edges(Q),\\
+ 1&e\in\partial_e Q,\\
+ p_e&\text{otherwise}.
+ \end{cases}
+\]
+Paths avoiding \(Q\) retain their length. Any remaining demand
+path entering \(Q\) pays at least one on entry. Keeping the full
+grid allows the same theorem to be used at the next stage.
+
+\step{Termination and reconstruction.}
+The decrease in total length satisfies
+\[
+ \Delta=p(G)-p'(G)=p(Q)-\sum_{e\in\partial_e Q}(1-p_e)
+ \ge p(Q)-2ns^d>\tfrac34 p(Q)>6n .
+\]
+The iteration terminates since total length stays nonnegative.
+At the final stage use the growth-bound estimate. Work backwards
+one stage at a time. Given a cut for the next instance, keep its
+edges with both endpoints outside \(Q\), delete all of
+\(\partial_e Q\), and add the cuts inside \(Q\) described above.
+A surviving path outside \(Q\) would also survive in the next
+instance. A surviving path inside \(Q\) stays in one child.
+A demand with exactly one endpoint inside is separated by
+\(\partial_e Q\). This checks all demands, even when \(Q=G\).
+
+The added cost is at most
+\[
+ K_0 p(Q)+3ns^d\le (K_0+3/8)p(Q)\le(2K_0+1)\Delta.
+\]
+If \(P_j\) is total length after \(j\) changes and \(J\) is the
+last stage, the reconstructed cut costs at most
+\[
+ K_0 P_J+(2K_0+1)\sum_{j=0}^{J-1}(P_j-P_{j+1})
+ \le (2K_0+1)P_0.
+\]
+This proves Theorem~\ref{cut}. No disjointness between cubes at
+different stages is assumed.
+\end{proof}
+
+\step{Where the full grid matters.}
+The cost of separating the children of \(Q\) and isolating \(Q\)
+is at most \(3ns^{n-1}\) because every edge costs one.
+The replacement lengths retain the full grid even inside \(Q\).
+Deleting those vertices instead would leave a graph on which the
+coordinate paths of Lemma~\ref{paths} need no longer exist.
+
+\newpage
+\section{A linear rule for terminal values}\label{terminal}
+\begin{prop}[Simultaneous completion]\label{completion}
+Fix a nonempty set \(S\subset G\) of vertices, called terminals.
+There is a positive linear map \(L:\R^S\to\R^G\) preserving
+constants, with \((La)|_S=a\), such that
+\begin{equation}\label{compbound}
+ \TV_G(La)\le A_n\TV_G(f)
+ \quad\text{for every }a:S\to\R\text{ and every } f:G\to\R
+ \text{ with } f|_S=a .
+\end{equation}
+The constant is independent of \(S\) and the side of \(G\).
+\end{prop}
+\begin{proof}[Proof of Proposition~\ref{completion}]
+A retraction is a map \(R:G\to S\) fixing \(S\) pointwise.
+Each such map gives a linear extension \(a\mapsto a\circ R\).
+We will average these maps. The issue is to find probabilities
+that control variation for all \(a\) at once.
+
+\step{An auxiliary metric and its distance bands.}
+Fix arbitrary positive lengths \(l_e\) and let \(d_l\) be their
+path distance. We first find \emph{one} retraction depending on \(l\)
+such that
+\begin{equation}\label{movement}
+ \sum_{\{v,w\}\in\edges(G)} d_l(Rv,Rw)\le A_n\sum_e l_e .
+\end{equation}
+Put \(b(v)=\min_{z\in S}d_l(v,z)\), reusing the letter \(b\)
+only in this section. Positivity gives \(b(v)=0\) exactly on \(S\).
+The triangle inequality gives \(|b(v)-b(w)|\le d_l(v,w)\).
+For \(\theta\) uniform on \([0,1)\), let \(t=2^{k+\theta}\)
+range over \(k\in\mathbb Z\). Put
+\[
+ B_t=\{v:t\le b(v)<2t\},\qquad
+ H_t=\{v:t/2<b(v)<3t\}.
+\]
+The nonempty \(B_t\) partition \(G\setminus S\). The larger
+sets \(H_t\) overlap. A vertex at distance \(r>0\) belongs to one
+only if \(r/3<t<2r\). Four consecutive scales have ratio eight
+between largest and smallest, so at most three scales occur.
+An edge therefore meets at most six enlarged bands.
+
+The objective in \eqref{movement} is the unit-cost 0-extension
+objective of \cite{CKR} for the terminal metric \(d_l|_{S\times S}\).
+Compare also the use of random partitions in \cite{LN}.
+The uniform bound here uses Theorem~\ref{cut} on the full grid.
+We prove the reduction below.
+
+\step{Rounding within a band.}
+For each nonempty \(B_t\), demand all pairs \(v,w\in B_t\)
+with \(d_l(v,w)>t/2\). Use the full grid and the lengths
+\[
+ p_e^{(t)}=\frac{2l_e}{t}\,1_{\{e\cap H_t\ne\varnothing\}}.
+\]
+If a demand path stays inside \(H_t\), its original length exceeds
+\(t/2\). Otherwise stop at its first vertex outside \(H_t\).
+The distance to \(S\) has changed from a value in \([t,2t)\)
+to one at most \(t/2\) or at least \(3t\). Hence the prefix
+costs at least \(t/2\) in the original metric. Even the exit
+edge has its previous endpoint in \(H_t\). In either case the
+new path length is at least one.
+
+Write \(K\) for the constant in Theorem~\ref{cut}. It gives a
+cut \(F_t\) with
+\[
+ t|F_t|\le2K\sum_{e:e\cap H_t\ne\varnothing}l_e .
+\]
+Intersect each component of \(G\setminus F_t\) (edge deletion)
+with \(B_t\), ignoring empty intersections. Two members of one
+intersection have \(d_l\)-distance at most \(t/2\), since a more
+distant pair was demanded. For each intersection choose a member
+\(v_0\) and map every member \(v\) to a terminal nearest to \(v_0\).
+Set \(Rv=v\) on \(S\). We have
+\[
+ d_l(v,Rv)\le d_l(v,v_0)+b(v_0)<t/2+2t\le3b(v).
+\]
+Fix orders to resolve all finite choices. As \(\theta\) varies,
+band memberships and inequalities for the finitely many relevant
+scales are measurable, as are the choices of minimum cuts.
+
+\step{Edges in one band.}
+If both endpoints are in \(B_t\) and their images differ, the edge
+belongs to \(F_t\), since otherwise it connects them. Its image
+distance is at most \(3b(v)+l_e+3b(w)\le12t+l_e\).
+Summing over these edges and then over bands gives, for every shift,
+\[
+ 12\sum_t t|F_t|+\sum_e l_e
+ \le (144K+1)\sum_e l_e .
+\]
+Here \(144=12\cdot2\cdot6\). The \(l_e\) term is counted once
+because the original bands are disjoint.
+
+\step{Edges that cross a band boundary.}
+Order the endpoints so \(a=b(v)\le b(w)=c\). Since \(c-a\le l_e\),
+\[
+ d_l(Rv,Rw)\le3a+l_e+3c\le6a+4l_e.
+\]
+For \(a=0\) this already gives \(4l_e\), including the case of
+two terminals. For \(a>0\), different bands require a threshold
+in \((a,c]\). On taking logarithms to base two we are asking
+whether a translate of the integers meets an interval of length
+\(\log_2(c/a)\). The expectation of the number of such points is
+the interval length, by integrating over one period. Thus
+\[
+ \mathbb P(\text{different bands})
+ \le\min\{1,\log_2(c/a)\}
+ \le\min\{1,l_e/(a\log 2)\}.
+\]
+Use the second bound on the term \(6a\) and the first on \(4l_e\).
+The expected contribution from different bands for this edge is
+at most \((6/\log 2+4)l_e\). Adding the same-band estimate shows
+that some shift gives \eqref{movement}, for instance with
+\(A_n=144K+5+6/\log 2\).
+
+\step{One distribution for all inputs.}
+We give the unit-capacity form of the congestion minimax argument
+of Andersen and Feige \cite[Lemma 5]{AF}. Compare the use of
+retractions in \cite[Theorem 8]{EG} and the metric extension
+formulation in \cite[Theorems 4.3--4.4]{MM}. The short proof
+below spells out the consequence for scalar functions.
+
+A choice consists of a retraction \(R\) and, for each original
+edge \(e=\{v,w\}\), a simple grid path \(\gamma_e\) from \(Rv\)
+to \(Rw\), empty when the images agree. Its \emph{load} on a
+grid edge \(j\) is \(m_j=\#\{e:j\in\gamma_e\}\). For every
+positive length array \(l\), choose \(R\) by \eqref{movement}
+and the paths shortest for \(l\). Counting their lengths in two
+orders gives
+\[
+ \sum_j l_j m_j=\sum_{\{v,w\}\in\edges(G)}d_l(Rv,Rw)
+ \le A_n\sum_j l_j .
+\]
+The same conclusion holds for nonnegative \(l\) by adding
+\(\eps>0\) to each length and using finiteness of the choices.
+
+The convex hull of all load vectors must meet the box
+\(\{m:m_j\le A_n\text{ for every }j\}\).
+Otherwise strict separation of this compact hull from the closed
+box gives a vector \(l\) with
+\(\min_m\sum_j l_jm_j>A_n\sum_j l_j\), where the minimum runs
+over choices. Indeed each \(l_j\) is nonnegative since the box
+is unbounded downwards. This contradicts the preceding estimate.
+Thus one distribution, fixed before the data are given, has
+\(\mathbb E m_j\le A_n\) for every edge.
+
+Put \(La(v)=\mathbb E[a(Rv)]\). This is linear, positive,
+preserves constants and fixes terminal values. For any competitor
+\(f|_S=a\), write \(|\Delta_j f|\) for the absolute difference
+across \(j\). Sum the triangle inequality along the chosen paths to obtain
+\[
+ \TV_G(La)\le\mathbb E\sum_{e=\{v,w\}}|f(Rv)-f(Rw)|
+ \le\sum_j(\mathbb E m_j)|\Delta_j f|
+ \le A_n\TV_G(f).
+\]
+\end{proof}
+
+\guide{Use in Note 01}
+For a mesh of width \(h\) the vertices represent cells and each
+shared face has area \(h^{n-1}\). Multiplying \eqref{compbound}
+by that common factor gives exactly the estimate needed in
+\cite[Section 2]{Linear}. All the retractions may change with
+the mesh and with the terminal set. Their distribution at a fixed
+mesh must be chosen before the input function is known.
+
+\guide{Work in progress}
+A PI-space version would need a uniform estimate on weighted
+discretizations. In Lemma~\ref{ol} and the selection proof, a later
+dyadic cube meeting an earlier cube lies inside it. Metric balls
+do not have this nesting property. The argument above leaves this
+issue open for general PI spaces.
+\begin{thebibliography}{99}
+\small
+\bibitem{AF} R. Andersen and U. Feige,
+\emph{Interchanging distance and capacity in probabilistic mappings}.
+\href{https://arxiv.org/abs/0907.3631}{arXiv:0907.3631} (2009).
+\bibitem{BCR} C. Bentz, M.-C. Costa and F. Roupin,
+\emph{Maximum integer multiflow and minimum multicut problems
+in two-sided uniform grid graphs}.
+\href{https://doi.org/10.1016/j.jda.2006.03.009}{J. Discrete Algorithms
+\textbf{5} (2007), no.~1, 36--54}.
+\bibitem{CKR} G. C\u alinescu, H. Karloff and Y. Rabani,
+\emph{Approximation algorithms for the 0-extension problem}.
+\href{https://doi.org/10.1137/S0097539701395978}{SIAM J. Comput.
+\textbf{34} (2005), no.~2, 358--372}.
+\bibitem{CF} J. Conroy and A. Filtser,
+\emph{How to protect yourself from threatening skeletons:
+optimal padded decompositions for minor-free graphs}.
+\href{https://doi.org/10.1145/3717823.3718252}{Proc. 57th Annual ACM
+Symposium on Theory of Computing (STOC 2025), 2281--2292}.
+\bibitem{EG} M. Englert, A. Gupta, R. Krauthgamer, H. R\"acke,
+I. Talgam-Cohen and K. Talwar,
+\emph{Vertex sparsifiers: new results from old techniques}.
+\href{https://doi.org/10.1137/130908440}{SIAM J. Comput.
+\textbf{43} (2014), no.~4, 1239--1262}.
+\bibitem{GVY} N. Garg, V. V. Vazirani and M. Yannakakis,
+\emph{Approximate max-flow min-(multi)cut theorems and their applications}.
+\href{https://doi.org/10.1137/S0097539793243016}{SIAM J. Comput.
+\textbf{25} (1996), no.~2, 235--251}.
+\bibitem{LN} J. R. Lee and A. Naor,
+\emph{Extending Lipschitz functions via random metric partitions}.
+\href{https://doi.org/10.1007/s00222-004-0400-5}{Invent. Math.
+\textbf{160} (2005), no.~1, 59--95}.
+\bibitem{MM} K. Makarychev and Y. Makarychev,
+\emph{Metric extension operators, vertex sparsifiers and Lipschitz
+extendability}. Proc. 51st IEEE Symposium on Foundations of Computer
+Science (FOCS 2010), 255--264. Numbering follows
+\href{https://arxiv.org/abs/1006.4607}{arXiv:1006.4607}.
+\bibitem{MZ} N. G. Meyers and W. P. Ziemer,
+\emph{Integral inequalities of Poincar\'e and Wirtinger type for \(BV\) functions}.
+Amer. J. Math. \textbf{99} (1977), no.~6, 1345--1360.
+\bibitem{TV93} \'E. Tardos and V. V. Vazirani,
+\emph{Improved bounds for the max-flow min-multicut ratio for planar
+and \(K_{r,r}\)-free graphs}.
+\href{https://doi.org/10.1016/0020-0190(93)90228-2}{Inform. Process. Lett.
+\textbf{47} (1993), no.~2, 77--80}.
+
+\bibitem{Linear} T. Rajala (project editor), \emph{Linear BV and Sobolev
+extensions from closed sets in Euclidean spaces}, Note 01, v0.2,
+\href{https://tmrajala.github.io/ai-mathematics/linear-extension.html}{project page}.
+\end{thebibliography}
+\end{document}

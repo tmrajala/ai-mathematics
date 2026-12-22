@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multicuts and linear extension of terminal data on finite grids · Tapio Rajala</title>
+<meta name="description" content="Proposed proof, verification incomplete. How can we disconnect several pairs of vertices at once, and how does this give a linear rule for filling in missing values on a grid?">
+<link rel="canonical" href="https://tmrajala.github.io/ai-mathematics/grid-multicut.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Multicuts and linear extension of terminal data on finite grids",
+  "description": "Proposed proof, verification incomplete. How can we disconnect several pairs of vertices at once, and how does this give a linear rule for filling in missing values on a grid?",
+  "dateCreated": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "version": "0.1",
+  "url": "https://tmrajala.github.io/ai-mathematics/grid-multicut.html",
+  "editor": {
+    "@type": "Person",
+    "name": "Tapio Rajala"
+  },
+  "keywords": [
+    "Finite grids",
+    "Multicuts",
+    "Total variation"
+  ],
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://tmrajala.github.io/ai-mathematics/grid-multicut.pdf",
+      "encodingFormat": "application/pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://tmrajala.github.io/ai-mathematics/grid-multicut.tex",
+      "encodingFormat": "application/x-tex"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header><a href="index.html" class="brand">Tapio Rajala</a>
+<nav aria-label="Main"><a href="index.html#notes">Research notes</a><a href="index.html#about">About</a><a href="https://github.com/tmrajala/ai-mathematics">GitHub ↗</a>
+</nav>
+</header>
+<main>
+<article class="paper">
+<a href="index.html#notes">← All notes</a>
+<div class="kicker">Note 03 &nbsp; / &nbsp; v0.1 &nbsp; / &nbsp; 22 Dec 2026</div>
+<h1>Multicuts and linear extension of terminal data on finite grids</h1><span class="status">Verification incomplete</span>
+<p>How can we disconnect several pairs of vertices at once, and how does this give a linear rule for filling in missing values on a grid?</p>
+<p>If you’re new to multicuts, the examples on <a href="grid-multicut.pdf#page=2">pages 2–3</a> introduce the main ideas using a square and a cube. They also show why a fractional solution can cost less than an actual cut.</p>
+<div class="buttons"><a class="main" href="grid-multicut.pdf">Read PDF · 14 pages</a><a href="grid-multicut.tex" download>Download LaTeX</a><a href="https://github.com/tmrajala/ai-mathematics/issues/new?title=Note+03+%28v0.1%29+%E2%80%94+&amp;body=Multicuts+and+linear+extension+of+terminal+data+on+finite+grids%0A%0APage%2C+lemma+or+equation%3A+%0A%0AComment+or+question%3A+%0A%0ASuggested+reference+%28optional%29%3A+">Comments and feedback ↗</a></div>
+<h2>A first example</h2>
+<p>Draw a square with its four sides as edges. Both pairs of opposite corners must be disconnected. Removing two opposite sides works. Removing two adjacent sides leaves one of the pairs connected. What happens if we give each side length ½ and require every path between opposite corners to have length at least one?</p>
+<p>The example on page 2 compares these two problems. On page 3, the cube gives different optima of 6 and 8. A separate example shows why minimizing variation for each input can fail to give a linear operator.</p>
+<h2>How this fits into the project</h2>
+<p>This is the discrete argument formerly included in Note 01. It can be read independently. The proposed Proposition 5.1 gives a single rule for completing every assignment of terminal values. <a href="linear-extension.html">Note 01</a> applies that rule to averages over Euclidean cells.</p>
+<p>A version for discretizations of PI spaces is under development. The present draft uses the nesting of dyadic cubes in the full grid.</p>
+<h2>Guide to the proof</h2>
+<ol>
+<li><a href="grid-multicut.pdf#page=2">The square · p. 2</a><br>Compare deleting edges with assigning fractional lengths.</li>
+<li><a href="grid-multicut.pdf#page=3">The cube and the linearity question · p. 3</a><br>Count surviving edges on the cube, then test minimization on a grid with one free vertex.</li>
+<li><a href="grid-multicut.pdf#page=4">The two grid estimates · p. 4</a><br>Distinguish a cube in the original coordinates from a ball in the path metric.</li>
+<li><a href="grid-multicut.pdf#page=5">Paths and traces · p. 5</a><br>Count how many coordinate paths can use one edge. Then estimate the mass of a set using its boundary.</li>
+<li><a href="grid-multicut.pdf#page=7">Selection and overlap · p. 7</a><br>Track the vertices removed at each step and why each edge is counted at most twice.</li>
+<li><a href="grid-multicut.pdf#page=9">The corner example · p. 9</a><br>Check why the auxiliary vertex can have been removed before its square is selected.</li>
+<li><a href="grid-multicut.pdf#page=10">Rounding · p. 10</a><br>Use a minimum multicut to define a measure. Estimate it locally and remove the growth assumption.</li>
+<li><a href="grid-multicut.pdf#page=12">Proposition 5.1 · p. 12</a><br>Use expected edge loads to choose one distribution of retractions for every assignment of terminal values.</li>
+</ol>
+<h2>Provenance and status</h2>
+<p>Tapio Rajala directed the investigation and prompted OpenAI ChatGPT 6.3 Astra. The model proposed substantial parts of the proof and drafted the manuscript. Human verification is incomplete. The draft includes extra detail to make it easier to check each step. Treat this as a proposed argument that may contain errors.</p>
+<p><a href="https://github.com/tmrajala/ai-mathematics/commits/main/grid-multicut.tex">Revision history</a> · <a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback</a></p>
+<h2>Related notes</h2>
+<p><a href="linear-extension.html">Note 01 · Linear BV and Sobolev extensions from closed sets in Euclidean spaces</a></p>
+<p><a href="nonlinear-extension.html">Note 02 · Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</a></p>
+</article>
+</main>
+<footer><span>Tapio Rajala · Mathematical research notes</span><a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback ↗</a>
+</footer>
+</body>
+</html>
