@@ -21,10 +21,11 @@ I direct these investigations with assistance from OpenAI’s ChatGPT 6.3 Astra,
 2. **Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces** · v0.3 · 21 December 2026  
    [Proof guide](https://tmrajala.github.io/ai-mathematics/nonlinear-extension.html) · [PDF](nonlinear-extension.pdf) · [LaTeX](nonlinear-extension.tex)  
    **Initial human check complete.** On 21 December 2026, Tapio Rajala completed an initial check of all the arguments, including the quantitative estimate in Theorem 1.1. Both the arguments and the exposition still need revision. The proofs have not been formally verified in Lean.
-3. **Multicuts and linear extension of terminal data on finite grids** · v0.1 · 22 December 2026  
-   [Proof guide](https://tmrajala.github.io/ai-mathematics/grid-multicut.html) · [PDF](grid-multicut.pdf) · [LaTeX](grid-multicut.tex)
+3. **Multicuts and linear extension of terminal data on finite grids** · v0.2 · 23 December 2026  
+   [Proof guide](https://tmrajala.github.io/ai-mathematics/grid-multicut.html) · [PDF](grid-multicut.pdf) · [LaTeX](grid-multicut.tex)  
+   **Initial human check complete.** Tapio Rajala completed an initial check of the arguments in a longer draft on 23 December 2026. The condensed presentation has not been separately checked. The proofs have not been verified in Lean.
 
-For a first introduction to multicuts, start with the square on page 2 of Note 03. Note 01 uses Proposition 5.1 of Note 03 for the grid step and Note 02 for individual extensions and density. The original domain question is now Corollary 1.2. The PI-space versions of the discrete and linear arguments are under development.
+Section 1 of Note 03 introduces graph modulus and multicuts. Note 01 uses Proposition 5.1 of Note 03 for the grid step and Note 02 for individual extensions and density. The original domain question is now Corollary 1.2. The PI-space versions of the discrete and linear arguments are under development.
 
 ## Comments and feedback
 

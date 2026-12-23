@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multicuts and linear extension of terminal data on finite grids · Tapio Rajala</title>
-<meta name="description" content="Proposed proof, verification incomplete. How can we disconnect several pairs of vertices at once, and how does this give a linear rule for filling in missing values on a grid?">
+<meta name="description" content="Initial human check of the arguments complete. How can we disconnect several pairs of vertices at once, and how does this give a linear rule for filling in missing values on a grid?">
 <link rel="canonical" href="https://tmrajala.github.io/ai-mathematics/grid-multicut.html">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
@@ -11,17 +11,17 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Multicuts and linear extension of terminal data on finite grids",
-  "description": "Proposed proof, verification incomplete. How can we disconnect several pairs of vertices at once, and how does this give a linear rule for filling in missing values on a grid?",
+  "description": "Initial human check of the arguments complete. How can we disconnect several pairs of vertices at once, and how does this give a linear rule for filling in missing values on a grid?",
   "dateCreated": "2026-12-22",
-  "dateModified": "2026-12-22",
-  "version": "0.1",
+  "dateModified": "2026-12-23",
+  "version": "0.2",
   "url": "https://tmrajala.github.io/ai-mathematics/grid-multicut.html",
   "editor": {
     "@type": "Person",
     "name": "Tapio Rajala"
   },
   "keywords": [
-    "Finite grids",
+    "Finite grids", "Graph modulus",
     "Multicuts",
     "Total variation"
   ],
@@ -48,30 +48,27 @@
 <main>
 <article class="paper">
 <a href="index.html#notes">← All notes</a>
-<div class="kicker">Note 03 &nbsp; / &nbsp; v0.1 &nbsp; / &nbsp; 22 Dec 2026</div>
-<h1>Multicuts and linear extension of terminal data on finite grids</h1><span class="status">Verification incomplete</span>
+<div class="kicker">Note 03 &nbsp; / &nbsp; v0.2 &nbsp; / &nbsp; 23 Dec 2026</div>
+<h1>Multicuts and linear extension of terminal data on finite grids</h1><span class="status">Initial human check complete</span>
 <p>How can we disconnect several pairs of vertices at once, and how does this give a linear rule for filling in missing values on a grid?</p>
-<p>If you’re new to multicuts, the examples on <a href="grid-multicut.pdf#page=2">pages 2–3</a> introduce the main ideas using a square and a cube. They also show why a fractional solution can cost less than an actual cut.</p>
-<div class="buttons"><a class="main" href="grid-multicut.pdf">Read PDF · 14 pages</a><a href="grid-multicut.tex" download>Download LaTeX</a><a href="https://github.com/tmrajala/ai-mathematics/issues/new?title=Note+03+%28v0.1%29+%E2%80%94+&amp;body=Multicuts+and+linear+extension+of+terminal+data+on+finite+grids%0A%0APage%2C+lemma+or+equation%3A+%0A%0AComment+or+question%3A+%0A%0ASuggested+reference+%28optional%29%3A+">Comments and feedback ↗</a></div>
-<h2>A first example</h2>
-<p>Draw a square with its four sides as edges. Both pairs of opposite corners must be disconnected. Removing two opposite sides works. Removing two adjacent sides leaves one of the pairs connected. What happens if we give each side length ½ and require every path between opposite corners to have length at least one?</p>
-<p>The example on page 2 compares these two problems. On page 3, the cube gives different optima of 6 and 8. A separate example shows why minimizing variation for each input can fail to give a linear operator.</p>
+<p>The note compares the minimum number of edges needed to disconnect all the prescribed pairs with the 1-modulus of the paths joining them. The comparison depends only on the dimension of the grid.</p>
+<div class="buttons"><a class="main" href="grid-multicut.pdf">Read PDF · 10 pages</a><a href="grid-multicut.tex" download>Download LaTeX</a><a href="https://github.com/tmrajala/ai-mathematics/issues/new?title=Note+03+%28v0.2%29+%E2%80%94+&amp;body=Multicuts+and+linear+extension+of+terminal+data+on+finite+grids%0A%0APage%2C+lemma+or+equation%3A+%0A%0AComment+or+question%3A+%0A%0ASuggested+reference+%28optional%29%3A+">Comments and feedback ↗</a></div>
 <h2>How this fits into the project</h2>
-<p>This is the discrete argument formerly included in Note 01. It can be read independently. The proposed Proposition 5.1 gives a single rule for completing every assignment of terminal values. <a href="linear-extension.html">Note 01</a> applies that rule to averages over Euclidean cells.</p>
+<p>This is the discrete argument formerly included in Note 01. It can be read independently. Proposition 5.1 gives a single rule for completing every assignment of terminal values. <a href="linear-extension.html">Note 01</a> applies that rule to averages over Euclidean cells.</p>
 <p>A version for discretizations of PI spaces is under development. The present draft uses the nesting of dyadic cubes in the full grid.</p>
 <h2>Guide to the proof</h2>
 <ol>
-<li><a href="grid-multicut.pdf#page=2">The square · p. 2</a><br>Compare deleting edges with assigning fractional lengths.</li>
-<li><a href="grid-multicut.pdf#page=3">The cube and the linearity question · p. 3</a><br>Count surviving edges on the cube, then test minimization on a grid with one free vertex.</li>
-<li><a href="grid-multicut.pdf#page=4">The two grid estimates · p. 4</a><br>Distinguish a cube in the original coordinates from a ball in the path metric.</li>
-<li><a href="grid-multicut.pdf#page=5">Paths and traces · p. 5</a><br>Count how many coordinate paths can use one edge. Then estimate the mass of a set using its boundary.</li>
-<li><a href="grid-multicut.pdf#page=7">Selection and overlap · p. 7</a><br>Track the vertices removed at each step and why each edge is counted at most twice.</li>
-<li><a href="grid-multicut.pdf#page=9">The corner example · p. 9</a><br>Check why the auxiliary vertex can have been removed before its square is selected.</li>
-<li><a href="grid-multicut.pdf#page=10">Rounding · p. 10</a><br>Use a minimum multicut to define a measure. Estimate it locally and remove the growth assumption.</li>
-<li><a href="grid-multicut.pdf#page=12">Proposition 5.1 · p. 12</a><br>Use expected edge loads to choose one distribution of retractions for every assignment of terminal values.</li>
+<li><a href="grid-multicut.pdf#page=1">Graph modulus and multicuts · p. 1</a><br>Why is it harder to separate several pairs at once?</li>
+<li><a href="grid-multicut.pdf#page=2">Theorems 2.1 and 2.2 · p. 2</a><br>Compare the original grid coordinates with the distance induced by the edge lengths.</li>
+<li><a href="grid-multicut.pdf#page=3">Coordinate paths and traces · p. 3</a><br>Use a path count to control the variation estimate on each cube.</li>
+<li><a href="grid-multicut.pdf#page=4">Lemma 3.3 · p. 4</a><br>Estimate the mass removed at each step and bound the overlap of the selected regions.</li>
+<li><a href="grid-multicut.pdf#page=6">Full-grid rounding · p. 6</a><br>Compare with a minimum multicut and remove the growth assumption.</li>
+<li><a href="grid-multicut.pdf#page=7">Proposition 5.1 · p. 7</a><br>Formulate the extension estimate for all assignments of terminal values.</li>
+<li><a href="grid-multicut.pdf#page=8">Lemma 5.2 · p. 8</a><br>Construct one retraction for prescribed edge lengths.</li>
+<li><a href="grid-multicut.pdf#page=9">One distribution for all inputs · p. 9</a><br>Use the edge loads to obtain a single linear operator.</li>
 </ol>
 <h2>Provenance and status</h2>
-<p>Tapio Rajala directed the investigation and prompted OpenAI ChatGPT 6.3 Astra. The model proposed substantial parts of the proof and drafted the manuscript. Human verification is incomplete. The draft includes extra detail to make it easier to check each step. Treat this as a proposed argument that may contain errors.</p>
+<p>Tapio Rajala directed the investigation and prompted OpenAI ChatGPT 6.3 Astra. The model proposed substantial parts of the proof and drafted the manuscript. Tapio Rajala completed an initial check of the arguments in a longer draft on 23 December 2026. The condensed presentation has not been separately checked. The proofs have not been verified in Lean.</p>
 <p><a href="https://github.com/tmrajala/ai-mathematics/commits/main/grid-multicut.tex">Revision history</a> · <a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback</a></p>
 <h2>Related notes</h2>
 <p><a href="linear-extension.html">Note 01 · Linear BV and Sobolev extensions from closed sets in Euclidean spaces</a></p>
