@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linear Sobolev extensions from domains in PI spaces and closed sets in Euclidean spaces · Tapio Rajala</title>
-<meta name="description" content="Verification draft. If every W¹,¹ function on a bounded domain in a PI space has an extension, can we choose the extensions linearly? What follows for closed BV-extension sets in Euclidean spaces?">
+<title>Linear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces · Tapio Rajala</title>
+<meta name="description" content="Verification incomplete. Does every closed BV-extension set in a PI space admit a bounded linear Sobolev extension operator?">
 <link rel="canonical" href="https://tmrajala.github.io/ai-mathematics/linear-extension.html">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Linear Sobolev extensions from domains in PI spaces and closed sets in Euclidean spaces",
-  "description": "Verification draft. If every W¹,¹ function on a bounded domain in a PI space has an extension, can we choose the extensions linearly? What follows for closed BV-extension sets in Euclidean spaces?",
+  "headline": "Linear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces",
+  "description": "Verification incomplete. Does every closed BV-extension set in a PI space admit a bounded linear Sobolev extension operator?",
   "dateCreated": "2026-12-19",
-  "dateModified": "2026-12-23",
-  "version": "0.3",
+  "dateModified": "2026-12-24",
+  "version": "0.4",
   "url": "https://tmrajala.github.io/ai-mathematics/linear-extension.html",
   "editor": {
     "@type": "Person",
@@ -22,11 +22,10 @@
   },
   "keywords": [
     "PI spaces",
-    "Sobolev extension",
-    "BV extension",
-    "Bounded domains",
-    "Euclidean spaces",
-    "Closed sets"
+    "Closed sets",
+    "Open sets",
+    "BV functions",
+    "Sobolev extension"
   ],
   "encoding": [
     {
@@ -51,36 +50,37 @@
 <main>
 <article class="paper">
 <a href="index.html#notes">← All notes</a>
-<div class="kicker">Note 01 &nbsp; / &nbsp; v0.3 &nbsp; / &nbsp; 23 Dec 2026</div>
-<h1>Linear Sobolev extensions from domains in PI spaces and closed sets in Euclidean spaces</h1><span class="status">Verification incomplete</span>
-<p>If every W¹,¹ function on a bounded domain in a PI space has an extension, can we choose the extensions linearly? What follows for closed BV-extension sets in Euclidean spaces?</p>
-<div class="buttons"><a class="main" href="linear-extension.pdf">Read PDF · 16 pages</a><a href="linear-extension.tex" download>Download LaTeX</a><a href="https://github.com/tmrajala/ai-mathematics/issues/new?title=Note+01+%28v0.3%29+%E2%80%94+&amp;body=Linear+Sobolev+extensions+from+domains+in+PI+spaces+and+closed+sets+in+Euclidean+spaces%0A%0APage%2C+lemma+or+equation%3A+%0A%0AComment+or+question%3A+%0A%0ASuggested+reference+%28optional%29%3A+">Comments and feedback ↗</a></div>
-<h2>Two extension questions</h2>
-<p>Theorem 1.1 proposes that if every Sobolev function on a bounded domain Ω in a PI space X admits an extension, then restriction has a bounded linear right inverse.</p>
-<div class="formula">T : W¹,¹(Ω) → W¹,¹(X), &nbsp; (Tu)|<sub>Ω</sub> = u</div>
-<p>Theorem 1.2 concerns closed BV-extension sets in ℝⁿ for n ≥ 2, including sets with empty interior. The proposed linear Sobolev extension is bounded by the BV norm of the input.</p>
-<p>Both arguments use Theorem 1.1 of <a href="grid-multicut.html">Note 03</a> for linear BV extension. The closed-set argument also uses <a href="nonlinear-extension.html">Note 02</a> for density and individual Sobolev extensions.</p>
+<div class="kicker">Note 01 &nbsp; / &nbsp; v0.4 &nbsp; / &nbsp; 24 Dec 2026</div>
+<h1>Linear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</h1><span class="status">Verification incomplete</span>
+<p>Does every closed BV-extension set in a PI space admit a bounded linear Sobolev extension operator?</p>
+<div class="buttons"><a class="main" href="linear-extension.pdf">Read PDF · 26 pages</a><a href="linear-extension.tex" download>Download LaTeX</a><a href="https://github.com/tmrajala/ai-mathematics/issues/new?title=Note+01+%28v0.4%29+%E2%80%94+&amp;body=Linear+Sobolev+W%C2%B9%2C%C2%B9-extension+from+closed+BV-extension+sets+in+PI+spaces%0A%0APage%2C+lemma+or+equation%3A+%0A%0AComment+or+question%3A+%0A%0ASuggested+reference+%28optional%29%3A+">Comments and feedback ↗</a></div>
+<h2>Closed sets and open sets</h2>
+<p>Theorem 1.1 starts with a closed set E in a complete doubling space X supporting a weak (1,1)-Poincaré inequality. Assume that each BV function on E has an extension with a uniform norm bound. The draft proposes a positive linear BV extension and a linear Sobolev extension T satisfying</p>
+<div class="formula">‖Tu‖<sub>W¹,¹(X)</sub> ≤ C<sub>M</sub> ‖u‖<sub>BV(E)</sub>.</div>
+<p>Corollary 1.2 concerns an open set Ω. If every W¹,¹ function on Ω extends to X, the proposed result gives a bounded linear extension operator. Neither result assumes boundedness or connectedness.</p>
+<p>The proof uses <a href="nonlinear-extension.html">Note 02</a> for density, slopes and approximation, and <a href="grid-multicut.html">Note 03</a> for linear extension on nets. For a shorter proof on Euclidean domains, see <a href="euclidean-domains.html">Note 04</a>.</p>
 <p>For background, see <a href="https://doi.org/10.1016/j.jfa.2022.109665">García-Bravo and Rajala, <em>J. Funct. Anal.</em> 283 (2022), no. 10, 109665</a>. <a href="https://doi.org/10.4171/JEMS/1820">Koskela, Rajala and Zhang</a> proved linearity for bounded simply connected planar domains (<em>J. Eur. Math. Soc.</em>, online first, 2026). I suspect that their argument can be adapted fairly directly to the general planar case.</p>
-<h2>Further directions</h2>
-<p>Proposition 2.1 addresses linear BV extension for closed sets in PI spaces. Whether every such BV-extension set also admits a linear Sobolev extension remains open. The distinction between the two cases enters in Lemma 6.2.</p>
-<p>I am also exploring an alternative construction that may be easier to adapt to PI spaces. The idea is to average the input function over the Whitney cubes of Ω and use the grid operator to assign values to the Whitney cubes outside the closure of Ω. The challenge is to control the changes as the cubes get smaller, so that no variation accumulates on the boundary.</p>
 <h2>Guide to the proof</h2>
 <ol>
-<li><a href="linear-extension.pdf#page=1">Theorems 1.1 and 1.2 · p. 1</a><br>Compare the domain hypothesis with the BV assumption on closed sets.</li>
-<li><a href="linear-extension.pdf#page=3">Proposition 2.1 · p. 3</a><br>Apply Note 03 to averages on nets to construct a linear BV extension.</li>
-<li><a href="linear-extension.pdf#page=5">Passing to the closed set · p. 5</a><br>Pass from the domain to its closure and establish strict approximation.</li>
-<li><a href="linear-extension.pdf#page=6">The boundary defect · p. 6</a><br>Describe the variation to be corrected using exterior traces.</li>
-<li><a href="linear-extension.pdf#page=8">From an inequality to curves · p. 8</a><br>Control the time a family of curves spends in each region.</li>
-<li><a href="linear-extension.pdf#page=10">Lemma 6.2 · p. 10</a><br>Compare the two arguments for removing other boundary pieces.</li>
-<li><a href="linear-extension.pdf#page=12">Proposition 7.3 · p. 12</a><br>Choose and shorten the curve families so that their occupation bounds add up.</li>
-<li><a href="linear-extension.pdf#page=14">Linear lifting · p. 14</a><br>Lift the trace corrections and smooth the extension outside the set.</li>
+<li><a href="linear-extension.pdf#page=1">Theorem 1.1 and Corollary 1.2 · p. 1</a><br>Compare the hypotheses for closed and open sets.</li>
+<li><a href="linear-extension.pdf#page=3">Proof guide · p. 3</a><br>Follow the dependencies between the main steps.</li>
+<li><a href="linear-extension.pdf#page=4">Proposition 2.1 · p. 4</a><br>Construct a linear BV extension on successively finer nets.</li>
+<li><a href="linear-extension.pdf#page=5">The boundary defect · p. 5</a><br>Identify the part of the variation that needs correction.</li>
+<li><a href="linear-extension.pdf#page=12">Proposition 6.2 · p. 12</a><br>Reduce the problem to a centered trace estimate.</li>
+<li><a href="linear-extension.pdf#page=15">Lemma 9.1 · p. 15</a><br>Estimate trace oscillation under mixing.</li>
+<li><a href="linear-extension.pdf#page=18">Theorem 11.2 · p. 18</a><br>Insert a new trace into the construction.</li>
+<li><a href="linear-extension.pdf#page=20">Proposition 14.1 · p. 20</a><br>Combine the path families and factor the correction.</li>
+<li><a href="linear-extension.pdf#page=21">Proof of Theorem 1.1 · p. 21</a><br>Correct the boundary variation and smooth the exterior.</li>
+<li><a href="linear-extension.pdf#page=22">Open sets · p. 22</a><br>Pass to the closure and deduce the corollary.</li>
+<li><a href="linear-extension.pdf#page=23">Examples · p. 23</a><br>Examine what can fail under doubling alone.</li>
 </ol>
 <h2>Provenance and status</h2>
-<p>Tapio Rajala directed the investigation and prompted OpenAI ChatGPT 6.3 Astra. The model proposed substantial parts of the proof and drafted the manuscript. Human verification of v0.3 is incomplete. The proofs have not been verified in Lean. The draft includes extra detail to make it easier to check each step. Treat this as a proposed argument that may contain errors.</p>
+<p>Tapio Rajala directed the investigation. OpenAI ChatGPT 6.3 Astra proposed substantial parts of the arguments and drafted the manuscript. The proposed theorem concerns closed BV-extension sets in PI spaces. The open-set result follows as Corollary 1.2. Human verification is incomplete. The proofs have not been verified in Lean.</p>
 <p><a href="https://github.com/tmrajala/ai-mathematics/commits/main/linear-extension.tex">Revision history</a> · <a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback</a></p>
 <h2>Related notes</h2>
 <p><a href="nonlinear-extension.html">Note 02 · Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</a></p>
 <p><a href="grid-multicut.html">Note 03 · Multicuts and linear extension of terminal data on nets in PI spaces</a></p>
+<p><a href="euclidean-domains.html">Note 04 · From nonlinear to linear Sobolev W¹,¹-extension on Euclidean domains</a></p>
 </article>
 </main>
 <footer><span>Tapio Rajala · Mathematical research notes</span><a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback ↗</a>

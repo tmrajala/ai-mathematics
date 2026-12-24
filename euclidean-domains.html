@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From nonlinear to linear Sobolev W¹,¹-extension on Euclidean domains · Tapio Rajala</title>
+<meta name="description" content="Verification incomplete. If every W¹,¹ function on a Euclidean domain extends to the whole space, can the extensions be chosen by one bounded linear operator?">
+<link rel="canonical" href="https://tmrajala.github.io/ai-mathematics/euclidean-domains.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "From nonlinear to linear Sobolev W¹,¹-extension on Euclidean domains",
+  "description": "Verification incomplete. If every W¹,¹ function on a Euclidean domain extends to the whole space, can the extensions be chosen by one bounded linear operator?",
+  "dateCreated": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "version": "0.1",
+  "url": "https://tmrajala.github.io/ai-mathematics/euclidean-domains.html",
+  "editor": {
+    "@type": "Person",
+    "name": "Tapio Rajala"
+  },
+  "keywords": [
+    "Euclidean domains",
+    "Finite grids",
+    "Boundary traces",
+    "Sobolev extension"
+  ],
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://tmrajala.github.io/ai-mathematics/euclidean-domains.pdf",
+      "encodingFormat": "application/pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://tmrajala.github.io/ai-mathematics/euclidean-domains.tex",
+      "encodingFormat": "application/x-tex"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header><a href="index.html" class="brand">Tapio Rajala</a>
+<nav aria-label="Main"><a href="index.html#notes">Research notes</a><a href="index.html#about">About</a><a href="https://github.com/tmrajala/ai-mathematics">GitHub ↗</a>
+</nav>
+</header>
+<main>
+<article class="paper">
+<a href="index.html#notes">← All notes</a>
+<div class="kicker">Note 04 &nbsp; / &nbsp; v0.1 &nbsp; / &nbsp; 24 Dec 2026</div>
+<h1>From nonlinear to linear Sobolev W¹,¹-extension on Euclidean domains</h1><span class="status">Verification incomplete</span>
+<p>If every W¹,¹ function on a Euclidean domain extends to the whole space, can the extensions be chosen by one bounded linear operator?</p>
+<div class="buttons"><a class="main" href="euclidean-domains.pdf">Read PDF · 8 pages</a><a href="euclidean-domains.tex" download>Download LaTeX</a><a href="https://github.com/tmrajala/ai-mathematics/issues/new?title=Note+04+%28v0.1%29+%E2%80%94+&amp;body=From+nonlinear+to+linear+Sobolev+W%C2%B9%2C%C2%B9-extension+on+Euclidean+domains%0A%0APage%2C+lemma+or+equation%3A+%0A%0AComment+or+question%3A+%0A%0ASuggested+reference+%28optional%29%3A+">Comments and feedback ↗</a></div>
+<h2>The Euclidean domain problem</h2>
+<p>Let Ω be an open subset of ℝⁿ. Suppose each u in W¹,¹(Ω) admits an extension of norm at most M times its norm on Ω. Theorem 1.1 proposes a single linear extension T with</p>
+<div class="formula">‖Tu‖<sub>W¹,¹(ℝⁿ)</sub> ≤ C<sub>n</sub> M ‖u‖<sub>W¹,¹(Ω)</sub>.</div>
+<p>The proof allows unbounded and disconnected open sets. It can be read independently of the general PI-space argument in <a href="linear-extension.html">Note 01</a>. The only discrete input is <a href="grid-multicut-v0.2.pdf#page=7">Proposition 5.1 of Note 03, v0.2</a>. The archived <a href="grid-multicut.html#euclidean">PDF and LaTeX files</a> contain the Euclidean proof.</p>
+<p>The grid operator first produces a BV extension. The main difficulty is to cancel boundary jumps linearly while controlling the total time that the interior curves spend in each region.</p>
+<h2>Guide to the proof</h2>
+<ol>
+<li><a href="euclidean-domains.pdf#page=1">Theorem 1.1 · p. 1</a><br>Read the statement and the strategy.</li>
+<li><a href="euclidean-domains.pdf#page=2">Proposition 2.1 · p. 2</a><br>Apply the finite-grid estimate on boxes with a prescribed outer layer.</li>
+<li><a href="euclidean-domains.pdf#page=3">Locating the boundary jumps · p. 3</a><br>Find common oriented graph pieces for the jumps.</li>
+<li><a href="euclidean-domains.pdf#page=4">Lemma 4.1 · p. 4</a><br>Prove the simultaneous trace inequality.</li>
+<li><a href="euclidean-domains.pdf#page=5">Proposition 4.2 · p. 5</a><br>Construct interior paths with a common occupation bound.</li>
+<li><a href="euclidean-domains.pdf#page=7">Lemmas 5.1 and 5.2 · p. 7</a><br>Represent and lift the jump corrections.</li>
+<li><a href="euclidean-domains.pdf#page=8">Proof of Theorem 1.1 · p. 8</a><br>Apply exterior Whitney smoothing and extend by continuity.</li>
+</ol>
+<h2>Provenance and status</h2>
+<p>Tapio Rajala directed the investigation. OpenAI ChatGPT 6.3 Astra proposed substantial parts of the arguments and drafted the manuscript. The domain proof awaits human verification. Tapio Rajala checked the grid arguments in a longer draft of Note 03. The condensed version of that proof has not been separately checked. The proofs have not been verified in Lean.</p>
+<p><a href="https://github.com/tmrajala/ai-mathematics/commits/main/euclidean-domains.tex">Revision history</a> · <a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback</a></p>
+<h2>Related notes</h2>
+<p><a href="linear-extension.html">Note 01 · Linear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</a></p>
+<p><a href="nonlinear-extension.html">Note 02 · Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</a></p>
+<p><a href="grid-multicut.html">Note 03 · Multicuts and linear extension of terminal data on nets in PI spaces</a></p>
+</article>
+</main>
+<footer><span>Tapio Rajala · Mathematical research notes</span><a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback ↗</a>
+</footer>
+</body>
+</html>

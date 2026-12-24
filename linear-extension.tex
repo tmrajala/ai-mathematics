@@ -6,8 +6,9 @@
 \usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Linear Sobolev extensions}
-\fancyhead[R]{\small Note 01 / v0.3 draft\quad\thepage}
+\fancyhead[R]{\small Note 01 / v0.4\quad\thepage}
 \newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{prop}[thm]{Proposition}
 \newcommand{\step}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
@@ -27,91 +28,139 @@
 \newcommand{\Col}{\mathcal C}
 \setlength{\emergencystretch}{1.7em}
 \raggedbottom
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\bv}{\mathrm{BV}}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wk}{\stackrel{*}{\rightharpoonup}}
+
+\usepackage{booktabs}
+\setcounter{tocdepth}{1}
+\newcommand{\bs}{\operatorname{Lip}_{\rm bs}}
+\newcommand{\occ}{\operatorname{Occ}}
+\renewcommand{\contentsname}{Contents}
 \begin{document}
 \thispagestyle{empty}
 \numberwithin{equation}{section}
-\hypersetup{pdftitle={Linear Sobolev extensions from domains in PI spaces and closed sets in Euclidean spaces}}
-\noindent{\small\sffamily\color{ink}NOTE 01 \quad / \quad v0.3 \quad / \quad VERIFICATION DRAFT \quad / \quad 23 DECEMBER 2026}
+\hypersetup{pdftitle={Linear Sobolev extension from closed BV-extension sets in PI spaces}}
+\noindent{\small\sffamily\color{ink}NOTE 01 \quad / \quad v0.4 \quad / \quad VERIFICATION DRAFT \quad / \quad 24 DECEMBER 2026}
 \par\bigskip
-{\noindent\huge\bfseries Linear Sobolev extensions from domains in PI spaces and closed sets in Euclidean spaces\par}
+{\noindent\huge\bfseries Linear Sobolev \(W^{1,1}\)-extension from closed BV-extension sets in PI spaces\par}
 \medskip\noindent{\color{ink}\rule{\linewidth}{0.8pt}}
 
 \section{Introduction}
-We investigate whether the existence of individual extensions with
-a uniform bound implies the existence of a bounded linear extension
-operator. All spaces of functions are real, all norms include the
+All spaces of functions are real, all function norms include the
 \(L^1\) term and agreement is understood almost everywhere.
 A PI space here is a complete metric space \(X\) with a doubling
 Borel measure \(\mu\) of full support, finite on bounded sets,
 supporting a weak \((1,1)\)-Poincaré inequality.
-The following are proposed results, conditional on the companion
-arguments indicated below.
+We ask when individual extensions can be chosen linearly.
+For a shorter argument on Euclidean domains see \href{https://tmrajala.github.io/ai-mathematics/euclidean-domains.html}{Note~04}.
 
-\begin{thm}[Domains in PI spaces]\label{domain}
-Let \(\Omega\) be a bounded domain in a PI space \(X\).
-If restriction from \(\W(X)\) to \(\W(\Omega)\) is onto, it has a
-bounded linear right inverse. If each datum admits an extension with norm at most \(M\) times its norm, the operator norm is bounded in terms of
-\(M\) and the PI data.
-\end{thm}
-
-\begin{thm}[Closed sets in Euclidean spaces]\label{closed}
-Let \(E\subset\R^n\), \(n\ge2\), be closed with the restricted
-metric and Lebesgue measure. Suppose every \(f\in BV(E)\) has
-an extension of \(BV(\R^n)\) norm at most \(M\|f\|_{BV(E)}\).
-Then there are bounded linear extension operators \(B,T\) with
+\begin{thm}[Closed sets]\label{closed}
+Let \(E\subset X\) be closed in a PI space, with the restricted
+metric and measure. Suppose every \(f\in BV(E)\) has an extension
+of \(BV(X)\) norm at most \(M\|f\|_{BV(E)}\). Then there exist a
+positive linear extension \(B:BV(E)\to BV(X)\) and a linear
+extension \(T:\W(E)\to\W(X)\) satisfying
 \[
- \|Bf\|_{BV(\R^n)}\le C_nM\|f\|_{BV(E)},\qquad
- \|Tu\|_{\W(\R^n)}\le C(n,M)\|u\|_{BV(E)}
- \quad(u\in\W(E)).
+ \|Bf\|_{BV(X)}\le C M\|f\|_{BV(E)},\qquad
+ \|Tu\|_{\W(X)}\le C_M\|u\|_{BV(E)} .
 \]
-No boundedness, interior or perimeter condition on \(E\) is imposed.
 \end{thm}
 
-The common first step, Proposition~\ref{linearBV}, gives a positive
-linear \(BV\) extension for closed \(BV\)-extension sets in all PI
-spaces. The resulting operator can have boundary jumps even for
-Sobolev inputs. We correct these jumps by comparing averages along
-curves. The proof allows several exterior values at a branch point.
-Its only case distinction in the correction is in
-Lemma~\ref{hole}, where we have to remove other boundary pieces
-without losing control of the curves on the inside.
+\begin{cor}[Open sets]\label{domain}
+Let \(\Omega\subset X\) be open in a PI space. If restriction
+\(\W(X)\to\W(\Omega)\) is onto, it has a bounded linear right
+inverse \(T_\Omega\). If individual extensions cost at most
+\(M\) times the Sobolev norm, then one can arrange
+\[
+ \|T_\Omega u\|_{\W(X)}\le C_M\|u\|_{BV(\Omega)} .
+\]
+\end{cor}
+Here \(C\) depends on the doubling and Poincar\'e data, and
+\(C_M\) also on \(M\ge1\). Neither result requires boundedness,
+connectedness of the subset, or a two-sidedness condition on
+the ambient space. The open-set conclusion includes the passage
+from a possibly nonlinear Sobolev extension to a linear one.
+Section~\ref{examples} shows how both conclusions can fail under doubling alone.
 
-\medskip\noindent\textbf{Open question.}
-Does the Sobolev conclusion of Theorem~\ref{closed} hold for every
-closed \(BV\)-extension set in a PI space? The domain proof uses
-the extension hypothesis on the open set in an essential way.
+\step{Status}
+This is an AI-assisted research draft awaiting human verification.
+It uses the density, slope and approximation lemmas
+of Note~02 \cite{PI} and the weighted multicut theorem of
+Note~03 \cite{Grid}. The proof guide on page~\pageref{guide} lists the principal steps.
 \clearpage
-\step{Dependencies and reading order}
-Both results use the proposed weighted multicut theorem of Note~03
-\cite[Theorem 1.1]{Grid}. The closed-set result also uses the
-individual Sobolev extension theorem of Note~02 \cite{PI}.
-For domains the individual extensions are given. We recall how
-the cutoff argument of Note~02 supplies the density bound.
-All constants denoted by \(C\) may change from line to line.
-The PI data consist of the doubling constant and the constants
-and dilation in the Poincaré inequality. We take \(M\ge1\).
+\tableofcontents
+\medskip
+\step{Strategy}
+The operator \(B\) obtained from the net construction can introduce
+jumps on \(E\). For a bounded-support Lipschitz input \(u\) subtract any bounded-support
+Lipschitz extension from \(Bu\) and retain only the variation on
+\(E\). The resulting class is independent of the extension.
+Its coordinates record the exterior values at each branch.
 
-\begin{itemize}
-\item Section~\ref{grid} obtains a single linear \(BV\) operator.
-An extra vertex accounts for the \(L^1\) term.
-\item Section~\ref{reduce} puts the two problems on a common closed
-set and proves a strict approximation property for domains.
-\item Sections~\ref{defect}--\ref{dual} encode the error by finitely
-many values at each point and give a dual criterion for producing curves.
-\item Sections~\ref{removal}--\ref{pair} control all pieces of the error
-simultaneously. The key issue is summability on carriers of infinite
-codimension-one measure.
-\item Section~\ref{lifting} replaces averages by finite-rank operators,
-lifts the resulting differences and smooths outside the closed set.
-\end{itemize}
+A linear correction follows if this coordinate operator factors
+through \(\ell^1\). Exterior path averages reduce the problem to
+factoring the restriction of Lipschitz data to a boundary carrier,
+after subtracting means on small pieces. This reduction gives a
+scalar estimate before any interior paths have been constructed.
 
+The main difficulty is to find interior paths whose combined
+occupation is bounded even when the carrier has infinite measure.
+We reward oscillation in a scalar relaxation. A reconstruction
+using the distance to a point in \(\ell_1^2\) lets us add one
+trace at a time with uniform cost. We work on compact parts of
+\(E\) and sum their occupation measures by bounded overlap.
+Finally we lift the correction and smooth outside \(E\).
+
+\clearpage
 \step{Context}
+For \(1<p<\infty\), Haj{\l}asz, Koskela and Tuominen
+\cite[Theorem 3]{HKT} deduce linear extendability from
+surjectivity on domains in complete Ahlfors regular spaces
+supporting a \((1,p)\)-Poincar\'e inequality. Their theorem
+does not include \(p=1\).
+
 For planar extension results see \cite{KRZ,GP}. García-Bravo and
 Rajala \cite[Corollary 1.5]{GR} treat the Euclidean passage from a
 linear strong \(BV\) extension. Here the initial \(BV\) extension
 need not be strong. Our lifting concerns only errors produced by
 Sobolev data. A linear lifting of arbitrary \(L^1\) trace data would
 encounter the obstruction in \cite{Peetre,KW}.
+
+\step{Guide to the proof}\label{guide}
+For the closed-set theorem there are two separate tasks. The
+first is to identify exactly which boundary data must be lifted.
+The second is to obtain a summable family of linear approximations
+to these data. The following references indicate where each task
+uses the other parts of the proof.
+
+\medskip
+\noindent\begin{tabular}{@{}p{.28\linewidth}p{.67\linewidth}@{}}
+\toprule
+Result & Role in the argument\\
+\midrule
+Proposition~\ref{linearBV} & The multicut input from Note~03 is used here alone. It produces the initial linear BV extension.\\[5pt]
+Lemma~\ref{liftcrit} & A factorization of the defect through \(\ell^1\) gives a bounded linear correction.\\[5pt]
+Proposition~\ref{center} & Exterior paths yield the centered estimate \eqref{old} and reduce the factorization to the centered trace.\\[5pt]
+Lemmas~\ref{window}--\ref{uniform} & Compactness is needed locally. Only the trace estimate must be uniform over all centers.\\[5pt]
+Lemma~\ref{mix} & Mixing two approximations converts trace oscillation into a quantitative lower bound.\\[5pt]
+\shortstack[l]{Lemma~\ref{radial} and\\Theorem~\ref{gainvector}} & A regularized scalar distance and a fixed BV direction recover both coordinates. Mixing pays for the direction error.\\[5pt]
+Theorem~\ref{main} & Induction and simultaneous transport produce the interior paths. Its proof ends in Section~\ref{rest}.\\[5pt]
+Proposition~\ref{finalfactor} & Interior averages give the factorization needed for Lemma~\ref{liftcrit}.\\
+\bottomrule
+\end{tabular}
+
+\medskip
+Section~\ref{lifting} finishes Theorem~\ref{closed} by a fixed
+Whitney smoothing. Section~\ref{reduce} deduces Corollary~\ref{domain}
+by passing to the closure. Note~02 enters through the density,
+approximation and slope estimates. Its nonlinear extension theorem
+is not needed.
 
 \step{Human contributions and verification status}
 Tapio Rajala
@@ -122,13 +171,13 @@ passage to the closure and an upgrade to a Sobolev extension,
 and suggested treating the discrete multicut problem separately,
 \item suggested grouping fine cells in a geodesic metric for the
 John cubes used in Note~03 and reported initial checks of the
-component arguments of that note and the nonlinear argument of Note~02.
+component arguments of that note and the nonlinear argument of Note~02,
+\item proposed investigating universal test plans, several intrinsic
+phases and the passage from compact to general closed sets.
 \end{itemize}
 OpenAI ChatGPT 6.3 Astra developed substantial parts of the arguments
 and drafted this text. This version of Note~01 awaits human verification
-and has no Lean verification. In particular, check
-Lemma~\ref{strict}, the domain part of Lemma~\ref{hole}, and
-the coordinate identification in Lemma~\ref{averages}.
+and has no Lean verification.
 \clearpage
 \section{Conventions and linearization in BV}\label{grid}
 Give each subset under consideration its restricted metric and
@@ -264,113 +313,30 @@ and is continuous for local \(L^1\) convergence. Thus the limit
 extends \(f\). Lower semicontinuity and exhaustion give the bound.
 \end{proof}
 
-\clearpage\section{Passing to the closed set}\label{reduce}
-For Theorem~\ref{domain} take \(E=\overline\Omega\). The open
-mapping theorem gives a common bound \(M\) for individual
-extensions. We first record a consequence of this hypothesis.
-
-\begin{lem}\label{strict}
-In the domain case, \(\mu(\partial\Omega)=0\), and restriction
-\(BV(E)\to BV(\Omega)\) is an isometric isomorphism. In particular
-for \(v\in BV(E)\) one has \(|D_Ev|(\partial\Omega)=0\).
-If \(0\le v\le1\), there exist Lipschitz \(v_i:E\to[0,1]\)
-converging to \(v\) in \(L^1(m)\) with
-\begin{equation}\label{tight}
- \lim_{r\downarrow0}\limsup_i
- \int_{E\cap(\partial\Omega)_r}\la^E v_i\,dm=0,
- \qquad A_r=\{x:d(x,A)<r\}.
-\end{equation}
-\end{lem}
-\begin{proof}
-\step{Density}
-We detail the application of the cutoff argument of
-\cite[Lemma 3.1]{PI}. For \(x\in\Omega\) put \(B_t=B(x,t)\),
-\(b(t)=\mu(\Omega\cap B_t)\), \(\alpha(t)=b(t)/\mu(B_t)\)
-and \(\delta=\inf_{0<t\le1}\alpha(t)>0\), using openness.
-Choose \(s\) with \(\alpha(s)\le2\delta\). By connectedness and
-doubling there is \(L>1\) with \(\mu(B_{Ls})\ge4\mu(B_s)\)
-if \(Ls\le\operatorname{diam}X/2\). Indeed a ball of radius \(s/2\)
-at distance \(2s\) from \(x\) gives a fixed relative increase on
-quadrupling the radius, and we iterate. Connectedness follows from
-PI by testing the indicator of a clopen set with upper gradient zero.
-The singleton space is immediate.
-
-Set \(t=s,\ R=\min(3Ls,1)\). If \(b(R)<2b(s)\), the preceding
-growth implies \(Ls>\min(1,\operatorname{diam}X/2)\). Thus \(R=1\)
-or \(R>\operatorname{diam}X\), so \(b(1)<2b(s)\), and we reset
-\(t=R=1\). In both cases \(\alpha(t)\le4\delta\),
-\(b(t/2)\ge c b(t)\), \(R/t\le3L\), and either \(b(R)\ge2b(t)\)
-or \(t=R=1\).
-
-Extend the restriction to \(\Omega\) of the radial cutoff equal to
-one up to \(t/2\) and zero from \(3t/4\) onwards, linear in between.
-Its extension \(V\) has \(BV(X)\) norm at most \(5Mb(t)/t\).
-If \(|V_{B_R}|\le1/2\), the oscillation exceeds \(1/3\) on
-\(\Omega\cap B_{t/2}\) up to null sets. Otherwise use
-\(\Omega\cap(B_R\setminus B_t)\) when \(b(R)\ge2b(t)\).
-The weak \(BV\) Sobolev inequality \cite[(2.5), Proposition 2.11]{CKLR}
-gives for some \(p>1\) depending on doubling
+\section{The boundary defect and its coordinates}\label{defect}
+For the rest of the closed-set proof assume the hypotheses of
+Theorem~\ref{closed}. Write \(m=\mu\res E\). Discard the trivial
+cases \(m=0\) and \(X\) a singleton. Put \(E_*=\supp m\subset E\).
+The closed sets \(E\) and \(E_*\) have the same restricted measure.
+By \cite[equation (2.1)]{CKLR}, both total variations are obtained
+by relaxing the same ambient asymptotic Lipschitz integrals over \(m\)
+using Lipschitz functions on \(X\). Thus
 \[
- (b(t)/\mu(B_R))^{1/p}\le C R |DV|(X)/\mu(B_R)
- \le CM b(t)/\mu(B_R).
+ |D_E f|(E)=|D_{E_*}f|(E_*)\qquad (f\in L^1(m)).
 \]
-In the remaining case \(\mu(B_1)/2\le\|V\|_1\le5Mb(1)\).
-This bounds \(\delta\) from below uniformly. Moving the center
-from \(\Omega\) to \(E\) and halving the radius gives the same
-estimate up to doubling. Differentiation now gives boundary nullity.
-
-\step{No loss of variation on taking the closure}
-For \(v\in BV(\Omega)\) take locally Lipschitz strict approximants
-\(w_i\) on \(\Omega\) with integrable slopes. Extend \(w_i\) to
-\(U_i\in\W(X)\) with \(\|U_i\|_{\W(X)}\le M\|w_i\|_{\W(\Omega)}\) by hypothesis. For each fixed \(i\),
-\[
- |DU_i|(E)=|DU_i|(\Omega)=|D_\Omega w_i|(\Omega)
- \le\int_\Omega\la^\Omega w_i\,d\mu
-\]
-by boundary nullity, absolute continuity and locality. A strict
-ambient approximation of \(U_i\) restricts to \(E\) with upper
-limiting energy at most \(|DU_i|(E)\), by the closed-set observation
-in Section~\ref{grid}. Choose one term with \(L^1(E)\) error at most
-\(1/i\) and energy at most \(|DU_i|(E)+1/i\). It is Lipschitz
-on the compact set \(E\). Thus \(|D_Ev|(E)\le|D_\Omega v|(\Omega)\),
-identifying values across the null boundary. The reverse inequality
-and the measure assertion follow by locality. Truncating the chosen
-terms to \([0,1]\) when appropriate preserves strict convergence.
-Apply the closed-set observation on \(E\) to the closed collars
-\(\{d(\cdot,\partial\Omega)\le r\}\) and let \(r\downarrow0\).
-This proves \eqref{tight}.
-\end{proof}
-
-\step{Common inputs}
-In the domain case the same \(U_i\) have ambient \(BV\) norm
-at most \(M(\|w_i\|_1+\int_\Omega\la^\Omega w_i\,d\mu)\).
-Local compactness, boundary nullity and lower semicontinuity on
-an exhaustion give an individual \(BV\) extension of \(v\) with
-bound \(M\). Every \(u\in\W(E)\) restricts to \(\W(\Omega)\),
-so an individual extension of this restriction extends \(u\).
-Conversely, restriction to \(E\) of any extension of a datum on
-\(\Omega\) defines a linear map \(J:\W(\Omega)\to\W(E)\)
-independent of the choice, with norm at most \(M\).
-
-In the Euclidean case discard the trivial null set case and pass
-to \(E=\supp m\) by \cite[Proposition 3.2 and Remark 3.3]{CKLR},
-as in \cite{PI}. Test plans stay in the closed support by
-compression at rational times and continuity. Use
-\cite[Theorem 1.1 and Lemma 3.1]{PI} for individual Sobolev
-extensions and density. In both cases Proposition~\ref{linearBV}
-now gives \(B\), and we have
+The test plans also coincide. Bounded compression puts almost every
+curve in \(E_*\) at all rational times, hence at all times by
+continuity and closedness. We may therefore replace \(E\) by \(E_*\)
+without changing either norm or the extension bound
+\cite[Proposition 3.2 and Remark 3.3]{CKLR}. Relabel \(E_*\) as \(E\).
+Use \cite[Lemmas 2.3, 2.4 and 3.1]{PI} for the agreement-set
+slope estimate, approximation in variation norm and lower density.
+By Proposition~\ref{linearBV} we now have
 \begin{equation}\label{inputs}
- \begin{gathered}
- m(B(x,r))\ge\theta\mu(B(x,r))\qquad (x\in E,\ 0<r\le1),\\
- \|Bf\|_{BV(X)}\le CM\|f\|_{BV(E)},\\
- \text{each }u\in\W(E)\text{ has an extension }U\in\W(X).
- \end{gathered}
+ m(B(x,r))\ge\theta\mu(B(x,r))\quad(x\in E,\ 0<r\le1),\qquad
+ \|Bf\|_{BV(X)}\le CM\|f\|_{BV(E)} .
 \end{equation}
-Hereafter constants may depend on \(M\) and the PI data.
-The ambient Sobolev space is separable by the identification with
-the Newtonian space and \cite[Theorem 1.2]{AHM}, see also \cite{AILP}.
-Its restriction is onto, so \(\W(E)\) is separable as well.
-
+Hereafter \(C\) may depend on \(M\) and the PI data.
 Write \(\HH\) for codimension-one Hausdorff measure built from
 the costs \(\mu(B(x,r))/r\). Write \(\partial^*A\) for points
 where both \(A\) and its complement have positive upper density.
@@ -386,10 +352,17 @@ All carriers below are Borel up to null sets. Upper densities can
 be tested using countably many radii. Write \(O=X\setminus E\)
 and \(E_r=\{x:d(x,E)<r\}\).
 
-\section{The boundary defect}\label{defect}
+Write \(\bs(E)\) for bounded-support Lipschitz functions on \(E\)
+and \(b(f)=\|f\|_{BV(E)}\). By Note~02, every Sobolev input is
+a \(b\)-limit of elements of \(\bs(E)\) and \(b(u)\le\|u\|_{\W(E)}\).
+Work first with \(u\in\bs(E)\). Choose any \(U\in\bs(X)\)
+extending it by McShane, truncation and cutoff. Its norm need not
+be controlled. The space \(\bs(E)\) is separable for \(b\):
+it lies in the restriction of the separable ambient Sobolev
+space \cite[Theorem 1.2]{AHM}, with restriction continuous into
+\(BV(E)\) by closed restriction and the ambient variation bound.
 The function \(Bu-U\) vanishes on \(E\). We need to cancel its
-variation on \(E\) while allowing an arbitrary correction away from
-\(E\). The quotient below records exactly this information.
+variation there while allowing a correction away from \(E\).
 
 Let \(Z=\{F\in BV(X):F=0\text{ a.e. on }E\}\),
 \(q(F)=|DF|(E)\), and \(Y=Z/\ker q\).
@@ -450,7 +423,7 @@ in \(q\).
 \step{The exterior coordinates}
 Partition \(X\) by membership in the first \(k\) sets \(A_a\).
 At \(x\in S\) call a cell active if its upper density is positive.
-The cell with all bits zero contains \(E\) and is always active.
+The cell outside all the sets contains \(E\) and is always active.
 Every other cell has finite measure and finite perimeter. The number
 of active cells is nondecreasing, since each active cell has at least
 one active child. It is uniformly bounded by \(N\) at \(\sigma\)-almost
@@ -471,7 +444,7 @@ each \(\partial^*A^l\). Use
 This notation means the direct sum over the strata.
 
 \begin{lem}\label{traces}
-There is a closed subspace \(Y_0\subset Y\) containing \(j(\W(E))\)
+There is a closed subspace \(Y_0\subset Y\) containing \(j(\bs(E))\)
 and an isomorphism \(\Phi:Y_0\to\mathcal L\) with uniform bounds.
 For a nonzero cell \(A\) in a finite partition and a bounded Lipschitz
 function \(\psi\), the class of \(\psi1_A\) has coordinate \(\psi(x)\)
@@ -508,6 +481,31 @@ convergence in Lemma~\ref{quotient} gives convergence in \(q\).
 Density proves the inclusion.
 \end{proof}
 
+
+Put \(J=\Phi j\). We have \(\|Ju\|_{\mathcal L}\le C_M b(u)\).
+In particular \(J\) extends continuously from \(\bs(E)\) to its
+completion for \(b\).
+
+An operator factors through \(\ell^1\) if it is the composition
+of a bounded linear coefficient map into \(\ell^1\) and a bounded
+linear map from \(\ell^1\) into the target. For a quantitative
+bound we control the product of their norms.
+
+\begin{lem}[Lifting criterion]\label{liftcrit}
+Suppose \(J=V\mathcal A\), with \(\mathcal A\) mapping the
+completion into \(\ell^1\) and \(V:\ell^1\to\mathcal L\) bounded
+linear. There is a bounded linear map \(R\) into \(Z\) satisfying
+\([Ru]=ju\) on bounded-support Lipschitz inputs and
+\(\|Ru\|_{BV(X)}\le C_M\|V\|\,\|\mathcal A\|\,b(u)\).
+\end{lem}
+\begin{proof}
+For each unit vector \(e_n\) choose a representative \(z_n\in Z\)
+of \(\Phi^{-1}Ve_n\) with norm at most \(C_M\|V\|\) using
+Lemmas~\ref{quotient} and~\ref{traces}. Then
+\(Ru=\sum_n(\mathcal A u)_n z_n\) converges absolutely in \(Z\).
+Pass to classes to obtain the assertion. If the carrier is empty,
+take \(R=0\).
+\end{proof}
 \section{From an inequality to curves}\label{dual}
 A path is a 1-Lipschitz map \(\gamma:[0,\infty)\to K\) together
 with a finite duration \(l\ge0\), constant after \(l\). Use local
@@ -517,50 +515,62 @@ for its initial and terminal points. For a finite positive measure
 \[
  \int g\,d\nu_\eta=\int\int_0^l g(\gamma(t))\,dt\,d\eta .
 \]
-\begin{lem}\label{transport}
-Let \(K\) be compact in a proper metric space \(W\), and let
-\(\alpha,\beta\) be finite positive measures on \(K\). Suppose
-for every Lipschitz \(f:W\to[0,1]\)
+
+We also write \(\occ(\eta)=\nu_\eta\). The next statement is
+used for single measures on either side of the carrier and for
+several measures sharing one occupation bound.
+
+\begin{lem}[Simultaneous transport]\label{transport}
+Let \(K\) be compact in a proper metric space \(W\). Let
+\(\alpha_1,\dots,\alpha_d,\beta\) be finite positive measures
+on \(K\). Suppose for every list of Lipschitz functions
+\(f_i:W\to[0,1]\) we have
 \begin{equation}\label{test}
- \int f\,d\alpha\le\eps+\int_K(a\la^W f+b f)\,d\beta
+ \sum_i\int f_i\,d\alpha_i\le\eps+
+ a\int_K\max_i\la^W f_i\,d\beta+
+ \sum_i b_i\int_K f_i\,d\beta
 \end{equation}
-with \(a,b>0\), \(\eps\ge0\). There is a measure on paths in \(K\)
-with
+with \(a,b_i>0,\ \eps\ge0\). There are measures \(\eta_i\) on
+paths in \(K\) such that
 \[
- (e_0)_\#\eta\le\alpha,\quad \|\eta\|\ge\|\alpha\|-\eps,\qquad
- \nu_\eta\le a\beta,\qquad (e_l)_\#\eta\le b\beta .
+ (e_0)_\#\eta_i\le\alpha_i,\quad
+ \sum_i(\|\alpha_i\|-\|\eta_i\|)\le\eps,\quad
+ \sum_i\nu_{\eta_i}\le a\beta,\quad
+ (e_l)_\#\eta_i\le b_i\beta .
 \]
-If \(\alpha\perp\beta\), almost every duration is positive.
+If \(\alpha_i\perp\beta\), almost every duration for label \(i\)
+is positive.
 \end{lem}
 \begin{proof}
 \step{Separation}
-In \(\R\times\mathcal M(K)^2\) with weak star measure coordinates
-take the convex set of triples
+In \(\R\times\mathcal M(K)^{1+d}\) with weak star measure
+coordinates take all tuples
 \[
- (\|\alpha\|-\|\eta\|,\nu_\eta,(e_l)_\#\eta)
+ \left(\sum_i(\|\alpha_i\|-\|\eta_i\|),\
+ \sum_i\nu_{\eta_i},\ ((e_l)_\#\eta_i)_i\right)
 \]
-for measures with initial marginal dominated by \(\alpha\) and
-finite integral of duration, and add the positive cone.
-This set is closed. Indeed around a prospective limit we can bound
-the masses by testing with one, hence work with sequences.
-The duration integrals are bounded, so the path measures are tight
-by compactness for bounded durations. In a weak limit the initial
-and terminal marginals converge and occupation is lower semicontinuous
-against continuous nonnegative tests by truncating time. This gives
-membership in the upper set.
+for measures with the required initial upper bounds and finite
+duration integrals. Add the positive cone. The resulting set
+is convex and closed. Indeed around a prospective limit we can
+bound the masses by testing with one, hence work with sequences.
+Duration integrals are bounded, so the path measures are tight
+by compactness for bounded durations. In the limit marginals
+converge and occupation is lower semicontinuous against continuous
+nonnegative tests by truncating time. This gives membership.
 
-If \((\eps,a\beta,b\beta)\) lies outside, strict separation gives
-nonnegative coefficients, the last two continuous on \(K\).
-The first is positive by testing the zero path measure. Denote the other coefficients after normalization by \(g,h\). Normalize
-it to one and increase the occupation coefficient by a small constant
-to get \(g\ge\kappa>0\), retaining
+If \((\eps,a\beta,(b_i\beta)_i)\) lies outside, strict separation
+gives nonnegative coefficients. The first is positive by testing
+zero measures. Normalize it to one and denote the continuous
+prices by \(g,h_i\). Increase \(g\) by a small constant to
+ensure \(g\ge\kappa>0\), retaining strict separation. Thus
 \begin{equation}\label{gap}
- \eps+\int(ag+bh)\,d\beta <
- \inf_\eta\left(\|\alpha\|-\|\eta\|+
- \int\Big[\int_0^l g(\gamma(t))\,dt+h(\gamma(l))\Big]\,d\eta\right).
+ \eps+a\int g\,d\beta+\sum_i b_i\int h_i\,d\beta
+ <\sum_i\int v_i\,d\alpha_i ,
 \end{equation}
-The right side equals \(\int v\,d\alpha\), where \(v(x)\) is
-the minimum of one and all path costs in brackets starting at \(x\).
+where \(v_i(x)\) is the infimum of one and all costs
+\(\int_0^l g(\gamma(t))\,dt+h_i(\gamma(l))\) starting at \(x\).
+To see the equality with the infimum of the separating functional,
+minimize separately for each label.
 Indeed durations can be restricted to \(1/\kappa\) and the minimum
 including the discard option is attained. The value is Borel by
 compact projection of closed sublevel sets. A minimizing choice is
@@ -571,8 +581,10 @@ at most \(2^{-n}\) whose intersection with the previous choices
 still admits the same minimum. Restricted minima are Borel by
 the same projection argument, with empty minimum infinite. The
 nested intersections give the choice. Push forward the retained
-part of \(\alpha\). Conversely each discarded unit costs one.
+part of \(\alpha_i\). Conversely each discarded unit costs one.
 
+For the next paragraph fix \(i\), suppress this index, and write
+\(h=h_i,\ v=v_i\).
 \step{Discrete approximation of the path cost}
 Extend \(g,h\) continuously and boundedly to \(W\), preserving
 the lower bounds. On the closed \(1/j\)-neighborhood of \(K\)
@@ -595,221 +607,26 @@ by \(|s-t|+2/j\). By a diagonal subsequence on rational times and
 properness they converge uniformly on the bounded time interval,
 and the lengths converge. The limit is an admissible path in \(K\).
 Uniform continuity on the compact neighborhood gives convergence
-of costs to its cost. Now Fatou and \eqref{test} contradict
-\eqref{gap}. The assertion on duration follows from the marginals.
+
+of costs to its cost. Repeat for all labels with the same \(g\).
+Fatou and \eqref{test} contradict \eqref{gap}, since the maximum
+of the slopes on \(K\) is at most \(g\). Zero durations would
+contribute a common submeasure to the two marginals.
 \end{proof}
 
+\section{Exterior paths and boundary values}\label{pair}
+Each stratum in Lemma~\ref{traces} is contained in the
+essential boundary of at least one nonzero active cell and
+therefore has finite \(\sigma\)-measure. By inner regularity,
+split the strata into countably many disjoint compact pieces
+\(P\) of positive measure, up to a null set. Use their union
+as \(S\) from now on.
 
-\section{Removing other boundary pieces on the inside}\label{removal}
-Up to a null set write \(S\) as disjoint compact pieces \(P\) of
-finite \(\sigma\)-measure, each in a single stratum of Lemma~\ref{traces}, with
-\begin{equation}\label{growth}
- \sigma(P\cap B(x,r))\le C\mu(B(x,r))/r
- \quad(x\in P,\ 0<r<r_P).
-\end{equation}
-Here and below \(C\) is uniform but \(r_P\) may vary.
-Indeed on a finite-measure stratum take its restricted measure
-\(\rho\). Where the ratio in \eqref{growth} for \(\rho\) exceeds
-\(L\) at arbitrarily small scales, cover inside an open neighborhood
-by fivefold dilates of disjoint such balls of radii below \(\delta\).
-The Hausdorff cost is at most \(C\rho(\text{neighborhood})/L\).
-Let \(\delta\downarrow0\) and use outer regularity to see that
-this exceptional subset of the stratum is null for \(L>C\).
-One can use rational radii and doubling. Split according to the
-scale and use inner regularity. We may further subdivide into
-arbitrarily small compact pieces modulo null sets. From here on
-use this countable union of compacts as \(S\).
-
-\begin{lem}\label{anchor}
-After subdivision each \(P\) has a compact neighborhood \(K_0\)
-in \(E\) with \(\sigma(\partial_E K_0)=0\), a uniform \(a>0\)
-and a finite \(b_P>0\) such that
-\[
- \int_P f\,d\sigma\le\int_{K_0}(a\la^E f+b_P f)\,dm
- \quad(f:E\to[0,1]\text{ Lipschitz}).
-\]
-\end{lem}
-\begin{proof}
-Ignore the trivial singleton space. Choose
-\(0<R<\min(1,r_P/(20\lambda),\operatorname{diam}X/10)\)
-before subdivision, where \(\lambda\ge1\) is the isoperimetric
-dilation. Choose \(c>0\) uniformly small so that
-\(\mu(B(x,2cR))\le(\theta/2)\mu(B(x,R))\).
-Indeed \(X\) is connected by PI (a separation gives a nonconstant
-locally constant function with zero upper gradient). For \(s\le R\)
-a point at distance \(2s\) gives a disjoint radius-\(s\) ball of
-comparable measure inside \(B(x,4s)\). Iterate.
-Arrange \(P\subset B(x_0,cR/4)\) with \(x_0\in P\).
-Take \(K_0=E\cap\overline B(x_0,t)\), \(2R<t<3R\), avoiding
-the countably many spheres of positive \(\sigma\)-measure.
-
-Multiply \(f\) by a cutoff equal to one on \(B(x_0,cR/2)\),
-zero outside \(B(x_0,cR)\), of slope at most \(2/(cR)\),
-and apply \(B\) to obtain \(V\). For \(x\in P\) with \(f(x)>s>0\)
-the set \(\{V>s\}\) has density at least \(\theta\) at all sufficiently
-small scales, while its complement occupies at least \(\theta/2\)
-of \(B(x,R)\) by the zeros on \(E\). Use dyadic radii ending
-at \(R\). At the first drop below \(\theta/2\), or at \(R\)
-if there is none, both fractions are bounded below. As in the
-boxing argument, select disjoint \(\lambda\)-dilates. By
-\eqref{growth} on their fivefold enlargements and relative
-isoperimetry,
-\(\sigma(P\cap\{f>s\})\le C\per(\{V>s\},X)\)
-for almost every \(s>0\). Integration gives the bound by
-\(C|DV|(X)\), hence the claim by boundedness of \(B\) and the
-product estimate, with \(b_P=C/R\).
-\end{proof}
-
-For compact \(P\subset K\subset K_0\) put \(w(f)=a\la^E f+b_P f\)
-and
-\[
- d(K)=\sup_{f:E\to[0,1]\ {\rm Lipschitz}}
- \left(\int_P f\,d\sigma-\int_K w(f)\,dm\right).
-\]
-Thus \(d(K_0)=0\).
-
-\begin{lem}[Removal]\label{hole}
-For compact \(L\subset(S\setminus P)\cap\operatorname{int}_E K\)
-of finite \(\HH\)-measure,
-\[
- d(K_j)\downarrow d(K),\qquad K_j=K\cap\{d(\cdot,L)\ge1/j\},
-\]
-starting with \(j\) large enough to retain \(P\).
-\end{lem}
-\begin{proof}
-Take tests \(f_j\) within \(1/j\) of the supremum for \(K_j\).
-Their energies there are uniformly bounded. Choose nested relatively
-open neighborhoods of \(L\) with closures successively contained
-in the next, the largest compactly contained in
-\(\operatorname{int}_E K\setminus P\).
-
-\step{Compactness near the removed set}
-On compact subsets of the largest neighborhood off \(L\), multiply
-by fixed Lipschitz cutoffs supported away from \(L\) in that
-neighborhood. The products have uniformly bounded \(BV(E)\) norms
-for large \(j\), hence their extensions by \(B\) are locally
-precompact in \(L^1(X)\). By exhaustion and \(\mu(L)=0\), passing
-to a subsequence gives \(L^1(m)\) convergence to \(f\) on a smaller
-neighborhood \(N\), using \(0\le f_j\le1\).
-
-Let \(\zeta\) be Lipschitz supported compactly in \(N\) and one
-near \(L\). Cover \(L\) by finitely many balls \(B_i\) centered
-there with arbitrarily small radii \(r_i\) and
-\(\sum_i\mu(2B_i)/r_i\le C(\HH(L)+1)\), by the definition of
-\(\HH\), recentering, doubling and compactness. Take \(\chi\)
-to be the maximum of tents one on \(B_i\), zero from distance
-\(2r_i\) onwards, with slopes \(1/r_i\).
-For each cover and all sufficiently large \(j\), the functions
-\(\zeta(1-\chi)f_j\) have uniformly bounded \(BV(E)\) norms,
-independent of the cover. The derivative of \(f_j\) is charged
-only on \(K_j\), and the tent cost is bounded by the displayed
-sum with \(3B_i\) in place of \(2B_i\).
-Pass first to the limit in \(j\), then let the maximal radius
-decrease to zero. Lower semicontinuity gives \(\zeta f\in BV(E)\).
-
-Choose \(0\le\zeta\le1\) as above. We now construct a Lipschitz
-\(g:E\to[0,1]\) and a Lipschitz cutoff \(0\le\chi\le1\) equal
-to one near \(L\), supported in \(D\subset N\) together with its
-slope, with
-\begin{equation}\label{fill}
- \int_D(a\la^E g+b_P)\,dm+a\int_D |f-g|\la^E\chi\,dm<\varepsilon .
-\end{equation}
-
-\step{Domain case}
-Here \(L\subset S\subset\partial\Omega\), since the sets defining
-\(S\) lie outside \(\overline\Omega\). Apply Lemma~\ref{strict}
-to \(v=\zeta f\), extended by zero off \(N\).
-First choose \(r>0\) so small that
-\(D=E\cap\{d(\cdot,L)\le2r\}\) lies where \(\zeta=1\),
-\(b_Pm(D)<\varepsilon/3\), and the upper limiting slope
-integral of the approximants on \(D\) is less than
-\(\varepsilon/(4a)\) by \eqref{tight}. With this \(r\) fixed,
-choose a late approximant \(g\) with
-\(a\int_D\la^E g\,dm<\varepsilon/3\) and
-\(\int_D|g-f|\,dm<r\varepsilon/(3a)\).
-Use the distance cutoff equal to one up to \(r\), zero from \(2r\)
-onwards, linear in between. This proves \eqref{fill} without
-identifying any trace of the auxiliary limit on \(L\).
-
-\step{Euclidean closed-set case}
-Each point of \(L\) lies on the essential boundary of some \(A_a\).
-At almost every such point this set agrees to density one with a
-half-space in the sense that their symmetric difference has density
-zero, and \(B(\zeta f)\) has finite approximate limits on the two
-tangent half-spaces. This follows from the reduced boundary and
-rectifiable trace theorems \cite[Chapter 3]{AFP}, applied to the
-countable family. Since \(E\) misses \(A_a\) and has positive
-lower density, the limit on the complementary half-space gives
-a unique relative approximate limit \(\tau(x)\) on \(E\).
-Thus \(0\le\tau\le1\) and, by boundedness,
-\[
- \lim_{r\downarrow0}\frac{1}{\mu(B(x,r))}
- \int_{E\cap B(x,r)} |f-\tau(x)|\,dm=0
- \quad\text{for }\HH\text{-almost every }x\in L.
-\]
-Fix \(\delta>0\). Approximate \(\tau\) by a Lipschitz
-\(g:E\to[0,1]\) within \(\delta\) except on a subset of \(L\)
-of measure less than \(\delta\), by regularity and Lipschitz
-approximation on compact sets. Include the exceptional trace points
-in this subset. At each good point, for all sufficiently small
-centered balls \(B_i\),
-\[
- \int_{E\cap 3B_i}|f-g|\,dm\le 3\delta\mu(3B_i).
-\]
-Split the good points into countably many disjoint measurable
-sets with a common admissible scale on each. Cover each separately
-as above with cost bounded by \(C\) times its measure plus a
-summable error of total at most \(\delta\). Cover the exceptional
-subset with cost at most \(C\delta\). Keep a finite subcover of
-\(L\). The maximal radius can be made so small that
-\(D=E\cap\bigcup_i 3B_i\subset N\) and
-\((a\Lip g+b_P)m(D)<\delta\).
-The resulting maximum of tents satisfies
-\[
- \int_D |f-g|\la^E\chi\,dm\le C\delta(1+\HH(L)).
-\]
-Taking \(\delta\) sufficiently small proves \eqref{fill}.
-
-\step{Conclusion in both cases}
-Set \(h_j=(1-\chi)f_j+\chi g\). The source integral on \(P\)
-is unchanged. For large \(j\), \(\chi=1\) near \(K\setminus K_j\).
-The product inequality gives
-\[
- \int_K w(h_j)\,dm\le\int_{K_j}w(f_j)\,dm+
- \int_D(a\la^E g+b_P)\,dm+a\int_D |f_j-g|\la^E\chi\,dm .
-\]
-For these fixed choices the last integral converges by local
-\(L^1\) convergence. By \eqref{fill}, \(d(K)\ge\lim_j d(K_j)-\varepsilon\).
-Let \(\varepsilon\downarrow0\). The reverse inequality is immediate.
-\end{proof}
-\begin{prop}\label{inner}
-For each \(P\) and \(\eps>0\) there is a path measure in a compact
-\(K_\infty\subset E\) with
-\(\sigma(K_\infty\setminus P)=0\), initial marginal at most
-\(\sigma\res P\) of mass at least \(\sigma(P)-\eps\), positive
-durations almost everywhere and occupation at most \(a m\).
-\end{prop}
-\begin{proof}
-List the other compact pieces with each repeated infinitely often.
-At stage \(n\), for the current piece \(Q\), take a compact subset
-of \(Q\cap\operatorname{int}_E K\) missing less than \(2^{-n}\)
-of its measure there. Remove a small open neighborhood of this
-compact subset by Lemma~\ref{hole}, increasing \(d\) by at most
-\(\eps 2^{-n}\). Choose the radius with null distance level by
-sigma-finiteness and monotonicity. Thus the relative boundary
-remains \(\sigma\)-null. The decreasing intersection retains
-\(P\) and meets every other piece in a null set. For each fixed
-test the integral passes to the limit by continuity from above,
-so \(d(K_\infty)\le\eps\). Apply Lemma~\ref{transport} with
-\(W=E\), \(\beta=m\res K_\infty\), \(\alpha=\sigma\res P\).
-The marginals are singular since \(\mu(P)=0\).
-\end{proof}
-
-\section{Simultaneous curves and traces}\label{pair}
 \begin{lem}\label{outside}
 For any piece \(P\) and any one of its nonzero active cells \(A^l\) at stabilization, given \(\eps>0\), there
-is a path measure in \(X\) with the same initial marginal bounds
-as in Proposition~\ref{inner}, positive durations almost everywhere,
+is a path measure in \(X\) with initial marginal at most
+\(\sigma\res P\) and mass at least \(\sigma(P)-\eps\),
+positive durations almost everywhere,
 and occupation at most \(C\mu\res A^l\) with uniform \(C\).
 \end{lem}
 \begin{proof}
@@ -842,9 +659,9 @@ visits \(H\) at a time followed or preceded by a positive interval
 on which the path lies in \(D\) almost everywhere.
 \end{lem}
 \begin{proof}
-For a set of finite measure take covers as in Lemma~\ref{hole}
-with maximal radii tending to zero, now allowing countably many
-balls. For each cover form
+For \(H\) of finite \(\HH\)-measure take countable covers by balls \(B_i=B(x_i,r_i)\)
+centered on the set, with maximal radii tending to zero and
+summed costs at most \(C(\HH(H)+o(1))\), by doubling. For each cover form
 \[
  \sum_i r_i^{-1}\int_0^l 1_{2B_i}(\gamma(t))\,dt .
 \]
@@ -855,31 +672,30 @@ and the intervals are disjoint for sufficiently small radii.
 The expected sums are bounded by \(C(\HH(H)+o(1))\) for covers
 of \(H\), proving the first claims by Fatou. For the last assertion
 insert \(1_D\) into the integrand and choose the indicated side
-of each visit. On each finite piece split into strata of uniform
-scales as before to ensure
+of each visit. For fixed \(\delta>0\) partition each finite
+piece according to the first \(n\) for which the density ratio
+of \(D\) is at most \(\delta\) at all radii below \(1/n\).
+Use covering balls centered on that stratum of radii less than
+\(1/(2n)\), so that
 \(\mu(D\cap 2B_i)\le\delta\mu(2B_i)\).
-The expected sums now tend to zero as \(\delta\downarrow0\).
+For a fixed finite-measure piece the sum over its strata is
+bounded in the limit by \(C\delta\) times its measure. Let
+\(\delta\downarrow0\) and take a countable union of pieces.
 \end{proof}
-
-
-
 \begin{prop}\label{families}
 Modulo a null set there are disjoint compact pieces \(P_i\)
 covering \(S\) and refining the strata, radii \(r_i>0\), and
-path measures \(\eta_i^l\), \(0\le l\le h_i\), of duration \(r_i\)
+path measures \(\eta_i^l\), \(1\le l\le h_i\), of duration \(r_i\)
 each starting with law \(\sigma\res P_i\), such that
 \begin{equation}\label{sumocc}
- \sum_i\sum_{l=0}^{h_i}\nu_{\eta_i^l}\le C\mu .
+ \sum_i\sum_{l=1}^{h_i}\nu_{\eta_i^l}\le C\mu .
 \end{equation}
-Here \(h_i\) is the number of exterior labels. The paths for \(l=0\)
-lie in \(E\). Those for \(l>0\) spend almost every time in the
+Here \(h_i\) is the number of exterior labels. The paths spend almost every time in the
 corresponding \(A^l\), almost surely.
 \end{prop}
 \begin{proof}
-For each original \(P\) use Proposition~\ref{inner} and
-Lemma~\ref{outside} for every label, with errors \(2^{-n}\),
-\(n\ge1\). On the inside almost every path meets \(S\) only
-finitely often by Proposition~\ref{inner} and Lemma~\ref{visits}.
+For each original \(P\) apply Lemma~\ref{outside} to every
+label with errors \(2^{-n}\), \(n\ge1\).
 For an exterior label write \(A=A^l\). Almost every path spends
 almost every time in \(A\). It visits \(S\cap\partial^*A\) only
 finitely often. At the other points of \(S\), \(A\) has density
@@ -907,13 +723,13 @@ there. This gives the prescribed starts and costs a factor at most
 two for each measure separately.
 
 Enumerate all resulting pieces together. At each step shorten
-all families to a common \(r_i\le s\) small enough to avoid
+all its families to a common \(r_i\le s\) small enough to avoid
 all earlier shortened images. Indeed each earlier image, taken
 over its compact family restricted to its compact starts and over
 the closed shortened interval, is compact and meets \(S\) only
 in its own starts. Its distance to \(P_i\) is positive. The
 speed bound gives the claim. These pairwise disjoint unions of
-images over the pieces give \eqref{sumocc}, since there are at most \(N+1\) labels on each piece.
+images over the pieces give \eqref{sumocc}, since there are at most \(N\) labels on each piece.
 \end{proof}
 
 For \(0<s\le r_i\) define \(H_{i,s}^l V\) as the density
@@ -935,10 +751,11 @@ for each \(i,l\), and
 \[
  \sum_{i,l,k\ge0}\|H_{i,k+1}^l V-H_{ik}^l V\|_1\le C|DV|(X).
 \]
-For \(u\in\W(E)\) and \(1\le l\le h_i\) the limits satisfy
+
+For \(f\in\bs(E)\) and each label we have
 \begin{equation}\label{match}
- (H_{ik}^l-H_{ik}^0)Bu\longrightarrow
- (\Phi ju)_l|_{P_i}\quad\text{in }L^1(P_i,\sigma).
+ H_{ik}^l Bf\longrightarrow f|_{P_i}+(Jf)_l|_{P_i}
+ \quad\text{in } L^1(P_i,\sigma).
 \end{equation}
 \end{lem}
 \begin{proof}
@@ -965,8 +782,7 @@ first average plus the variation.
 
 \step{What the right limits measure}
 The limit of the averages is the density obtained by pushing the
-right limits to the starts. For \(F\in Z\) the inside right limit
-is zero by occupation. Along each exterior family its absolute
+right limits to the starts. For \(F\in Z\), along each exterior family its absolute
 right limit is bounded by \(p_F\) at the start. In fact, for
 any positive rational \(t\), at starts with \(p_F<t\) the set
 \(\{|F|>t\}\) has density zero. A larger absolute right limit
@@ -985,64 +801,788 @@ by the variation argument, and Lemma~\ref{visits} excludes the
 wrong value. Continuity handles \(\psi\). The bound just proved
 extends the identification by density to every class in \(Y_0\).
 
-Finally an ambient \(U\in\W(X)\) has a common finite approximate
-limit at \(\sigma\)-almost every start. Indeed \(|DU|(S)=0\).
-By coarea choose a countable dense set of levels with
-\(\HH(S\cap\partial^*\{U>t\})=0\), using complements for negative
-levels. Thus the approximate upper and lower limits agree, and
-finiteness follows from the \(BV\) fine properties recalled in
-\cite[Section 2]{BNP}. Lemma~\ref{visits} applied to rational
-thresholds again forces each right limit to equal that value.
-Consequently \(U\) contributes zero to the limiting difference.
-Apply the preceding identification to \(F=Bu-U\) to get \eqref{match}.
+For \(f\in\bs(E)\), take a bounded-support Lipschitz extension
+\(U_f\) by McShane, truncation and a cutoff. Its right limits
+are the actual values of \(f\). Apply the identification to
+\(Bf-U_f\) to obtain \eqref{match}.
 \end{proof}
 
-\section{Linear lifting and completion of the proofs}\label{lifting}
-\begin{proof}[Proof of Theorems~\ref{domain} and~\ref{closed}]
-\step{Summable differences}
-Enumerate the pairs \((i,l)\) with \(1\le l\le h_i\) by \(n\),
-and for this index write \(D_{nk}u=(H_{ik}^l-H_{ik}^0)Bu\).
-By Lemma~\ref{averages} each row converges to the corresponding
-coordinate of \(\Phi ju\). Since the inside family is used at
-most \(N\) times per piece,
-\[
- \sum_{n,k\ge0}\|(D_{n,k+1}-D_{nk})u\|_1\le C\|u\|_{BV(E)} .
-\]
-Comparison to the limits gives the same bound for
-\(\sum_n\|D_{n0}u\|_1\) by Lemmas~\ref{quotient} and~\ref{traces}.
-This avoids a uniform estimate involving \(1/r_i\).
+\section{Reduction to a centered trace}\label{centered}
+\begin{lem}[Compact rows]\label{rows}
+Let \(K_n\) be compact linear operators on a Banach space \(H\)
+into \(L^1\) spaces over finite measures. If
+\(\sum_n\|K_n f\|_1\le C\|f\|_H\), their joint map to the
+\(\ell^1\) direct sum factors through \(\ell^1\) with product
+of norms at most \(C+2\).
+\end{lem}
+\begin{proof}
+Approximate row \(n\ge1\) by finite partition averages with
+operator errors at most \(2^{-n-k}\), \(k\ge1\). Indeed approximate
+a finite net of its image of the unit ball by simple functions,
+take a common refinement and use contractivity. Telescope the
+approximations from zero. The first norms sum to at most
+\(C\|f\|_H\) and remaining increments cost at most twice the
+summed errors times \(\|f\|_H\). On each common refinement list
+the step values times cell masses as coefficients. Synthesize
+by the corresponding normalized indicators in their rows. This
+last map is contractive, proving the claim.
+\end{proof}
 
-For each \(n\ge1,k\ge0\), compactness gives a finite measurable
-partition of the corresponding \(P_i\) whose cell averaging operator
-\(Q_{nk}\) satisfies
+\begin{prop}\label{center}
+There is a countable partition of the nonatomic part of \(S\)
+into compact pieces \(C_i\) modulo null sets such that
+\begin{equation}\label{old}
+ \sum_i\int_{C_i}|f-f_{C_i}|\,d\sigma\le A_0 b(f),
+ \qquad f\in\bs(E),\qquad A_0\le C_M .
+\end{equation}
+Means use \(\sigma\). To factor \(J\) through \(\ell^1\) it
+suffices to factor this centered trace operator, with the
+\(\ell^1\) sum of the \(L^1(C_i,\sigma)\) as target. All additional
+bounds depend only on \(M\) and PI data.
+\end{prop}
+\begin{proof}
+Use the completion of \(\bs(E)\) in \(b\) as input space.
+On each exterior piece \(P_i\) put \(f_i=f|_{P_i}\) for Lipschitz
+inputs and set
 \[
- \|(I-Q_{nk})D_{nk}u\|_1\le 2^{-n-k}\|u\|_{BV(E)} .
+ A_{il}=H^l_{i0}B,\qquad
+ L_{il}=\sum_{k\ge0}(H^l_{i,k+1}-H^l_{ik})B .
 \]
-Indeed approximate a finite net of the image of the \(BV(E)\)-unit
-ball of Sobolev inputs by simple functions, take a common refinement
-and use contractivity. Put \(F_{nk}=Q_{nk}D_{nk}\), \(F_{n,-1}=0\).
-Place \(G_{nk}=F_{nk}-F_{n,k-1}\) in its own coordinate on \(P_i\),
-zero elsewhere. Each approximation error enters at most twice, so
-\[
- \sum_{n,k}\|G_{nk}u\|_{\mathcal L}\le C\|u\|_{BV(E)},\qquad
- \sum_{n,k}G_{nk}u=\Phi ju
-\]
-by telescoping each row.
+The array \(L\) factors through \(\ell^1\) by
+Lemmas~\ref{averages} and~\ref{rows}, followed by summing
+differences in each row. Each \(A_{il}\) is compact, though we
+have no summed bound on these initial averages.
+Choose finite partition averages \(Q_i\) on each \(P_i\)
+with \(\sum_l\|(I-Q_i)A_{il}\|_{b\to L^1}\le2^{-i}\).
+Equation \eqref{match} gives
+\begin{equation}\label{centid}
+ (I-Q_i)f_i=(I-Q_i)(A_{il}f+L_{il}f-(Jf)_{il}).
+\end{equation}
+Choose one label per piece and sum the norms. This gives the
+bound in \eqref{old} for the partition cells. Conversely, if
+the left side factors, duplicate it at most \(N\) times and
+use \eqref{centid} to factor the array of \((I-Q_i)(Jf)_{il}\).
+Indeed the small residual rows of \(A\) factor by Lemma~\ref{rows}.
+The array of \(Q_i(Jf)_{il}\) factors by listing weighted cell
+means. Identities extend by continuity from Lipschitz inputs.
 
-\step{Lifting the step functions}
-For each increment use the finite common refinement of its partitions.
-For each cell \(D\) of positive measure fix a representative \(z_D\in Z\)
-of \(\Phi^{-1}(1_D e_l)\) with
-\(\|z_D\|_{BV(X)}\le C\sigma(D)\) by Lemmas~\ref{quotient}
-and~\ref{traces}. Replacing the coordinate indicators by these functions
-is linear with uniformly bounded norm on that step space.
-The sum of all lifted increments converges absolutely in \(Z\)
-and defines a linear \(R\) with \([Ru]=ju\) and
-\(\|Ru\|_{BV(X)}\le C\|u\|_{BV(E)}\). If the carrier is empty use zero.
+Finally, refining a partition increases the centered bound by
+at most a factor two by Jensen. The difference between the two
+centerings on \(D\subset C\) is constant up to sign, of size
+\(|f_D-f_C|\). Its sum weighted by \(\sigma(D)\) is bounded
+by the original centered norm. Hence that difference factors
+through \(\ell^1\) by weighted means. Separate countably many
+atoms as singletons, where the refined centering vanishes, and
+split the remainder into compact pieces modulo null sets. This
+proves the assertion.
+\end{proof}
+
+\section{Localization of the interior trace problem}\label{loc}
+We now use only the nonatomic pieces \(C_i\) of
+Proposition~\ref{center}. Our aim is to construct path measures
+in \(E\) with these exact starting laws and uniformly bounded
+summed occupation. If this list is empty, the factorization already
+follows from Proposition~\ref{center}, and one can go directly
+to Section~\ref{lifting}.
+\step{A cover of fixed size}
+Choose a maximal 1-separated net \((x_p)\) in \(E\). It is
+countable by properness and the balls \(B(x_p,1)\) cover \(E\).
+The closed balls of radius four have multiplicity at most
+\(N_d\) by doubling. Assign each start to the first unit ball
+containing it, intersect with the \(C_i\), and subdivide into
+disjoint compact pieces modulo null sets by inner regularity.
+For a fixed center \(x=x_p\), call the assigned pieces \(F_i\),
+renumbering locally. There may be infinitely many in this ball
+and their measure need not sum to a finite number.
+
+\begin{lem}\label{window}
+Choose \(3<R<4\) with \(m(\{d(x,\cdot)=R\})=0\), possible since the spheres are
+disjoint. Put \(K=\supp(m|_{B(x,R)})\).
+Then \(K\) is compact, agrees with \(E\) inside \(B(x,R)\),
+and bounded subsets of \(BV(K)\cap L^\infty(K)\) are relatively
+compact in \(L^1(K)\).
+\end{lem}
+\begin{proof}
+The first assertions follow from properness and full relative
+support. For fixed small \(s>0\), multiply by a Lipschitz cutoff
+equal to one on \(B(x,R-2s)\) and zero off \(B(x,R-s)\).
+Extending these products by zero gives a bounded family in
+\(BV(E)\), by applying the cutoff to strict approximants on
+\(K\). The support is separated from \(E\setminus K\).
+Extend to \(X\) by hypothesis and apply ambient local BV compactness.
+Thus the products are relatively compact on \(K\) for each \(s\).
+Their \(L^1(K)\) errors are uniformly small as \(s\downarrow0\)
+by the common supremum bound and nullity of the sphere.
+\end{proof}
+
+\begin{lem}\label{uniform}
+With \(A=\max(1,4A_0)\), uniformly over all centers,
+\begin{equation}\label{localtrace}
+ \sum_i\int_{F_i}|f-f_{F_i}|\,d\sigma
+ \le A\left(\int_K |f|\,dm+\int_K\la^K f\,dm\right),
+ \quad f\in\Lip(K).
+\end{equation}
+\end{lem}
+\begin{proof}
+Use \(\psi=(2-d(x,\cdot))_+\wedge1\).
+The zero extension of \(\psi f\) is Lipschitz of bounded
+support on \(E\), agrees with \(f\) on all \(F_i\), and has
+BV norm at most \(2\int_K|f|\,dm+\int_K\la^K f\,dm\).
+Apply \eqref{old} on the refinement. The compactness constants never enter this estimate.
+\end{proof}
+
+\step{Conventions for the local proof}
+In Sections~\ref{relax}--\ref{rest} work in this
+fixed \(K\), using \(m\) restricted to \(K\), relative slopes,
+and only the local \(F_i\) for the rewards. The trace bound
+\eqref{localtrace} is all that the relaxation needs. Convergence in volume means convergence in \(L^1(m|_K)\),
+and \(\wk\) denotes weak convergence of finite measures against
+continuous tests on the indicated compact set. We do not assume
+that \(K\) is itself a BV-extension set.
+
+\section{Scalar relaxation on a compact part}\label{relax}
+\begin{thm}\label{main}
+There exist \(\kappa>0\) and finite \(b_i>0\) such that
+\(\kappa\) depends only on \(A\) and the doubling constant
+and every finite list of Lipschitz functions \(0\le f_i\le1\)
+on \(K\) satisfies
+\begin{equation}\label{bounded}
+ \kappa\sum_i\int_{F_i}f_i\,d\sigma
+ \le 2\int_K\max_i\la f_i\,dm+\sum_i b_i\int_K f_i\,dm+\kappa .
+\end{equation}
+Moreover there are measures on
+1-Lipschitz paths in \(K\) of positive durations with starting
+laws \(\sigma|_{F_i}\) and summed occupation bounded by \(C m|_K\), with \(C\) independent of \(x,R\).
+\end{thm}
+
+\step{How the estimate will be proved}
+The coefficient of the maximum slope must stay fixed when the
+number of functions grows. In Section~\ref{phase} we replace
+this integral by a joint energy that has a useful lower bound
+when one more function is added. First we need a scalar energy
+sensitive to trace values that can disappear in a volume limit.
+Two trace samples in the same small cell are compared by their
+absolute difference. Subtracting a multiple of this quantity
+before relaxation makes it possible to detect such a loss in
+Lemma~\ref{mix}.
+
+\step{Direct scalar relaxation}
+On the compact space \(K\) use intrinsic BV defined by relaxation
+of \(\int\la f\,dm\) under \(L^1(m)\) convergence. We use its
+measure property, lower semicontinuity on open sets and the
+Lipschitz product rule. No Poincar\'e inequality on \(K\) is
+assumed. Put \(C_*=2A,\ \lambda=1/(4C_*)\).
+Refine the partition into \(F_i\) by nested Borel partitions
+\(\mathcal Q_n\) with mesh tending to zero, finite on each
+piece. Ignore null cells. All reward measures are concentrated on \(\bigcup_i F_i\) and are
+zero on its complement. For each cell \(Q\in\mathcal Q_n\) set
+\[
+ \Delta_n(f)|_Q=
+ \left(\frac1{\sigma(Q)}\int_Q|f(\cdot)-f(y)|\,d\sigma(y)\right)
+ \sigma|_Q,\qquad D_n(f)=\Delta_n(f)(K).
+\]
+On each coarse cell the reward mass decreases under refinement.
+Indeed for binary values with mean \(p\) its value per unit mass is
+\(2p(1-p)\), a concave function. Integrate in the threshold.
+For Lipschitz \(f\), the triangle inequality and \eqref{localtrace} give
+\[
+ D_n(f)\le C_*(\|f\|_1+\textstyle\int\la f\,dm),\qquad D_n(f)\to0 .
+\]
+For the limit use the mesh on each piece and its summable initial
+majorant. On one piece the vanishing also holds for any fixed
+integrable trace by approximation, since the reward is
+2-Lipschitz for the trace \(L^1\) norm.
+For real Lipschitz \(f\) write
+\[
+ \EE_n(f)=\la f\,m-\lambda\Delta_n(f),\qquad
+ \FF(u)=\lim_n\inf_{\|f-u\|_1<1/n}\EE_n(f)(K).
+\]
+The infima increase, and
+\(\EE_n(f)(K)\ge\frac34\int\la f\,dm-\frac14\|f\|_1\).
+Every approximating sequence with indices tending to infinity
+has lower limiting total energy at least \(\FF(u)\), by comparison
+with each fixed index. For bounded \(u\in BV(K)\) strict approximants
+give finiteness. Near minimizers give a recovery at all indices.
+
+\step{Range control}
+If \(|u|\le M\), clipping a recovery at symmetric heights
+in \((M,M+1)\) still gives a recovery. Choose the heights
+so the two level sets are \(m\)-null. The slope integral splits
+exactly between the clipped part and the remainder, because
+locally off these levels one part is constant. The reward splits
+too, since both parts are nondecreasing functions of the input.
+The remainder tends to zero in volume, so its lower limiting
+cost is nonnegative by coercivity. We use uniformly bounded
+competitors throughout.
+
+\begin{lem}\label{scalarinput}
+For bounded \(u\in BV(K)\), the signed energy measures of
+bounded recoveries converge weakly to a common \(\mathcal Z(u)\).
+Every weak limit for uniformly bounded competitors converging
+to \(u\) in volume with bounded slope masses dominates it, and
+\[
+ \tfrac12|D_Ku|\le\mathcal Z(u)\le |D_Ku|.
+\]
+\end{lem}
+\begin{proof}
+Take weak limits \(\alpha,\zeta\) of slope and reward along a
+subsequence. Write \(\tau=|D_Ku|\). Then \(\alpha\ge\tau\) by
+lower semicontinuity on open continuity sets. For Lipschitz
+\(v,w\), \(w\ge0\), and \(H\ge\sup_n\|f_n-v\|_\infty\),
+\[
+ \int w\,d\Delta_n(f_n)\le
+ \|w\|_\infty D_n(v)+D_n(w(f_n-v))+H D_n(w).
+\]
+Estimate the middle term by the trace bound and the product rule.
+Pass first in \(n\), then take \(v\to u\) strictly. The error
+is bounded by \(C_*(\|w\|_\infty+\Lip w)\|v-u\|_1\) after
+the first limit. Strict slope measures tend to \(\tau\) by
+mass convergence and the lower bound. Thus
+\(\zeta\le C_*(\alpha+\tau)\le2C_*\alpha\), giving
+\(\alpha-\lambda\zeta\ge\alpha/2\).
+
+\step{Local comparison}
+Compare a recovery to a competitor at the same indices with all
+four positive limits fixed. For a closed continuity set \(D_0\)
+for these measures replace the recovery by the competitor near
+\(D_0\), using a Lipschitz cutoff supported in a slightly larger
+closed continuity neighborhood \(V\). Leave buffers both around
+\(D_0\) and inside \(V\). The extra slope integral is bounded by the
+fixed cutoff constant times the volume error between the sequences.
+Retain reward pairs starting on \(D_0\) and outside \(V\), which
+lie in exact agreement regions for small mesh. The remaining
+error is bounded in the limit by a constant times the four
+limiting masses of \(V\setminus D_0\). Compare total energies by
+the recovery lower bound and shrink \(V\) to \(D_0\). This gives
+the claimed domination on \(D_0\), hence on all Borel sets by
+regularity and small closed neighborhoods of compacts.
+
+Two recoveries on different subsequences can be compared at the
+smaller of their two indices termwise. Both total costs can only
+decrease and must still tend to \(\FF(u)\). Their reward
+limits are unchanged since the mass increase tends to zero and
+is nonnegative on every coarser cell. Approximate a continuous
+weight by cell constants using the mesh and bounded masses.
+Comparison both ways proves uniqueness. Compare with strict
+approximants at the same indices to get the upper bound.
+Translation and scaling of competitors give
+\(\mathcal Z(au+b)=|a|\mathcal Z(u)\).
+\end{proof}
+
+\step{Consequences}
+For uniformly bounded inputs converging in volume with bounded
+variations, each weak limit of the relaxed measures dominates
+the limit input's measure. Choose bounded recoveries diagonally
+at increasing indices with volume and weak measure errors tending
+to zero. Coercivity bounds the slopes, so Lemma~\ref{scalarinput}
+applies. This also proves lower semicontinuity against strictly
+positive continuous weights since these control total variation.
+Locality on open sets follows by patching recoveries as in the
+local comparison, using cutoffs supported where the limits agree.
+If \(u\) is Lipschitz near a compact \(P\) of zero \(m\)-measure,
+recoveries may equal \(u\) near \(P\). Indeed splice \(u\) in
+on successively smaller neighborhoods within this Lipschitz
+region. For each fixed cutoff the product error tends to zero,
+and the limiting slope and reward masses on \(P\) vanish by
+\(\alpha\le2\mathcal Z(u)\le2|D_Ku|\) for a recovery.
+The new slopes there cost at most the Lipschitz constant times
+the neighborhood mass. Keeping reward pairs outside a slightly
+larger neighborhood gives the claim by a diagonal choice.
+
+\section{Trace oscillation under mixing}\label{mixsec}
+\step{A uniform bound on small sets}
+For a constant \(C_0\ge1\) depending only on doubling, on each
+Borel set \(D\) of finite \(\HH\)-measure we have
+\begin{equation}\label{bound}
+ |D_K h|(D)\le C_0\HH(D)\qquad (h\in BV(K),\ |h|\le1).
+\end{equation}
+For compact \(D_0\subset D\) cover \(D_0\) by finitely many
+balls centered on it of radii less than \(\delta\) and total
+cost at most \(C_d(\HH(D_0)+\delta)\). The maximum \(\chi\)
+of tents equal to one on the balls and zero off their doubles
+has \(\int\la\chi\,dm\le C_0(\HH(D_0)+\delta)\) by doubling.
+Also \(m(D_0)=0\) by the same covers. Apply lower semicontinuity
+to \((1-\chi)h\) and use the product rule, which retains at most
+\(|D_K h|(K\setminus D_0)\) from the old variation. Use inner
+regularity.
+
+\step{Trace distributions}
+For a bounded scalar or vector function \(h\) Lipschitz near
+\(P=F_i\), its graph measure is
+\((\mathrm{id},h)_\#(\sigma|_P)\), using the continuous
+representative. This representative is unique by full relative
+support. For a uniformly bounded sequence any weak limit has
+first marginal \(\sigma|_P\). Disintegrating the limit gives
+a measurable family of probability measures \(\pi_x\), called
+the conditional trace law. It records oscillation at the starts
+even when the sequence converges in volume.
+
+\begin{lem}\label{mix}
+Fix \(P=F_i\). Let uniformly bounded BV functions \(h_j^\pm\)
+be Lipschitz near \(P\), converge to the same \(h\) in volume
+and satisfy \(\mathcal Z(h_j^\pm)\wk\mu^\pm\).
+Pass to a subsequence on which the average of the two graph
+measures on \(P\) converges to \(\sigma|_P(dx)\pi_x(ds)\).
+Then as measures on \(P\),
+\begin{equation}\label{mixgain}
+ \tfrac12(\mu^++\mu^-)|_P\ge \mathcal Z(h)|_P+
+ \lambda\left(\iint|s-s'|\,d\pi_x(s)d\pi_x(s')\right)\sigma|_P .
+\end{equation}
+\end{lem}
+\begin{proof}
+Take uniformly bounded Lipschitz recoveries \(f_j^\pm\) at
+common indices \(l_j\ge j\), agreeing with \(h_j^\pm\) near
+\(P\). Choose the volume and weak energy errors tending to zero
+and \(\Delta_{l_j}(f_j^\pm)(P)\to0\). This last requirement is
+possible at fixed \(j\) since all cells starting on \(P\) stay
+there and the prescribed traces are Lipschitz. Coercivity bounds
+the slopes and rewards. Pass to a weak limit \(\zeta\) of the
+summed positive rewards. It may charge \(P\) from outside.
+
+\step{Random interchange}
+Fix \(n\). Subdivide each of the finitely many cells \(Q\)
+on \(P\) into finitely many Borel sets of mass at most
+\(\sigma(Q)/n\) by nonatomicity. Take disjoint compact cores
+missing total \((\sigma+\zeta)|_P\)-mass below \(1/n\).
+Choose disjoint open neighborhoods of the cores with the sum
+of their closure masses outside the respective cores below
+\(1/n\) for \(\zeta\). Independently on each core toss a fair
+coin to interchange the two functions. Implement the choices by
+\[
+ Y_j^+=(1-\chi)f_j^++\chi f_j^-,\qquad
+ Y_j^-=\chi f_j^++(1-\chi)f_j^- ,
+\]
+where \(\chi\) is the sum of Lipschitz cutoffs for the selected
+cores, each one on a neighborhood of its core and supported
+in its chosen open neighborhood. For fixed \(n\) there are
+only finitely many choices. Both functions converge to \(h\)
+in volume. The summed slope increases by at most
+\(2\Lip(\chi)\|f_j^+-f_j^-\|_1=o_j(1)\).
+The fine reward sum is preserved on pairs where the same
+permutation acts. All other starting points lie, for large
+\(j\), in fixed closed transition regions inside the chosen
+neighborhoods and outside the cores. Their limiting upper
+reward mass is at most \(1/n\) by the choice of neighborhoods.
+The fine reward on \(P\) itself is \(O(1/n)+o_j(1)\) after
+interchange, by separation of the cores, the original fine
+bound and uniform boundedness on the omitted set.
+
+\step{Coarse reward}
+On \(Q\) let \(\rho_{j,Q}\) be the law obtained by sampling a
+point from normalized \(\sigma|_Q\) and either trace with equal
+probability. At two independent points in different cores the
+coins make the two selected signs independent. Pairs in the
+same subdivision cell have probability at most \(1/n\).
+Thus the expected summed coarse reward on \(Q\) is at least
+\[
+ 2\sigma(Q)\iint|s-t|\,d\rho_{j,Q}(s)d\rho_{j,Q}(t)
+\]
+up to errors summing to \(O(1/n)\) over \(P\), including the
+omitted points. For fixed \(n\), \(\rho_{j,Q}\) converges weakly
+to the average of \(\pi_x\) on \(Q\), by approximation of
+\(\one_Q\) in \(L^1(\sigma|_P)\) and the fixed marginal.
+The mean pair distance is concave in the law, by integrating
+\(2p(1-p)\) for its tail probabilities \(p\). Consequently the
+limiting expected lower bound dominates twice the integral of
+the pointwise pair distances, up to the stated errors.
+
+For a fixed strictly positive continuous weight \(w\), use its
+infimum on each coarse cell. Outside \(P\) the coarse reward
+dominates the fine one cell by cell. Replacing the cell infima
+by \(w\) in the fine bound costs \(o_n(1)\) along a diagonal
+by the mesh and uniform total reward bounds. The latter follow
+from the slope estimate and the trace inequality, choosing \(j\) large
+after \(n\). Therefore at index
+\(n\) the expected summed weighted energy is at most the original
+fine sum minus twice the weighted reward term of \eqref{mixgain},
+up to \(O_w(1/n)+o_n(1)+o_j(1)\). Choose \(j=j(n)\) sufficiently
+large and a realization no worse than the expectation.
+Lemma~\ref{scalarinput} bounds the lower limit by
+\(2\int w\,d\mathcal Z(h)\). Vary \(w\) and restrict to \(P\).
+\end{proof}
+
+\step{The paired tests}
+Conditioning on one of the two draws shows that the mean pair distance is at least \(\inf_c\int|s-c|\,d\pi_x(s)\).
+For the pair \(h_j\pm v_j\), \(v_j\ge0\), it is at least the limiting
+trace mean \(q\) when \(v_j\sigma|_P\wk q\sigma|_P\), since
+\((|h_j+v_j-c|+|h_j-v_j-c|)/2\ge v_j\).
+Pass first for rational \(c\), then use continuity.
+
+\section{Two output coordinates and a product estimate}\label{phase}
+For a vector \(U\) of \(d\) BV functions in \([0,1]\), use the
+sup metric on the cube and set
+\[
+ S_1(U)=\bigvee_\phi \mathcal Z(\phi(U)),\qquad
+ T_2(U)=\bigvee_\Psi\sum_{a=1}^2 \mathcal Z(\Psi_a(U)).
+\]
+The maps are 1-Lipschitz into \(\R\) and \(\ell_1^2\)
+respectively. Joins are least upper bounds of measures. By
+coordinatewise strict approximation each scalar composition
+has variation at most \(\sum_i|D_Ku_i|\) as measures. Thus joins
+can be taken by essential suprema of densities and realized by
+countable subfamilies. The energies are local and weighted lower
+semicontinuous, since any weak limit dominates each fixed test.
+Here weighted lower semicontinuity is used for strictly positive weights.
+The energies increase on adding coordinates. Set
+\[
+ \varepsilon=\frac1{2(1+2C_0/\lambda)},\qquad
+ \JJ=(1-\varepsilon)T_2+\varepsilon S_1,\qquad
+ \kappa=\varepsilon(1-\varepsilon)\lambda .
+\]
+Then \(\tfrac12|D_Ku_i|\le S_1\le\JJ\le T_2\le2\sum_i|D_Ku_i|\).
+On Lipschitz data each component has slope at most the maximum
+input slope, giving
+\begin{equation}\label{upper}
+ \JJ(U)\le2\max_i\la u_i\,m .
+\end{equation}
+
+\begin{lem}\label{multiply}
+If \(r\in BV(K)\) is bounded and \(a:K\to\ell_1^2\) is
+Lipschitz with \(\|a\|_1\le1\) pointwise, then
+\[
+ \sum_{l=1}^2\mathcal Z(a_l r)
+ \le\mathcal Z(r)+|r|\sum_{l=1}^2\la a_l\,m .
+\]
+\end{lem}
+\begin{proof}
+Use a single uniformly bounded recovery \(f_n\) for \(r\).
+For \(b=a_l\) the product rule and reverse triangle inequality
+on each reward pair give the signed measure inequality
+\[
+ \EE_n(b f_n)\le |b|\EE_n(f_n)+|f_n|\la b\,m+
+ \lambda\|f_n\|_\infty\Delta_n(b).
+\]
+The last mass tends to zero for fixed \(b\). Pass to weak limits
+using Lemma~\ref{scalarinput}. Sum only after taking limits,
+since \(\mathcal Z(r)\) is positive whereas \(\EE_n(f_n)\)
+may be signed. This gives coefficient one on the old energy.
+\end{proof}
+
+\section{Radial reconstruction and insertion}\label{insertsec}
+\begin{lem}\label{radial}
+Suppose \(U_j\to U\) in volume, with a fixed finite number of
+BV coordinates in \([0,1]\), Lipschitz near \(P\), and
+\(S_1(U_j)\wk\alpha\). For a fixed contraction
+\(\Psi\) into \(\ell_1^2\), put \(Y_j=\Psi(U_j)\), \(Y=\Psi(U)\).
+Let \(\pi_x\) be a subsequential conditional trace law of \(Y_j\)
+on \(P\). Then
+\begin{equation}\label{radialbound}
+ \sum_{l=1}^2 \mathcal Z(Y_l)|_P
+ \le\alpha|_P+2C_0\left(\inf_{c\in\R^2}
+       \int\|y-c\|_1\,d\pi_x(y)\right)\sigma|_P .
+\end{equation}
+\end{lem}
+\begin{proof}
+Fix \(c\in\mathbb Q^2\) and \(\delta>0\). Define
+\[
+ r_j=\max\{\delta,\|Y_j-c\|_1\},\qquad
+ r=\max\{\delta,\|Y-c\|_1\},\qquad a=(Y-c)/r .
+\]
+Then \(\mathcal Z(r_j)\le S_1(U_j)\), the direction \(a\)
+is BV by Lipschitz composition, and \(\|a\|_1\le1\).
+Crucially \(c+ar=Y\) exactly, including where \(Y=c\).
+
+\step{Approximate the fixed direction}
+Let \(b^\pm=a_1\pm a_2\). Both lie in \([-1,1]\).
+Take strict Lipschitz approximants \(b_k^\pm\) clipped to that
+interval and invert the transformation to obtain \(a_k\).
+Then \(\|a_k\|_1\le1\) and
+\[
+ \sum_l\la(a_k)_l\,m\le
+ (\la b_k^++\la b_k^-)\,m\wk
+ \omega:=|D_K b^+|+|D_K b^-|.
+\]
+By \eqref{bound}, \(\omega|_P\le2C_0\sigma|_P\), uniformly
+in \(c,\delta\). Its total mass may depend on both.
+
+\step{Order of limits}
+Apply Lemma~\ref{multiply} to \(a_k,r_j\) and let \(k\to\infty\)
+first. If \(R\) bounds all \(r_j\), we get
+\[
+ \sum_l\mathcal Z((ar_j)_l)\le S_1(U_j)
+ + R\omega|_{K\setminus P}+2C_0 r_j\sigma|_P .
+\]
+Indeed any weak limit of the product error is at most
+\(R\omega\) globally and at most \(r_j\omega\) near \(P\)
+by continuity of \(r_j\) there for fixed \(j\). The first error
+on the displayed right side is a fixed finite measure vanishing
+on \(P\). Now let \(j\to\infty\) using lower semicontinuity,
+\(ar_j\to Y-c\) in volume and the trace law. Restrict to \(P\)
+only after this limit. This gives
+\[
+ \sum_l\mathcal Z(Y_l)|_P\le\alpha|_P+
+ 2C_0\left(\int\max\{\delta,\|y-c\|_1\}\,d\pi_x(y)\right)\sigma|_P .
+\]
+Let \(\delta\downarrow0\) and take the pointwise infimum of
+the densities over rational centers, using continuity in \(c\).
+
+\end{proof}
+\begin{thm}\label{gainvector}
+Let \((U_j,v_j)\to(U,0)\) in \(L^1(m)\) with finitely many
+BV coordinates in \([0,1]\). Only the approximating coordinates
+are required to be Lipschitz near \(P=F_i\).
+If \(v_j\sigma|_P\wk q\sigma|_P\) and
+\(\JJ(U_j,v_j)\wk\Gamma\), then
+\[
+ \Gamma|_P\ge\JJ(U)|_P+\kappa q\sigma|_P .
+\]
+\end{thm}
+\begin{proof}
+\step{The scalar lower bound}
+For every scalar contraction \(\phi\), the map with components
+\((\phi(u)+v)/2,(\phi(u)-v)/2\) is a contraction into
+\(\ell_1^2\) by \((|a+b|+|a-b|)/2=\max(|a|,|b|)\).
+Pass to weak limits of the scalar energies along a subsequence
+for this fixed \(\phi\). Apply Lemma~\ref{mix} to \(\phi(U_j)\pm v_j\)
+and use scalar lower semicontinuity for the \(S_1\) term.
+Taking the join gives
+\begin{equation}\label{first}
+ \Gamma|_P\ge S_1(U)|_P+(1-\varepsilon)\lambda q\sigma|_P .
+\end{equation}
+This includes the empty old list with constant scalar tests.
+
+\step{The two-coordinate lower bound}
+Fix any \(\Psi\) as in Lemma~\ref{radial}, ignoring \(v_j\).
+Extract the graph limit there and weak limits
+\[
+ S_1(U_j)\wk\alpha,\qquad
+ \sum_l \mathcal Z((Y_j)_l)\wk\beta,\qquad \mathcal B=\sum_l \mathcal Z(Y_l).
+\]
+The bounds follow from the joint energies. Put
+\(D(x)=\inf_c\int\|y-c\|_1\,d\pi_x(y)\).
+Lemma~\ref{radial} gives \(\alpha|_P\ge \mathcal B|_P-2C_0D\sigma|_P\).
+Apply Lemma~\ref{mix} to two identical copies of each coordinate
+and sum. The two independent draws of the vector law have mean
+distance at least \(D\), by conditioning on the second draw.
+Thus \(\beta|_P\ge \mathcal B|_P+\lambda D\sigma|_P\).
+Since \(\Gamma\ge(1-\varepsilon)\beta+\varepsilon\alpha\),
+\[
+ \Gamma|_P\ge \mathcal B|_P+
+ \big((1-\varepsilon)\lambda-2C_0\varepsilon\big)D\sigma|_P
+ =\mathcal B|_P+\tfrac{\lambda}{2}D\sigma|_P .
+\]
+In particular \(\Gamma|_P\ge T_2(U)|_P\) by taking the join.
+Subsequences may depend on the test since \(\Gamma\) is fixed.
+Take weight \(1-\varepsilon\) on this last inequality and
+\(\varepsilon\) on \eqref{first} to obtain the assertion.
+\end{proof}
+\section{Induction with summable errors}\label{indsec}
+\begin{proof}[Proof of the estimate in Theorem~\ref{main}]
+We prove the stronger bound
+\begin{equation}\label{ind}
+ \kappa\sum_{i\le d}\int_{F_i}u_i\,d\sigma
+ \le\JJ(U)(K)+\sum_{i\le d} b_i\int u_i\,dm+
+ \kappa\sum_{i\le d}2^{-i}
+\end{equation}
+for \(0\le u_i\le1\) in BV, all Lipschitz on neighborhoods of
+the first \(d\) pieces. Traces there are given by the continuous
+representatives. The empty assertion holds.
+
+\step{The induction step}
+Keep the first \(d\) coefficients. If no \(b_{d+1}\) works,
+use \(b_{d+1}=j\) and violating inputs \((U_j,v_j)\).
+The left side is bounded by the mass of finitely many pieces
+times \(\kappa\). Thus the joint energies are bounded and
+\(\|v_j\|_1\to0\). Each variation is bounded by twice the joint
+energy. Compactness in \(L^1(K)\) follows from Lemma~\ref{window} since every coordinate is bounded by one. Take a subsequence so that
+\(U_j\to U\) in volume, \(\JJ(U_j,v_j)\wk\Gamma\), and the
+new traces converge weakly to \(q\sigma|_P\) for \(P=F_{d+1}\).
+We may assume convergence of the old trace integrals.
+Theorem~\ref{gainvector} applies at \(P\).
+
+The old limit need not keep its old traces. To use \eqref{ind}
+keep \(U_j\) around every old piece and switch to \(U\) only
+near \(P\). The finitely many old pieces are a positive distance
+away. More precisely choose nested neighborhoods of \(P\)
+shrinking to \(P\), with boundaries null for \(\Gamma\)
+and \(\JJ(U)\). Use a cutoff \(\psi\) equal to one on the
+inner neighborhood, supported in the outer one. Set
+\(Y_j=\psi U+(1-\psi)U_j\). With the neighborhoods fixed
+the product error tends to zero. On the transition region
+the bound \(\JJ(Y_j)\le2\sum_a|D_K(Y_j)_a|\) and the BV
+product rule control the energy by
+\[
+ 4d\big(\JJ(U)+\JJ(U_j,v_j)\big)
+ +2\la\psi\sum_a |u_a-(U_j)_a|\,m .
+\]
+The constant depending on \(d\) here is harmless since \(d\)
+is fixed when shrinking the neighborhoods. By locality inside
+and outside, a diagonal choice yields
+\[
+ \limsup_j\JJ(Y_j)(K)\le\JJ(U)(P)+\Gamma(K\setminus P).
+\]
+Apply \eqref{ind} to \(Y_j\). It has exactly the old trace
+integrals and converges to \(U\) in volume. Add
+\(\kappa\int_P q\,d\sigma\) and use Theorem~\ref{gainvector}.
+The result bounds the limiting left side for the violating
+inputs by \(\Gamma(K)+\sum_{i\le d}b_i\int u_i\,dm\) plus the
+old error. This contradicts the additional positive error
+\(\kappa 2^{-d-1}\), even after dropping \(j\int v_j\,dm\)
+from the violating inequality. This proves the induction.
+By \eqref{upper}, padding finite lists with zeros, this gives
+\eqref{bounded}.
+\end{proof}
+
+\section{Interior paths and the finite remainder}\label{rest}
+
+The additive error in \eqref{bounded} allows a finite amount of
+starting mass to be lost. To recover it we first remove the mean
+from \eqref{localtrace} on one piece at a time.
+
+\begin{lem}\label{anchor}
+For each \(F_i\) there is a finite \(a_i>0\) such that every
+nonnegative Lipschitz function \(f\) on \(K\) satisfies
+\begin{equation}\label{single}
+ \int_{F_i} f\,d\sigma \le 3A\int_K\la^K f\,dm
+                         +a_i\int_K f\,dm .
+\end{equation}
+\end{lem}
+\begin{proof}
+Since \(\sigma|_{F_i}\) is nonatomic, split \(F_i\) into two
+sets of equal measure. By inner regularity take disjoint compact
+subsets of the two halves, each of measure at least
+\(\sigma(F_i)/3\). Choose a Lipschitz function
+\(\chi:K\to[0,1]\) equal to zero on the first compact and one
+on the second. For \(g=\chi f\) or \(g=(1-\chi)f\), integrate
+over the compact where \(g=0\) to obtain
+\[
+ \int_{F_i}|g-g_{F_i}|\,d\sigma
+ \ge \tfrac13\sigma(F_i)g_{F_i}
+ =\tfrac13\int_{F_i}g\,d\sigma .
+\]
+Apply \eqref{localtrace} separately to the two products and add.
+Since their slopes sum to at most
+\(\la^K f+2f\Lip(\chi)\), we obtain \eqref{single} with
+\(a_i=3A(1+2\Lip(\chi))\).
+\end{proof}
+\begin{proof}[Completion of Theorem~\ref{main}]
+First work with finitely many labels and write \(\alpha_i=\sigma|_{F_i}\).
+Consider measures \(\eta_i\) on 1-Lipschitz paths in \(K\)
+with variable finite duration \(l\), constant thereafter. Write
+\(\operatorname{Occ}(\eta_i)\) for integration of time along
+the paths followed by integration against \(\eta_i\).
+We claim one can arrange
+\begin{align}
+ (e_0)_\#\eta_i&\le\alpha_i,\qquad
+ \sum_i(\alpha_i(K)-\|\eta_i\|)\le1,\label{miss}\\
+ \sum_i\operatorname{Occ}(\eta_i)&\le(2/\kappa)m,\qquad
+ (e_l)_\#\eta_i\le(b_i/\kappa)m .\label{path}
+\end{align}
+
+Indeed apply Lemma~\ref{transport} with \(W=K\),
+\(\beta=m|_K\), and \eqref{bounded} divided by \(\kappa\).
+The discard allowance is one for the entire finite list.
+For each fixed label the initial mass and first duration moment
+are bounded independently of list size. This gives tightness
+as in Lemma~\ref{transport}.
+Take finite prefixes and a diagonal weak limit per label.
+Estimates \eqref{miss}--\eqref{path} persist by finite subsums.
+Almost all durations are positive by singularity of the starting
+and terminal bounds. Write \(r_i=d(e_0)_\#\eta_i/d\alpha_i\).
+On \(r_i\ge1/2\) reweight by \(1/r_i\) at the starts, losing a
+factor at most two. The remaining set
+\[
+ L=\bigcup_i\{x\in F_i:r_i(x)<1/2\}
+\]
+has \(\sigma(L)\le2\) by \eqref{miss}. Apply
+Lemma~\ref{transport} to \eqref{single} with \(W=K\),
+\(\alpha=\sigma|_{L\cap F_i}\), \(\beta=m|_K\) and
+\(\eps=0\). Restricting the left side to \(L\cap F_i\) is
+legitimate since \(f\ge0\). The starts are exact and singular
+to the terminal bound, so durations are positive. Each resulting
+family has occupation at most \(3A\,m|_K\), independently of
+\(a_i\). It remains to control the sum over \(i\).
+By Lemma~\ref{visits}, almost every such path visits \(L\) only finitely
+often. Discard a null set of starts to work on a countable union
+of compacts. The compact restriction and shortening argument in the proof of
+Proposition~\ref{families}, applied only to this group, gives a uniform
+total bound. Specifically restrict to compact families with
+a common positive initial interval free of further visits,
+partition the starts where a restriction has conditional mass
+at least half, and renormalize. Subdivide these starts into
+compacts. Each successive family may be shortened to avoid
+the finitely many earlier compact images because they meet
+the group only at their own starts. Add this system to the
+reweighted one.
+
+This proves the local path assertion and completes the proof.
+\end{proof}
+
+\section{Global paths and factorization}\label{globalpaths}
+\step{Passing back to all of \(E\)}
+Restore \(m=\mu|_E\) and the original indexing of centers.
+Write \(K_p\) for the compact set at center \(x_p\) and
+\(\eta_{pi}\) for the path measure for its \(i\)-th piece.
+Viewing all paths as paths in \(E\), we have
+\begin{equation}\label{globalocc}
+ \sum_{p,i}\operatorname{Occ}(\eta_{pi})
+ \le C\sum_p m|_{K_p}\le C N_d m .
+\end{equation}
+In particular the bound is local as a measure even if the total
+mass is infinite. Each initial marginal is exact and the
+assigned starts are disjoint modulo null sets. The discard
+allowance was spent and repaired separately at each center
+before summation. No global summation of the additive errors
+in \eqref{bounded} is needed.
+
+
+\begin{prop}\label{finalfactor}
+The coordinate operator \(J=\Phi j\) factors through \(\ell^1\) with the product
+of the factor norms bounded by \(C_M\).
+\end{prop}
+\begin{proof}
+Disintegrate the preceding path measures by start and partition
+each label by the first time in \(1,1/2,1/4,\ldots\) for which
+the conditional mass of paths of at least that duration is at
+least half. Such a time exists almost everywhere by positivity
+of the durations. Keep those paths, renormalize and shorten to
+that time. Starting marginals stay exact, and the total occupation
+bound in \eqref{globalocc} increases by at most a factor two.
+Denote the new pieces by \(D_i\) and their times by \(s_i\).
+Let \(Q_i\) be averaging over \(D_i\) and \(K_{ik} f\) the
+conditional expectation at the start of the time average over
+\([2^{-k-1}s_i,2^{-k}s_i]\). Each fixed map is compact for
+\(b\), since occupation bounds its norm by \(C2^k/s_i\) times
+the \(L^1(m)\) norm on the fixed compact \(K_p\) containing
+its paths. Restrictions of global BV balls to \(K_p\) are
+relatively compact by extension to \(X\) and ambient local
+compactness. This argument uses no supremum bound on \(f\). On Lipschitz inputs the limit is \(f|_{D_i}\).
+Direct integration of slopes along paths and overlap at most
+two give
+\[
+ \sum_{i,k}\|(K_{i,k+1}-K_{ik})f\|_1\le C|D_E f|(E).
+\]
+Indeed first bound finite subsums on strict locally Lipschitz approximants on \(E\)
+by \(C\int\la f_j\,dm\), then pass in each fixed average by
+occupation. For each fixed finite subsum only a bounded region matters. Global strict approximation can also be obtained by
+first multiplying by ball cutoffs increasing to one with slopes
+tending to zero, then approximating on the bounded regions.
+
+Apply \(I-Q_i\) in each row. The norms of the first centered
+averages sum to at most \(C b(f)\) by comparison to their limits,
+\eqref{old} on the refinement and the difference estimate.
+Thus the first centered averages and centered differences are
+compact rows with summable output norms.
+By Lemma~\ref{rows} their joint map factors through \(\ell^1\).
+Sum the increments in each row, a contraction on the direct sum.
+Telescoping gives the trace centered on \(D_i\) for every
+\(f\in\bs(E)\). The estimates extend by continuity to the
+completion in \(b\). Restore the earlier centering by the
+refinement argument in Proposition~\ref{center}, which then
+gives the claimed factorization of \(J\).
+\end{proof}
+
+\section{Linear correction and exterior smoothing}\label{lifting}
+\begin{proof}[Proof of Theorem~\ref{closed}]
+Proposition~\ref{linearBV} gives \(B\). Combine
+Proposition~\ref{finalfactor} and Lemma~\ref{liftcrit} to get
+a linear \(R\) with values zero on \(E\),
+\([Ru]=ju\), and \(\|Ru\|_{BV(X)}\le C_M b(u)\).
+When the carrier is empty the correction is zero.
 
 \step{Exterior smoothing}
 Put \(V=Bu-Ru\).
-Choose \(U\) as in \eqref{inputs}. Then \(V-U\in Z\) and \(q(V-U)=0\). There is a fixed linear
+For \(u\in\bs(E)\) take \(U\in\bs(X)\) as in Section~\ref{defect}. Then \(V-U\in Z\) and \(q(V-U)=0\). There is a fixed linear
 smoothing \(\mathcal W\) leaving \(V\) on \(E\) and averaging on Whitney balls
 on \(O\), with
 \begin{align*}
@@ -1050,8 +1590,10 @@ on \(O\), with
  \int_O\la \mathcal W V\,d\mu\le C|DV|(O),\\
  \int_{O\cap E_r}|\mathcal W V-V|\,d\mu&\le Cr|DV|(O\cap E_{Cr}).
 \end{align*}
-Indeed take a Whitney cover with radii a sufficiently small fixed
-multiple of distance to \(E\), so the dilates needed for Poincar\'e
+Use a fixed Whitney discrete convolution as in
+\cite[Section 3, (3.5)--(3.6)]{LS}. Choose radii equal to
+a sufficiently small multiple of the distance to \(E\), capped
+at one, so the dilates needed for Poincar\'e
 are contained in \(O\) and have bounded overlap. Use normalized
 Lipschitz tents subordinate to doubled balls and the ball means of
 \(V\). On each ball of radius \(s\), neighboring means differ by at
@@ -1060,39 +1602,307 @@ ball, with fixed \(\lambda\). The partition slopes are \(O(1/s)\).
 Integration and summation give the first two bounds. The same oscillation
 estimate without division by \(s\) gives the last bound.
 
-Now \(r^{-1}\int_{E_r}|\mathcal W V-U|\,d\mu\to0\) by \eqref{collar} and the
-last estimate. Splice \(U\) on \(E_r\) to \(\mathcal W V\) off \(E_{2r}\)
-with a distance cutoff of slope \(1/r\). These functions are Sobolev
-by the local product rule. They converge in \(L^1\) to \(\mathcal W V\) and
-are Cauchy in \(\W\). Indeed differences vanish on a neighborhood
-of \(E\), and on \(O\) their gradients are bounded in integral by
-twice the integral of \(g_U+\la \mathcal W V\) on the larger outer collar
-in \(O\), plus the two transition costs tending to zero. Consequently
-\(Tu=\mathcal W V\) belongs to \(\W(X)\) and restricts to \(u\).
-It is linear since both \(V\) and the Whitney averages depend linearly
-on the input. Passing to the limit in the splice estimates gives
+Put \(w=\mathcal W V-U\). By \eqref{collar} applied to \(V-U\)
+and the last estimate above,
 \[
- \|Tu\|_{\W(X)}\le C\|V\|_{BV(X)}+\|U\|_{\W(X)} .
+ r^{-1}\int_{E_{2r}}|w|\,d\mu\longrightarrow0 .
 \]
-The first term is at most \(C\|u\|_{BV(E)}\).
-For the second term we choose a controlled \(U\). In the domain case its norm is at most
-\(M\|u\|_{\W(E)}\) by extending \(u|_\Omega\).
-Thus composition with \(J\) from Section~\ref{reduce} gives the
-bounded linear right inverse of Theorem~\ref{domain}. In the
-Euclidean case Note~02 gives \(\|U\|_{\W(X)}\le C\|u\|_{BV(E)}\),
-as required for Theorem~\ref{closed}. In both cases \(U\) is used only to
-verify the fixed linear operator.
+Indeed \(|D(V-U)|(E)=0\) and \(O\cap E_{Cr}\) decreases
+to the empty set. On \(O\) the function \(w\) has integrable
+weak upper gradient \(g=g_U+\la\mathcal W V\). Multiply \(w\)
+by a distance cutoff zero on \(E_r\), one off \(E_{2r}\) and
+of slope at most \(1/r\). The products, extended by zero, are
+Sobolev on \(X\) by locality. They converge in \(L^1\) to \(w\).
+For \(s<r\) the gradient norm of their difference is at most
+\[
+ \int_{O\cap E_{3r}}g\,d\mu+
+ \frac1r\int_{E_{3r}}|w|\,d\mu+
+ \frac1s\int_{E_{3s}}|w|\,d\mu=o(1).
+\]
+Thus \(w\in\W(X)\) by completeness. Consequently
+\(Tu=\mathcal W V=U+w\) is Sobolev and agrees with \(u\) on \(E\).
+
+\step{An estimate independent of the auxiliary extension}
+On \(O\) the gradient integral is at most \(C|DV|(O)\) by
+Whitney smoothing. On \(E\), locality of the minimal weak upper
+gradient gives \(g_{Tu}=g_U\le\lip U\) almost everywhere.
+Since \(U=V\) almost everywhere there, \cite[Lemma 2.3]{PI}
+gives
+\[
+ \int_E g_{Tu}\,d\mu\le C|DV|(E).
+\]
+Thus \(\|Tu\|_{\W(X)}\le C\|V\|_{BV(X)}\le C_M b(u)\).
+The formula \(\mathcal W(Bu-Ru)\) is linear on \(\bs(E)\).
+Extend by continuity in \(b\) using \cite[Lemma 2.4]{PI}.
+Restriction is preserved by \(L^1\) convergence. This proves
+the theorem, including for the original closed representative.
 \end{proof}
 
-\step{Scope of the argument}
-A general closed subset of a branching PI space may have two
-retained branches and an exterior branch along a common junction.
-An auxiliary \(BV(E)\) function can then have distinct retained
-values, and its intrinsic variation may charge the junction.
-Neither filling in Lemma~\ref{hole} has been justified in that
-case. The open problem concerns the Sobolev upgrade, while
-Proposition~\ref{linearBV} already applies in that setting.
-\clearpage\begin{thebibliography}{99}
+\section{The open-set consequence}\label{reduce}
+\begin{proof}[Proof of Corollary~\ref{domain}]
+A uniform \(M\) exists by the open mapping theorem for restriction. We can
+exclude the empty set and singleton ambient space. Set
+\(E=\overline\Omega\) and \(m=\mu\res E\).
+\step{Boundary nullity}
+We use the open-set observation of \cite[Remark 3.3]{CKLR}.
+For clarity, the proof of \cite[Lemma 3.1]{PI} applies at
+centers \(x\in\Omega\) with \(\mu|_\Omega\) in place of the
+restricted measure. Its initial lower density at a fixed center
+follows from openness. The only extension estimate it uses is
+for the radial cutoff equal to one on \(B(x,t/2)\), zero outside
+\(B(x,3t/4)\) and linear in between. For \(0<t\le1\) its
+restriction to \(\Omega\) has Sobolev norm at most
+\(5\mu(\Omega\cap B(x,t))/t\), hence an ambient BV extension
+with at most \(M\) times this bound. Thus the same argument
+gives a uniform lower density at all such centers. Moving the
+center to \(\overline\Omega\) and halving the radius preserves
+the estimate up to doubling. Differentiation gives
+\(\mu(\partial\Omega)=0\).
+
+\step{Extension on the closure}
+By \cite[Propositions 3.2 and 3.4]{CKLR}, \(E\) is first a
+\(\W\)-extension set and hence a BV-extension set, with
+controlled constants. Theorem~\ref{closed} gives \(T\) on \(E\).
+
+For \(u\in\W(\Omega)\) choose any ambient Sobolev extension
+\(U\) and put \(Iu=U|_E\). Boundary nullity makes this independent
+of the choice and hence linear. Restricting strict approximants
+of \(U\) to the closed set \(E\), as in Section~\ref{grid}, gives
+\[
+ |D_E Iu|(E)\le |DU|(E)=|DU|(\Omega)=|D_\Omega u|(\Omega).
+\]
+The first equality uses \(|DU|\ll\mu\), and the second uses
+locality on the open set. Restricting back gives the reverse
+inequality, and the function norms agree. Thus
+\(\|Iu\|_{BV(E)}=\|u\|_{BV(\Omega)}\), so \(T_\Omega=T I\)
+satisfies the claimed bound.
+\end{proof}
+\section{What can fail under doubling alone}\label{examples}
+Here we drop the Poincar\'e assumption. Both spaces are compact
+with doubling measures of full support. The first construction
+covers both open and closed sets. The second shows that even
+individual Sobolev extension can fail.
+
+\step{A test plan on an interval}
+Choose \(s,t\) independently and uniformly in a bounded interval
+\(I\) of positive length. At every time \(\tau\in[0,1]\) the law
+of \((1-\tau)s+\tau t\) has density at most \(2/|I|\), by
+conditioning on the variable with the smaller coefficient.
+The speeds are at most \(|I|\). Thus for a reference measure
+dominating a positive multiple of length on \(I\) we obtain a
+test plan. For any Sobolev function \(v\) with weak upper gradient
+\(g\) it gives
+\begin{equation}\label{randominterval}
+ |v(s)-v(t)|\le\int_s^t g(y)\,dy
+ \quad\text{for almost every }s<t\text{ in }I .
+\end{equation}
+Averaging over shrinking neighborhoods of the endpoints gives
+the same estimate at all Lebesgue points. Hence \(v\) has an
+absolutely continuous representative with \(|v'|\le g\).
+On \(C\times I\) with restricted area, \(0<|C|<\infty\),
+choose independently a uniform \(x\in C\) and keep it fixed.
+The same proof and Fubini give \eqref{randominterval} on almost
+every vertical slice. Both plans work unchanged in any ambient
+space containing the indicated measured subset isometrically
+with the same restricted measure.
+
+\begin{prop}\label{comb}
+There is a compact Ahlfors \(2\)-regular subset \(X\) of the plane
+with a connected relatively open set \(\Omega\) such that
+\(\W(X)\to\W(\Omega)\) is onto but has no bounded linear right inverse.
+\end{prop}
+\begin{proof}
+Let \(C\subset[0,1]\) be a fat Cantor set obtained by removing at
+stage \(k\ge1\) the middle relative fraction \(2^{-k-1}\) from
+each surviving interval. Set
+\[
+ Q_-=[0,1]\times[-1,0],\qquad Q_+=[0,1]\times[1,2],
+\]
+\[
+ X=Q_-\cup(C\times[0,1])\cup Q_+,\qquad
+ \Omega=X\cap\{y>0\}.
+\]
+Use the Euclidean metric and restricted area. Each construction
+interval retains at least the fraction
+\(\prod_{k\ge1}(1-2^{-k-1})>0\) of its length. For \(x\in C\)
+and \(0<r<1\), the first interval containing \(x\) of length at
+most \(r\) has length at least \(3r/8\). Thus \(C\) is Ahlfors
+\(1\)-regular. The product and both squares are Ahlfors
+\(2\)-regular, hence so is their union. The upper square joins
+all vertical segments in \(\Omega\).
+
+\step{Vertical slices}
+For \(u\in\W(\Omega)\) with weak upper gradient \(g\), apply
+\eqref{randominterval} on \(C\times(0,1)\). Taking the limit
+at zero and averaging over the other height gives
+\[
+ h(x)=u(x,0+),\qquad
+ \|h\|_{L^1(C)}\le\int_{C\times(0,1)}(|u|+g).
+\]
+For functions on \(X\), using \(C\times(-1,1)\) instead forces
+the traces from both sides to agree on \(C\). On the lower
+square the vertical limit is the usual Sobolev trace.
+
+\step{Individual extension}
+Prescribe \(h\) on \(C\times\{0\}\) and zero elsewhere on
+\(\partial Q_-\). Gagliardo's trace theorem \cite{Gag} and the
+open mapping theorem give \(v\in\W(Q_-^\circ)\) with this trace
+and norm at most a constant times \(\|h\|_1\).
+Extend \(v\) to the plane by the usual Lipschitz-domain
+extension and restrict to \(X\), obtaining \(V\) with controlled
+norm. Every test plan on \(X\) is a test plan in the plane.
+By the preceding trace agreement \(V(x,0+)=h(x)\) for almost
+every \(x\in C\).
+
+The difference \(z=u-V|_\Omega\) has zero lower trace.
+Multiply by a piecewise linear cutoff in height which is zero
+below \(r\) and one above \(2r\), and extend by zero to \(X\).
+The products are Sobolev by locality. For a weak upper gradient
+\(g_z\) on \(\Omega\), vertical integration gives
+\[
+ r^{-1}\int_{C\times(0,2r)}|z|
+ \le 2\int_{C\times(0,2r)}g_z\longrightarrow0 .
+\]
+By the product rule the products are Cauchy in \(\W(X)\), as in
+Section~\ref{lifting}. Their limit is the zero extension of \(z\).
+Adding \(V\) proves surjectivity.
+
+\step{Obstruction to linearity}
+For \(f\in L^1(C)\) put \(Jf(x,y)=f(x)(1-2y)_+\) on the
+vertical segments and zero on \(Q_+\). This defines a bounded
+linear map into \(\W(\Omega)\). Indeed every curve in the open
+strip has constant horizontal coordinate by total disconnectedness,
+so \(2|f(x)|\) on the strip and zero elsewhere is an upper gradient
+for a finite Borel representative, by splitting curves at height
+\(1/2\).
+
+If \(T\) were a bounded linear right inverse, then
+\(Sf=(T Jf)|_{Q_-^\circ}\) would define a bounded linear map
+\(S:L^1(C)\to\W(Q_-^\circ)\) with trace \(f\) on \(C\).
+Here is a short proof of the relevant partial-boundary version
+of Peetre's obstruction \cite{Peetre,KW}. Take the Rademacher
+signs \(f_j\) of the successive left and right choices on \(C\).
+They are orthogonal in \(L^2(C)\) by symmetry, hence weakly null
+in \(L^1(C)\) since \(L^\infty(C)\subset L^2(C)\).
+Thus \(v_j=Sf_j\) are weakly null in \(\W(Q_-^\circ)\).
+Rellich compactness gives \(\|v_j\|_1\to0\), and Dunford--Pettis
+gives uniform integrability of \(\partial_y v_j\). For \(0<t<1\),
+\[
+ 0<|C|=\|f_j\|_1\le t^{-1}\|v_j\|_1+
+ \int_{[0,1]\times(-t,0)}|\partial_y v_j|.
+\]
+First let \(j\to\infty\) in the upper limit and then \(t\downarrow0\).
+This is a contradiction.
+\end{proof}
+
+\begin{cor}\label{closedcomb}
+In Proposition~\ref{comb} the connected closed set
+\(F=\overline\Omega\) admits positive linear \(BV\) extension by
+zero and individual \(\W\) extension, but no bounded linear
+\(\W\) extension.
+\end{cor}
+\begin{proof}
+The difference \(F\setminus\Omega=C\times\{0\}\) is null. Thus
+restriction to \(\Omega\) followed by individual extension works
+on \(F\). Conversely \(Jf\) from Proposition~\ref{comb} is defined
+by the same formula also at height zero. The same upper gradient
+works, since curves in \(C\times[0,1)\) are vertical. A linear
+extension on \(F\) would therefore give the same impossible \(S\).
+
+For Lipschitz \(f\) on \(F\), multiply by \(\min(1,y/r)\) on
+\(F\) and extend by zero below it. The resulting functions are
+Lipschitz on \(X\) and converge in \(L^1\) to the zero extension.
+The product rule bounds the extra slope cost by the strip average, with
+\[
+ \lim_{r\downarrow0}r^{-1}\int_{C\times(0,r)}|f|
+ =\int_C |f(x,0)|\,dx
+ \le\int_{C\times(0,1)}(|f|+\la^F f),
+\]
+by vertical integration. Relaxation proves the \(BV\) bound.
+\end{proof}
+
+\clearpage
+\begin{prop}\label{weightedexample}
+A compact weighted interval with doubling measure contains a closed
+set \(E\) admitting positive linear \(BV\) extension by zero, but
+some \(u\in\W(E)\) has no \(\W\) extension.
+\end{prop}
+\begin{proof}
+Compare \cite[Examples 3.6--3.7]{CKLR}. The weight in their
+Example 3.7 is not doubling, as is seen by taking balls centered
+at \((r,0)\) of radii \(r\) and \(2r\). Here we use narrow dips
+on the inside of each endpoint to keep the measure doubling.
+
+Take \(X=[0,1]\) with its usual distance. For \(n\ge1\) set
+\[
+ l_n=2^{-n-1},\qquad I_n=[2l_n,3l_n],\qquad
+ E=\{0\}\cup\bigcup_{n\ge1} I_n .
+\]
+Bisect each \(I_n\) and partition each half into consecutive
+intervals of lengths \(l_n/4,l_n/8,\ldots\), starting at the
+midpoint and accumulating at the outer endpoint. On each such
+interval \(J\) with center \(c_J\), put
+\[
+ w(x)=\max\{l_n,2|x-c_J|/|J|\}.
+\]
+Set \(w=1\) elsewhere and \(d\mu=w\,dx\).
+
+\step{Doubling}
+On any interval \(B\subset J\) of length \(s\) and center \(b\),
+the mean of \(|x-c_J|\) is at least both \(|b-c_J|\) and \(s/4\)
+by convexity and symmetry. Since \(\sup_B|x-c_J|=|b-c_J|+s/2\), we have
+\(\sup_B w\le 3\av_B w\),
+where the average uses length. An interval contained in no single
+\(J\) has average at least \(1/3\), since each intersection with
+a \(J\) has in its closure an endpoint where \(w=1\). If a ball \(B\)
+lies inside \(J\), the same formula for \(w\) continued beyond
+\(J\) majorizes the actual weight there. Hence
+\(\sup_{2B} w\le 2\sup_B w\), since doubling the radius at most
+doubles the maximum distance to \(c_J\). In both cases
+\(\mu(2B)\le12\mu(B)\).
+
+\step{Zero extension}
+For Lipschitz \(f\) on \(E\), averaging the fundamental theorem
+of calculus on \(I_n\) gives
+\[
+ l_n\sup_{I_n}|f|\le 2\int_{I_n}|f|\,d\mu+
+ \int_{I_n}|f'|\,d\mu ,
+\]
+since \(\mu(I_n)\ge l_n/2\) by integrating the V-shaped profiles,
+and \(w\ge l_n\) there. Near each endpoint choose one of the
+flat minima \(w=l_n\). Multiply \(f\) by a cutoff equal to one
+between the two minima, decreasing linearly to zero across each
+minimum and zero beyond. The extra slope integral is at most
+\(2l_n\sup_{I_n}|f|\), independently of the widths of the minima.
+
+Do this on finitely many components and set the product to zero
+elsewhere. These functions are Lipschitz on \(X\). Moving the
+minima toward the endpoints and then exhausting the components
+gives the zero extension in \(L^1\). By lower semicontinuity its
+variation is at most
+\[
+ 4\int_E|f|\,d\mu+3\int_E\la^E f\,d\mu .
+\]
+Relaxation gives the bound for all \(BV(E)\).
+
+\step{Failure of Sobolev extension}
+Let \(u\) take alternating values zero and one on the successive
+\(I_n\), with \(u(0)=0\). Every curve in \(E\) stays in one
+component, so zero is an upper gradient. For a putative extension with weak upper gradient
+\(g\), apply \eqref{randominterval} on the convex hull of each
+pair \(I_{n+1},I_n\), where \(w\ge l_{n+1}>0\).
+The continuous representative takes the prescribed constants
+up to the endpoints. Hence on each gap \(G_n\) between them,
+\[
+ 1\le\int_{G_n}g\,dx=\int_{G_n}g\,d\mu .
+\]
+The gaps are disjoint, contradicting integrability.
+\end{proof}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
 \small
 \bibitem{AHM} R. Alvarado, P. Haj{\l}asz and L. Mal\'y,
 \emph{A simple proof of reflexivity and separability of \(N^{1,p}\)
@@ -1117,10 +1927,6 @@ perimeter}. \href{https://arxiv.org/abs/2512.18319}{arXiv:2512.18319}.
 Ann. Sc. Norm. Super. Pisa Cl. Sci.,
 \href{https://doi.org/10.2422/2036-2145.202307_003}{doi:10.2422/2036-2145.202307\_003}.
 Numbering follows \href{https://arxiv.org/abs/2306.00768}{arXiv:2306.00768}.
-\bibitem{AFP} L. Ambrosio, N. Fusco and D. Pallara,
-\emph{Functions of Bounded Variation and Free Discontinuity Problems}.
-\href{https://doi.org/10.1093/oso/9780198502456.001.0001}{Oxford Mathematical
-Monographs, Clarendon Press, Oxford, 2000}, Chapters 3--4.
 \bibitem{GR} M. Garc\'ia-Bravo and T. Rajala,
 \emph{Strong \(BV\)-extension and \(W^{1,1}\)-extension domains}.
 \href{https://doi.org/10.1016/j.jfa.2022.109665}{J. Funct. Anal.
@@ -1130,11 +1936,25 @@ Monographs, Clarendon Press, Oxford, 2000}, Chapters 3--4.
 \emph{Extension properties of planar subsets supporting a weak
 \((1,1)\)-Poincar\'e inequality}.
 \href{https://arxiv.org/abs/2609.07790}{arXiv:2609.07790} (2026).
+\bibitem{HKT} P. Haj{\l}asz, P. Koskela and H. Tuominen,
+\emph{Measure density and extendability of Sobolev functions}.
+\href{https://doi.org/10.4171/RMI/551}{Rev. Mat. Iberoam.
+\textbf{24} (2008), no.~2, 645--669}.
+\bibitem{LS} P. Lahti and N. Shanmugalingam,
+\emph{Fine properties and a notion of quasicontinuity for BV
+functions on metric spaces}.
+\href{https://doi.org/10.1016/j.matpur.2016.06.002}{J. Math. Pures Appl.
+\textbf{107} (2017), no.~2, 150--182}. Numbering follows
+\href{https://arxiv.org/abs/1511.05504}{arXiv:1511.05504}.
 \bibitem{KRZ} P. Koskela, T. Rajala and Y. Ru-Ya Zhang,
 \emph{Planar \(W^{1,1}\)-extension domains}.
 \href{https://doi.org/10.4171/JEMS/1820}{J. Eur. Math. Soc., online first,
 25 September 2026}. Numbering follows
 \href{https://arxiv.org/abs/2512.09167}{arXiv:2512.09167}.
+\bibitem{Gag} E. Gagliardo,
+\emph{Caratterizzazioni delle tracce sulla frontiera relative ad alcune
+classi di funzioni in \(n\) variabili}. Rend. Sem. Mat. Univ. Padova
+\textbf{27} (1957), 284--305.
 \bibitem{KW} K. Kazaniecki and M. Wojciechowski,
 \emph{Trace operator on von Koch's snowflake}.
 \href{https://doi.org/10.1007/s11118-024-10124-w}{Potential Anal.
@@ -1146,7 +1966,7 @@ Comment. Math. Special Issue \textbf{2} (1979), 277--282.
 
 \bibitem{PI} T. Rajala (project editor), \emph{Nonlinear Sobolev
 \(\W\)-extension from closed \(BV\)-extension sets in PI spaces},
-\href{https://tmrajala.github.io/ai-mathematics/nonlinear-extension.html}{Note 02}, v0.3.
+\href{https://tmrajala.github.io/ai-mathematics/nonlinear-extension.html}{Note 02}, v0.3.1, revision of 24 December 2026.
 \bibitem{Grid} T. Rajala (project editor), \emph{Multicuts and linear
 extension of terminal data on nets in PI spaces},
 \href{https://tmrajala.github.io/ai-mathematics/grid-multicut.html}{Note 03},

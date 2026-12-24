@@ -1,0 +1,647 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{185461}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Linear Sobolev extension on domains}
+\fancyhead[R]{\small Note 04 / v0.1\quad\thepage}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\W}{W^{1,1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\newcommand{\one}{\mathbf 1}
+
+\usepackage{booktabs}
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Contents}
+\newcommand{\sig}{\sigma}
+
+\begin{document}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={From nonlinear to linear Sobolev extension on Euclidean domains}}
+\thispagestyle{empty}
+\noindent{\small\sffamily\color{ink}NOTE 04 \quad / \quad v0.1 \quad / \quad VERIFICATION DRAFT \quad / \quad 24 DECEMBER 2026}
+\par\bigskip
+{\noindent\LARGE\bfseries From nonlinear to linear Sobolev \(W^{1,1}\)-extension\\[3pt]
+on Euclidean domains\par}
+\medskip\noindent{\color{ink}\rule{\linewidth}{0.8pt}}
+\section{Introduction}
+Let \(\Omega\subset\R^n\) be a domain, possibly unbounded.
+Suppose that every Sobolev function on \(\Omega\) extends to
+the whole space. Can one choose these extensions linearly?
+The argument below gives a proposed affirmative answer at
+the endpoint \(p=1\), using the finite-grid result of Note~03. For the more general PI-space
+argument see \href{https://tmrajala.github.io/ai-mathematics/linear-extension.html}{Note~01}.
+
+\begin{thm}\label{both}
+Let \(n\ge1\). If the restriction
+\(\W(\R^n)\to\W(\Omega)\) is onto, it has a bounded linear
+right inverse \(T\). More precisely, if each \(u\) admits an
+extension \(U\) with \(\|U\|_{\W(\R^n)}\le M\|u\|_{\W(\Omega)}\),
+then \(T\) can be chosen so that
+\[
+ \|Tu\|_{\W(\R^n)}\le C_n M\|u\|_{\W(\Omega)} .
+\]
+\end{thm}
+The open mapping theorem supplies a finite \(M\) under
+surjectivity. Throughout \(C_n\) depends only on dimension and
+may change between estimates. Use real functions, equality almost
+everywhere and the norm
+\[
+ b(u)=\int_\Omega (|u|+|\nabla u|)\,dx .
+\]
+The proof also works for disconnected open sets. For the relation with strong BV extension on bounded
+domains see Garc\'ia-Bravo and Rajala \cite{GR}. For bounded simply connected
+planar domains the qualitative assertion follows from Koskela,
+Rajala and Zhang \cite[Corollary 1.2]{KRZ}.
+
+\step{Strategy}
+First extend into \(BV(\R^n)\) by a positive linear rule on
+cubical grids. The price of this step is a possible jump on
+\(\partial\Omega\). The jump occurs on a countable collection
+of graph pieces. We compare averages on short exterior segments
+with averages on curves approaching the same points from inside.
+The essential estimate is a bound on the total time that all
+these interior curves spend in any given region. It is independent
+of the number and total area of the graph pieces.
+
+At fixed scales the averages are compact operators. Differences
+between consecutive scales give a summable series of simple
+functions representing the jump. We can therefore choose a
+correction once for each indicator in the series. Finally we apply the linear Whitney
+smoothing operator of \cite[Theorem 3.1]{GR} in the exterior.
+
+\step{Contributions and verification status}
+Tapio Rajala proposed separating BV linearization from the Sobolev
+upgrade, isolating the discrete multicut problem and developing a
+domain-only proof. OpenAI ChatGPT 6.3 Astra developed the arguments and drafted this
+text. Tapio Rajala completed an initial check of the Euclidean grid
+arguments in a longer draft of Note~03. The condensed proof of
+Proposition~5.1 in Note~03, v0.2, has not been separately checked.
+The arguments in the present note still await human verification.
+Neither proof has been verified in Lean.
+\clearpage
+\section{Linear extension into BV}\label{BVsec}
+Write \(X=\R^n\), \(E=\overline\Omega\), \(O=X\setminus E\)
+and \(m=\mathcal L^n|_\Omega\). Write \(Du\) for the distributional
+derivative and \(|Du|\) for its total variation measure. We use
+the Euclidean BV compactness, approximation, coarea, structure,
+trace and slicing theorems as in \cite[Chapters 3--4]{AFP}.
+We say \(f_j\to f\) strictly in \(BV\) on an open set if
+they converge in \(L^1\) and their total variation masses converge.
+The class \(\mathcal A=\{U|_\Omega:U\in C_c^\infty(X)\}\) is
+dense in \(\W(\Omega)\), by approximating one extension of each
+input. Its members have unambiguous continuous values on \(E\).
+
+\begin{prop}\label{grid}
+There is a positive linear map \(B:\W(\Omega)\to BV(X)\)
+with \(Bu=u\) on \(\Omega\) and
+\(\|Bu\|_{BV(X)}\le C_n M b(u)\).
+\end{prop}
+\begin{proof}
+\step{The only discrete input}
+Consider a cube divided into \(2^m\) congruent cubes along each axis.
+Write \(Q\sim Q'\) for face neighbors. For \(n\ge2\) and any fixed
+nonempty set of prescribed cubes, Note~03, v0.2
+\cite[Proposition 5.1]{Grid} gives a positive linear completion
+\(c\) of their values such that for every competing completion \(a\),
+\begin{equation}\label{gridest}
+ \sum_{Q\sim Q'}|c_Q-c_{Q'}|\le C_n\sum_{Q\sim Q'}|a_Q-a_{Q'}|.
+\end{equation}
+Each edge is counted once. For \(n=1\), interpolate linearly between
+successive prescribed values and extend constantly at both ends.
+The triangle inequality gives \eqref{gridest} with \(C_1=1\).
+
+\step{Local construction}
+Use a smooth nonnegative partition of unity \((\psi_z)_{z\in\mathbb Z^n}\)
+obtained from translates of a bump by normalization, with
+\(\supp\psi_z\subset z+(-1,1)^n\) and \(|\nabla\psi_z|\le C_n\).
+Tile \(z+[-2,2]^n\) by cubes of side \(h=2^{-j}\), \(j\ge1\).
+There are \(4/h=2^{j+2}\) cubes along each axis. Prescribe zero on the outer layer. On each cube contained in
+\(\Omega\) prescribe the mean of \(\psi_z u\). These prescriptions
+agree on the overlap. Apply \eqref{gridest} and let \(B_{j,z}u\)
+equal \(c_Q\) on each cube and zero outside the box.
+
+Choose any extension \(U\) of cost at most \(M b(u)\). The full
+cube means of \(\psi_z U\) give a competitor without changing any
+prescribed value. By Poincar\'e on pairs of adjacent cubes,
+\[
+ |D B_{j,z}u|(X)=h^{n-1}\sum_{Q\sim Q'}|c_Q-c_{Q'}|
+ \le C_n\int_{z+[-2,2]^n}(|U|+|\nabla U|)\,dx .
+\]
+There is no jump on the box boundary. Its fixed side length
+also gives \(\|B_{j,z}u\|_1\le4|DB_{j,z}u|(X)\) by slicing
+parallel to a coordinate axis. Bounded overlap now gives
+\[
+ B_j u=\sum_z B_{j,z}u,\qquad
+ \|B_j u\|_{BV(X)}\le C_n M b(u).
+\]
+The competitor \(U\) does not enter the definition of \(B_j\).
+\step{One limit for all inputs}
+For almost every \(x\in\Omega\) all its contributing cubes are
+eventually contained in \(\Omega\), and their prescribed means
+sum to a quantity tending to \(u(x)\) by differentiation.
+Choose a common subsequence converging in \(L^1_{\rm loc}(X)\)
+on a countable dense set of inputs, using separability and local
+BV compactness. The uniform bound makes this same subsequence
+Cauchy in local \(L^1\) for every input. Its limit is positive,
+linear and agrees with \(u\) on \(\Omega\). Lower semicontinuity
+on an exhaustion proves the bound.
+\end{proof}
+
+\clearpage
+\section{Locating the boundary jumps}\label{boundary}
+\begin{lem}\label{densitylem}
+There is \(c=c(n,M)>0\) such that
+\begin{equation}\label{density}
+ |\Omega\cap B(x,r)|\ge c r^n\qquad (x\in E,\ 0<r\le1).
+\end{equation}
+In particular \(\mathcal L^n(\partial\Omega)=0\).
+\end{lem}
+\begin{proof}
+For \(n\ge2\), Garc\'ia-Bravo and Rajala
+\cite[Proposition 2.3]{GR} give \eqref{density} at centres in
+\(\Omega\). The underlying Sobolev embedding argument uses only
+the individual extension bound and works without connectedness.
+For \(x\in E\) take \(y\in\Omega\cap B(x,r/2)\) and apply the estimate
+to \(B(y,r/2)\subset B(x,r)\).
+
+For \(n=1\) extend a cutoff equal to one on \(B(x,r/2)\), zero
+outside \(B(x,r)\) and linear in between, restricted to \(\Omega\).
+The extension \(U\) satisfies
+\(1\le\|U\|_\infty\le\|U'\|_1\le 3M|\Omega\cap B(x,r)|/r\).
+In all dimensions \eqref{density} excludes density points of
+\(\partial\Omega\), proving the last assertion.
+\end{proof}
+
+\begin{lem}\label{sheet}
+There exist a countably rectifiable Borel set \(S\subset\partial\Omega\),
+a unit normal \(\nu\) on \(S\), and a bounded linear
+\(J:\W(\Omega)\to L^1(S,\sig)\), \(\sig=\HH^{n-1}|_S\), such that
+\begin{equation}\label{jump}
+ D(Bu)|_{\partial\Omega}=(Ju)\nu\sig,\qquad
+ \|Ju\|_1\le C_n M b(u).
+\end{equation}
+Modulo a null set \(S\) is a countable union of sets
+\(\partial^* A\cap\partial\Omega\), where \(A\subset O\)
+has finite measure and perimeter, \(\partial^* A\) denotes its
+reduced boundary and \(\nu\) points into \(A\).
+For \(u\in\mathcal A\), \(Ju=\Tr_{\rm out}Bu-u\) almost everywhere
+on \(S\), with the exterior trace taken on the side of \(\nu\).
+\end{lem}
+\begin{proof}
+For \(u\in\mathcal A\) take \(U\in C_c^\infty(X)\) representing it
+and put \(F=Bu-U\). Since the boundary is Lebesgue null,
+\(DF|_{\partial\Omega}=D(Bu)|_{\partial\Omega}\).
+By coarea \cite[Theorem 2.2]{GR} take superlevels of \(F^+\) and \(F^-\) at countably many dense
+positive thresholds of finite perimeter. They miss \(E\) modulo
+null sets, so choose representatives \(A\subset O\).
+Off their essential boundaries, each of these sets has density
+zero at points of \(\partial\Omega\) by \eqref{density}.
+Nesting gives the same conclusion for all positive superlevels.
+Thus coarea shows that their essential boundaries carry the
+boundary variation. These boundaries agree with the reduced
+boundaries up to codimension-one null sets \cite[Theorem 3.61]{AFP}.
+
+Take the union for a countable dense list from \(\mathcal A\).
+On common parts the tangent planes agree almost everywhere by
+rectifiability. Two opposite interior normals of the exterior
+sets would leave zero density for \(\Omega\), contradicting
+\eqref{density}. This gives a common orientation. The BV jump
+formula \cite[Theorem 3.77]{AFP} gives \eqref{jump} for this list and hence for all
+inputs by continuity in the total variation norm. Indeed the
+map \(g\mapsto g\nu\sig\) is an isometry onto a closed space
+of measures. For any \(u\in\mathcal A\) the interior trace of
+\(Bu-U\) vanishes because \(\Omega\) has positive lower density and
+lies asymptotically on the interior side. This identifies the
+jump for every such \(u\).
+\end{proof}
+
+\begin{lem}\label{geometry}
+Up to a null set write \(S\) as disjoint compact pieces \(P_i\)
+in rotated graphs of slope at most \(1/10\), each in one of
+the defining reduced boundaries, with exterior directions \(e_i\)
+vertical in the corresponding coordinates. Each piece admits
+a height \(r_i>0\) such that
+\[
+ B(x+t e_i,t/4)\subset O\qquad (x\in P_i,\ 0<t\le r_i).
+\]
+The closed segments over different pieces can be made disjoint.
+For \(h\) the restriction of a compactly supported Lipschitz function,
+\begin{equation}\label{trace}
+ \int_{P_i}|h|\,d\sig\le A b(h),\qquad A=C_n M\ge1.
+\end{equation}
+\end{lem}
+\begin{proof}
+Subdivide the reduced boundaries into small-slope \(C^1\) graphs
+and orient them. If \(E\) met the indicated balls at arbitrarily
+small heights at a good point, a ball of radius \(t/8\) centered
+on \(E\) in the exterior tangent half-space would have
+\(\Omega\)-volume at least \(ct^n\), contradicting the half-space
+approximation of the defining exterior set. Select common dyadic
+heights by countable subdivision, then compact pieces by regularity.
+Shorten each family below the distance to the finitely many
+earlier compact images, which meet \(E\) only in their bases.
+For \eqref{trace}, any Sobolev extension has the prescribed trace
+on \(P_i\) by density and equality of its two traces. Integrate
+the one-dimensional trace bound on vertical lines and use the
+bounded graph area factor. Choose an extension of cost at most
+\(M b(h)\). In dimension one the graphs are points with the
+usual one-sided limits.
+\end{proof}
+
+\section{Curves approaching the boundary from inside}\label{inside}
+Let \(\alpha_i=\sig|_{P_i}\). Even for bounded domains the proof must allow infinite total area.
+We need the following simultaneous version of \eqref{trace}.
+The derivative term involves a maximum, so its coefficient
+does not grow with the number of pieces.
+
+\begin{lem}\label{price}
+There are finite \(b_i\ge1\) such that for every finite list of
+compactly supported smooth real functions on \(X\),
+\begin{equation}\label{priceeq}
+ \left|\sum_i\int u_i\,d\alpha_i\right|\le
+ A\int_\Omega\max_i|\nabla u_i|\,dx+
+ \sum_i b_i\int_\Omega |u_i|\,dx+\max_i\|u_i|_{P_i}\|_\infty .
+\end{equation}
+\end{lem}
+\begin{proof}
+Induct on initial lists of length \(d\), allowing compactly
+supported Lipschitz inputs in \([0,1]\) and replacing the final
+term by \(\sum_{i\le d}2^{-i}\). The empty assertion holds.
+If the next step fails, keep all old coefficients, put
+\(P=P_{d+1}\) and use \(b_{d+1}=j\) with violating inputs
+\((u_{1j},\ldots,u_{dj},v_j)\). Write
+\[
+ G_j=\max\{|\nabla u_{1j}|,\ldots,|\nabla u_{dj}|,|\nabla v_j|\},
+ \qquad T_r=\{x:\dist(x,P)<r\}.
+\]
+The sum of the first \(d+1\) areas bounds all input \(L^1(\Omega)\) norms and
+\(\int_\Omega G_j\), and \(\|v_j\|_{L^1(\Omega)}\to0\).
+After extraction \(u_{ij}\to u_i\) in \(L^1\) on bounded
+portions of \(\Omega\), with \(0\le u_i\le1\) and \(u_i\in BV(\Omega)\).
+Indeed use local BV compactness inside \(\Omega\), a diagonal
+subsequence, dominated convergence on bounded portions and lower
+semicontinuity on an exhaustion.
+
+\step{The cost forced by the new trace}
+For each fixed \(r>0\), multiply \(v_j\) by a Lipschitz cutoff
+equal to one on \(P\), supported in \(T_r\) and of slope at most
+\(2/r\). Equation \eqref{trace} gives
+\begin{equation}\label{newcost}
+ \int_P v_j\,d\sig\le A\int_{\Omega\cap T_r}G_j\,dx+o_j(1).
+\end{equation}
+
+\step{Using the remaining gradient integral for the old traces}
+Fix \(r>0\) so small that \(\overline T_{2r}\) misses the old pieces.
+Choose \(0\le\chi\le1\) equal to one on \(T_r\), zero outside
+\(T_{2r}\), with Lipschitz constant at most \(1/r\).
+For \(i\le d\) take compactly supported Lipschitz functions
+\(w_{ij}:X\to[0,1]\) converging strictly to \(u_i\) in \(BV(\Omega)\).
+Indeed, take smooth strict approximations on \(\Omega\)
+\cite[Theorem 3.9]{AFP}, approximate these in \(\W(\Omega)\)
+by \(\mathcal A\), and clip. Clipping preserves strict convergence
+by lower semicontinuity. Subtracting the lower bound on the open
+complement from convergence of the total masses gives
+\[
+ \limsup_j\int_{\Omega\cap T_{2r}}|\nabla w_{ij}|\,dx
+ \le |Du_i|(\Omega\cap\overline T_{2r}).
+\]
+
+Apply the induction hypothesis to
+\(y_{ij}=(1-\chi)u_{ij}+\chi w_{ij}\).
+The old traces are unchanged. Since
+\(\|w_{ij}-u_{ij}\|_{L^1(\Omega\cap T_{2r})}\to0\)
+for fixed \(r\), the changes in the weighted value terms and
+the integrated cost of differentiating \(\chi\) are \(o_j(1)\).
+The remaining gradient terms are bounded pointwise by
+\[
+ (1-\chi)G_j+\chi\sum_{i\le d}|\nabla w_{ij}|.
+\]
+Add \eqref{newcost}. The two integrals of \(G_j\) together cost
+at most \(A\int_\Omega G_j\,dx\), since \(\chi=1\) on \(T_r\).
+Comparing with the violating inequality, dropping
+\(j\int_\Omega v_j\,dx\ge0\) and taking the upper limit gives
+\[
+ 2^{-d-1}\le A\sum_{i\le d}|Du_i|(\Omega\cap\overline T_{2r}).
+\]
+Let \(r\downarrow0\). The right side tends to zero since
+\(P\cap\Omega=\varnothing\), a contradiction.
+
+For general data take absolute values and clip at the common
+maximum of the trace suprema, divide by this maximum and rescale.
+If it is zero there is nothing to prove. Pad finite lists with zeros.
+\end{proof}
+
+\step{Path notation}
+An arclength-parametrized arc \(\gamma:[0,l]\to X\) is held
+constant after \(l\), with \(l>0\) recorded separately. For a
+measure \(\eta\) of arcs its starting law is the pushforward
+under \(\gamma\mapsto\gamma(0)\). Its occupation measure is
+\[
+ \operatorname{Occ}(\eta)(H)=
+ \int\int_0^l\one_H(\gamma(t))\,dt\,d\eta(\gamma).
+\]
+We need a bound on the sum of these measures, even though we
+cannot sum the areas of all the pieces.
+\begin{prop}\label{paths}
+After further subdivision, each \(P_i\) carries a measure of
+unit-speed paths in \(E\) of a common positive duration \(s_i\)
+starting with law \(\alpha_i\). Their summed occupation, meaning
+time integrated along the paths and then over the measures,
+is bounded by \(4A m\).
+\end{prop}
+\begin{proof}
+\step{Duality}
+Apply Hahn--Banach once to finite sequences in \eqref{priceeq}.
+The three coordinates are gradients in \(L^1(m;c_0(\R^n))\)
+with the supremum norm in the sequence variable, values in
+weighted \(\ell^1(L^1(m))\), and traces in the \(c_0\)-sum
+of \(C(P_i)\). Use the sum of the three indicated norms, including
+the factor \(A\). The linear functional on the left is well defined
+on the image by the estimate.
+Restricting this single extension to the separate coordinates gives
+\[
+ \int u\,d(\alpha_i-\rho_i)
+ =\int_\Omega(w_i\cdot\nabla u+g_i u)\,dx,\qquad
+ \sum_i|w_i|\le A,\quad |g_i|\le b_i,\quad
+ \sum_i\|\rho_i\|\le1 ,
+\]
+where \(\rho_i\) are signed measures on \(P_i\). The pointwise
+bound follows by finite-dimensional duality on each initial
+list and countable intersection. Indeed the dual of the maximum
+of finitely many Euclidean norms is their summed norm. The last bound follows by
+testing independently on finite lists. Here \(c_0\) denotes sequences
+converging to zero with the supremum norm, and \(\|\rho_i\|\)
+is total variation.
+
+\step{From fields to paths}
+Multiply each field by a compactly supported smooth \(0\le\zeta_i\le1\)
+equal to one near \(P_i\), extending by zero outside \(\Omega\).
+The current with vector density \(-\zeta_i w_i\one_\Omega\) has boundary
+\[
+ -\alpha_i+\rho_i+(\zeta_i g_i+\nabla\zeta_i\cdot w_i)m
+\]
+by testing with \(\zeta_i u\). It has finite mass and finite
+boundary mass. Discard its cycles and decompose into arcs by
+\cite[Proposition 3.8, Definition 4.4 and Theorem 5.1]{PS}.
+In this convention a path from \(x\) to \(y\) has boundary
+\(\delta_y-\delta_x\). The starts are the negative part of the
+boundary, and occupation
+after arclength parametrization is dominated by the current mass.
+The occupation bound as measures follows from the mass identity:
+the mass of the decomposed current is dominated by the integrated
+arc lengths as measures and their totals agree. Almost every arc
+stays in \(E\) by continuity and spends almost every time in
+\(\Omega\), since the boundary is Lebesgue null.
+Write \(\eta_i\) for the resulting arc measure and \(\beta_i\)
+for its starting law restricted to \(P_i\). We have
+\[
+ \sum_i\operatorname{Occ}(\eta_i)\le A m,\qquad
+ \beta_i=(\alpha_i-\rho_i)^+\ge\alpha_i-|\rho_i|.
+\]
+Indeed the volume term in the boundary gives no mass to \(P_i\).
+
+\step{Selecting starts and durations together}
+Restrict \(\eta_i\) to \(l\ge2^{-k}\), \(k\ge0\). Let \(f_{ik}\)
+be the density relative to \(\alpha_i\) of the absolutely continuous
+part of its starting law on \(P_i\). These densities increase
+almost everywhere to the corresponding density \(f_i\) of
+\(\beta_i\), by monotone convergence off a common null set
+carrying all singular parts. Assign each start to the first \(k\)
+with \(f_{ik}\ge1/2\), if any. Split each assigned set into disjoint
+compact subsets modulo null sets, removing the common null set first. On such a subset \(K\)
+restrict to the assigned duration class and starts in \(K\),
+weight by \(1/f_{ik}(\gamma(0))\) and stop at \(2^{-k}\).
+This gives exactly \(\alpha_i|_K\). Disjointness of assigned starts
+bounds the total occupation by \(2A m\).
+
+The unassigned sets \(L_i\subset P_i\) satisfy \(f_i\le1/2\)
+there almost everywhere. Hence
+\[
+ \tfrac12\alpha_i(L_i)\le\int_{L_i}(1-f_i)\,d\alpha_i
+ \le\|\rho_i\|,\qquad
+ \HH^{n-1}(L)\le2,\quad L=\bigcup_i L_i .
+\]
+Replace each \(L_i\) by a countable union of compact subsets
+modulo null sets.
+
+\step{The finite remainder}
+Apply \eqref{trace} separately to the measure \(\alpha_i|_{L_i}\).
+The same duality and decomposition, now with no trace error,
+give a family starting with this exact law after restriction to
+these starts, with occupation at most \(A m\) for each \(i\).
+
+Almost every arc in each family visits \(L\) only finitely often.
+Indeed, for each \(q\) cover \(L\) by balls \(B_{qj}\) of radii
+\(r_{qj}<1/q\) with \(\sum_j r_{qj}^{n-1}\le C_n\).
+For any finite list of distinct visits, the unit-speed bound
+gives disjoint adjacent time intervals of lengths \(r_{qj}\)
+in the corresponding doubled balls for all large \(q\).
+Thus the number of visits is at most
+\[
+ \liminf_q\sum_j r_{qj}^{-1}
+ \int_0^l\one_{2B_{qj}}(\gamma(t))\,dt .
+\]
+This has finite integral by Fatou and the occupation bound.
+
+For each family exhaust almost all arcs by increasing compact
+subfamilies, each with a common \(s>0\) such that \(l\ge s\)
+and \(\gamma((0,s])\cap L=\varnothing\).
+Indeed the conditions for \(s=2^{-k}\) increase to full measure
+and are Borel by testing compact time intervals away from zero
+against the compact sets forming \(L\). Use inner regularity
+and finite unions in the space of continuous paths with recorded
+duration. Apply the preceding first-index selection to these
+subfamilies with reference measure \(\alpha_i|_{L_i}\).
+The limiting density is one, so this covers almost all starts.
+
+Enumerate the resulting compact start pieces. For each piece
+restrict its compact family to starts in that piece before
+forming the image up to time \(s\). This image is compact and
+meets \(L\) only at its own starts. Hence the new start piece
+has positive distance from the finitely many earlier images.
+Shorten its duration below this distance. The resulting images
+are disjoint, so the individual bounds \(2A m\) cost only
+\(2A m\) in total. Together the two constructions cost \(4A m\).
+Shorten the exterior segments if necessary.
+\end{proof}
+
+\section{Correcting the jumps linearly}
+A separate correction for each input would not suffice. The next
+lemma produces a countable list of fixed boundary functions with
+summable linear coefficients.
+\begin{lem}\label{rows}
+There are countably many indicators \(g_a\) of subsets of the
+pieces and linear coefficients \(c_a\) on \(\mathcal A\) such that
+\[
+ Ju=\sum_a c_a(u)g_a,\qquad
+ \sum_a |c_a(u)|\|g_a\|_1\le C_n M b(u).
+\]
+\end{lem}
+\begin{proof}
+Shorten both path families over \(P_i\) to the same duration
+\(s_i\le1\). On the exterior use the straight segments from
+Lemma~\ref{geometry} with starts \(\alpha_i\). Their summed
+occupation is bounded by \(C_n\mathcal L^n|_O\), by graph area
+and disjointness. For \(s=2^{-k}s_i,\ k\ge0\), let \(D_{ik}u\)
+be the exterior average of \(Bu\) over times \([s/2,s]\) minus
+the interior average of \(u\) over that interval, conditionally
+on the start. Equivalently push the time averages to starts and
+take densities relative to \(\alpha_i\). For clarity, if \(\eta_i\) is the
+interior path measure, its averaging operator \(I_{i,s}\)
+is characterized for bounded Borel tests \(\xi\) by
+\[
+ \int \xi I_{i,s}u\,d\alpha_i
+ =\int \xi(\gamma(0))\frac2s\int_{s/2}^s u(\gamma(t))\,dt\,d\eta_i .
+\]
+Times outside \(\Omega\) are negligible. These difference maps into
+\(L^1(P_i,\alpha_i)\) are compact for the norm \(b\). Indeed
+each is controlled by \(C_n M/s\) times the local \(L^1\) norm
+of \(Bu\) on a bounded neighborhood of \(P_i\). Apply BV compactness.
+
+On interior paths use a compactly supported smooth extension
+\(U\) of \(u\). Its pathwise variation is bounded by integration
+of \(|\nabla U|\) almost surely by differentiability and the
+occupation bound. Thus the integrated interior cost is bounded by
+\(C_n A\int_\Omega|\nabla u|\), since the paths spend almost
+every time in \(\Omega\).
+For exterior paths the integrated variation on open time intervals
+is bounded by \(C_n|D(Bu)|(O)\), by vertical BV slicing on the
+disjoint graph strips \cite[Theorems 3.107--3.108]{AFP}. More explicitly, on each graph integrate
+the variation of the vertical slices on the indicated Borel
+strip, using the bounded graph Jacobian. Slicing gives the
+directional variation there, bounded by total variation before
+summing. The exterior limit at time zero is the usual one-sided
+trace by the graph trace theorem. Thus
+\[
+ D_{ik}u\longrightarrow Ju|_{P_i}\quad\text{in }L^1,\qquad
+ \sum_{i,k}\|(D_{i,k+1}-D_{ik})u\|_1\le C_n M b(u).
+\]
+Indeed adjacent averages differ by at most the variation on
+their combined interval, with overlap at most two. The first
+average plus the pathwise variation dominates all averages
+for each fixed piece.
+Telescoping back from the limit and using Lemma~\ref{sheet}
+also bounds \(\sum_i\|D_{i0}u\|_1\).
+Replace each \(D_{ik}\) by a finite partition average \(A_{ik}\)
+with operator error at most \(2^{-i-k}\), possible by compactness:
+approximate a finite net of the image of the unit ball by simple functions and take their
+common partition. Set \(A_{i,-1}=0\). The increments
+\(A_{ik}-A_{i,k-1}\) still have summable output norms with
+the required bound and telescope to \(Ju\). Expanding each
+increment on its own common refinement proves the claim.
+\end{proof}
+
+\begin{lem}\label{lift}
+For any indicator \(g=\one_H\) of a measurable subset of one
+piece \(P_i\) there is \(Z_g\in BV(X)\), zero on \(\Omega\),
+with
+\[
+ DZ_g|_{\partial\Omega}=g\nu\sig,\qquad
+ \|Z_g\|_{BV(X)}\le C_n\|g\|_1 .
+\]
+\end{lem}
+\begin{proof}
+First take compact \(K\subset P_i\) and its defining finite-perimeter
+set \(A_i\subset O\). Let \(\theta_r=(1-\dist(\cdot,K)/r)_+\).
+The function \(Z_r=\theta_r\one_{A_i}\) vanishes on \(\Omega\)
+and its boundary derivative converges in variation norm to
+\(\one_K\nu\sig\) by dominated convergence on the reduced boundary.
+Indeed the absolutely continuous product term gives no mass to
+\(\partial\Omega\). Furthermore, for \(K_r=\{\dist(\cdot,K)<r\}\),
+\[
+ \|Z_r\|_{BV(X)}
+ \le (1+1/r)|K_r|+|D\one_{A_i}|(\overline K_r).
+\]
+The last term decreases to \(\sig(K)\). The projection of \(K_r\)
+lies in the \(r\)-neighborhood of the compact horizontal projection
+of \(K\), and its vertical sections have length at most \(3r\)
+by the graph slope. Thus \(\limsup_{r\downarrow0}|K_r|/r
+\le3\sig(K)\). The same estimate holds for a singleton in dimension one.
+
+By compact approximation in measure this gives an arbitrarily
+accurate boundary derivative for any indicator on one piece
+with norm at most \(5\|g\|_1\) for the BV function. Its boundary
+derivative has density on \(S\) in direction \(\nu\). By finite
+simple approximation, the same assertion holds with constant
+\(10\) for any target in \(L^1(S,\sig)\), using disjoint simple
+atoms on finitely many pieces. Approximate the residual repeatedly
+with relative error at most \(1/2\). The BV series converges
+absolutely and its boundary derivatives converge in variation
+norm to the desired measure.
+\end{proof}
+
+\section{Exterior smoothing and proof of the theorem}
+\begin{proof}[Proof of Theorem~\ref{both}]
+Choose \(Z_{g_a}\) once for each indicator in Lemma~\ref{rows}.
+For \(u\in\mathcal A\) put
+\[
+ V=Bu-\sum_a c_a(u)Z_{g_a}.
+\]
+This is linear in \(u\). Lemmas~\ref{rows} and~\ref{lift} and
+\eqref{jump} give
+\[
+ V=u\ \text{on }\Omega,\qquad
+ |DV|(\partial\Omega)=0,\qquad
+ \|V\|_{BV(X)}\le C_n M b(u).
+\]
+Apply the linear smoothing operator of Garc\'ia-Bravo and
+Rajala \cite[Theorem 3.1, (3.1)--(3.2)]{GR} with their open sets
+\(B=X\) and \(A=O\). Put \(Tu=S_{X,O}V\), taking the identity
+if \(O=\varnothing\). Then \(Tu=V\) on \(E\), \(Tu|_O\in\W(O)\) and
+\[
+ \|Tu\|_{BV(X)}\le C_n\|V\|_{BV(X)},\qquad
+ |D(Tu-V)|(\partial O)=0.
+\]
+Since \(\partial O\subset\partial\Omega\), also
+\(|D(Tu)|(\partial O)=0\). The rest of \(\partial\Omega\) lies in
+\(\operatorname{int}E\), where \(Tu=V\) locally, so locality gives
+\(|D(Tu)|(\partial\Omega)=0\). On \(\Omega\) we have \(Tu=u\).
+Thus the entire derivative is absolutely continuous and
+\(\|Tu\|_{\W(X)}\le C_n M b(u)\). Extend by continuity from
+\(\mathcal A\). Agreement persists by \(L^1\) convergence.
+\end{proof}
+
+\step{Dependence on the extension bound}
+The density constant fixes available heights but does not multiply
+an operator estimate. The interior averages cost \(C_n M\) against
+the original gradient, and the exterior averages cost \(C_n\)
+against \(|DBu|\). Neither lifting nor smoothing adds any dependence
+on \(M\).
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}
+\bibitem{AFP} L. Ambrosio, N. Fusco and D. Pallara,
+\emph{Functions of Bounded Variation and Free Discontinuity Problems}.
+Oxford University Press, 2000, Chapters 3--4.
+\bibitem{GR} M. Garc\'ia-Bravo and T. Rajala,
+\emph{Strong BV-extension and \(W^{1,1}\)-extension domains}.
+\href{https://doi.org/10.1016/j.jfa.2022.109665}{J. Funct. Anal.
+\textbf{283} (2022), 109665}.
+Numbering follows \href{https://arxiv.org/abs/2105.05467}{arXiv:2105.05467}.
+\bibitem{KRZ} P. Koskela, T. Rajala and Y. R.-Y. Zhang,
+\emph{Planar \(W^{1,1}\)-extension domains}.
+\href{https://doi.org/10.4171/JEMS/1820}{J. Eur. Math. Soc., published online 25 September 2026}.
+Numbering follows \href{https://arxiv.org/abs/2512.09167}{arXiv:2512.09167}.
+\bibitem{PS} E. Paolini and E. Stepanov,
+\emph{Decomposition of acyclic normal currents in a metric space}.
+J. Funct. Anal. \textbf{263} (2012), 3358--3390.
+\href{https://arxiv.org/abs/1303.5664}{arXiv:1303.5664}.
+\bibitem{Grid} T. Rajala (project editor),
+\emph{Multicuts and linear extension of terminal data on finite grids},
+\href{https://tmrajala.github.io/ai-mathematics/grid-multicut-v0.2.pdf}{Note 03, v0.2}, Proposition 5.1.
+\end{thebibliography}
+\end{document}

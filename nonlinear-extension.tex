@@ -6,7 +6,7 @@
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Nonlinear Sobolev W\textonesuperior,\textonesuperior-extension from closed BV-extension sets in PI spaces}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}\(W^{1,1}\)-extension from closed \(BV\)-extension sets}
-\fancyhead[R]{\small Research note v0.3\quad\thepage}
+\fancyhead[R]{\small Research note v0.3.1\quad\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{lem}[thm]{Lemma}
@@ -32,7 +32,7 @@
 \definecolor{verifiedblue}{HTML}{1756A9}
 \begin{document}
 \thispagestyle{empty}
-\noindent{\small\sffamily\color{ink} RESEARCH NOTE v0.3 \quad / \quad 21 DECEMBER 2026}
+\noindent{\small\sffamily\color{ink} RESEARCH NOTE v0.3.1 \quad / \quad 24 DECEMBER 2026}
 \par\bigskip
 {\noindent\huge\bfseries Nonlinear Sobolev \(W^{1,1}\)-extension\\[3pt] from closed \(BV\)-extension sets\\[3pt] in PI spaces\par}
 \bigskip
@@ -92,12 +92,13 @@ depend nonlinearly on the datum.
 \vfill
 \noindent{\color{ink}\rule{\linewidth}{0.5pt}}
 \par\smallskip
-{\small\noindent\textbf{\textcolor{verifiedblue}{Initial human verification complete --- Tapio Rajala, 21 December 2026}}\par
+{\small\noindent\textbf{\textcolor{verifiedblue}{Initial human check of v0.3 --- Tapio Rajala, 21 December 2026}}\par
 \smallskip\noindent
-Tapio Rajala directed the investigation and prompted OpenAI ChatGPT 6.3 Astra,
-which proposed substantial parts of the arguments and drafted the text.
-Tapio Rajala has made an initial check of all the arguments, including the quantitative estimate.
-The arguments and exposition still need revision. The proofs have not been formally verified in Lean.\par
+Tapio Rajala directed the investigation and initially checked all arguments in v0.3,
+including the quantitative estimate. OpenAI ChatGPT 6.3 Astra proposed substantial
+parts of the arguments and drafted the text. Anthropic Claude and Google Gemini
+were used to audit v0.3. The revisions await human review.
+The proofs have not been verified in Lean.\par
 \smallskip\noindent
 \url{https://tmrajala.github.io/ai-mathematics/nonlinear-extension.html}\par}
 \clearpage
@@ -118,11 +119,16 @@ whereas each point outside \(E_*\) has a neighbourhood of zero
 
 By \cite[Proposition 3.2 and Remark 3.3]{CKLR}, we may pass
 from \(E\) to \(E_*\) for the \(BV\)-extension hypothesis and
-back to \(E\) for the \(\W\)-extension conclusion. To track the
-stronger bound in Theorem~\ref{pimain}, observe that the proof
-of that proposition applies in both directions since both sets
-are closed. Under the identification of \(L^1(m)\) classes,
-the two \(BV\) norms therefore coincide. The test plans also
+back to \(E\) for the \(\W\)-extension conclusion. To see why the constants are unchanged,
+apply \cite[equation (2.1)]{CKLR} to both closed sets. In each
+case we may compute total variation by relaxation using Lipschitz
+functions on \(X\) and their ambient asymptotic Lipschitz constants.
+Since \(\mu\res E=\mu\res E_*=m\), both the convergence condition
+and the energy integrals are identical. Thus
+\[
+ |D_E f|(E)=|D_{E_*}f|(E_*)\qquad (f\in L^1(m)),
+\]
+and the two \(BV\) norms agree. The test plans also
 coincide, since bounded compression puts almost every curve
 in \(E_*\) at all rational times, and continuity then gives
 all times. Thus the Sobolev norms agree as well. This preserves
@@ -283,13 +289,24 @@ point. Then for a Lipschitz \(F\),
 \end{equation}
 \end{lem}
 \begin{proof}
-By Gigli and Tyulenev \cite[Proposition 2.5]{GT}, the upper
-slope of \(F\) equals its approximate upper slope. The latter is
-the infimum of the slopes obtained by restricting the limit
-superior to sets of density one at \(x\). Taking \(A\) as one such
-set gives \(\lip^X F(x)\le\lip^A(F|_A)(x)\). The reverse inequality
-follows by restriction. For a set measurable in the completion, take a Borel
-subset of full measure and adjoin \(x\) before applying the argument.
+The assertion is immediate if \(x\) is isolated. Fix \(0<\varepsilon<1\).
+For \(y\ne x\) put \(r=d(x,y)\). Since \(B(x,2r)\subset B(y,3r)\),
+doubling gives
+\[
+ \mu(B(y,\varepsilon r))\ge c(\varepsilon,C_D)\mu(B(x,2r)).
+\]
+As \(B(y,\varepsilon r)\subset B(x,2r)\) and \(x\) is a density-one
+point of \(A\), for all sufficiently small \(r\) there is
+\(a\in A\cap B(y,\varepsilon r)\). Then \(0<d(a,x)\le(1+\varepsilon)r\)
+and
+\[
+ \frac{|F(y)-F(x)|}{r}
+ \le (1+\varepsilon)\frac{|F(a)-F(x)|}{d(a,x)}
+     +\varepsilon\Lip(F).
+\]
+Taking the upper limit as \(y\to x\) and then letting
+\(\varepsilon\downarrow0\) gives
+\(\lip^X F(x)\le\lip^A(F|_A)(x)\). Restriction gives the reverse inequality.
 \end{proof}
 
 \subsection{Variation controls the slope on the agreement set}
@@ -318,13 +335,21 @@ Their relaxation uses the pointwise slope, which is bounded by
 variation measure is dominated by \(\nu\), so the estimate holds
 with the convention used here.
 
-Enlarge \(Z\) by the null subset of \(E\) where \(V\ne F\).
+Enlarge \(Z\) to a Borel null set containing also the exceptional
+subset of \(E\) where \(V\ne F\). This is possible by Borel regularity,
+even if the exceptional sets are given in the completion of \(\mu\).
 For \(t\in\mathbb Q_{>0}\) and \(k\ge1\) set
 \[
  A_{t,k}=\{x\in E\setminus Z:\mathcal M_{1/k}\nu(x)\le t\}.
 \]
-The sets are measurable since rational radii suffice by continuity
-from below. For \(x,y\in A_{t,k}\) with \(0<d(x,y)<1/(\sigma k)\),
+These sets are Borel. Indeed, for fixed \(r>0\) both
+\(x\mapsto\nu(B(x,r))\) and \(x\mapsto\mu(B(x,r))\) are lower
+semicontinuous by Fatou's lemma for open balls. Their quotient is
+Borel since the denominator is positive and finite. By continuity
+from below along radii increasing to \(r\), rational radii suffice
+in the supremum defining \(\mathcal M_{1/k}\nu\).
+
+For \(x,y\in A_{t,k}\) with \(0<d(x,y)<1/(\sigma k)\),
 we have \(|F(x)-F(y)|\le2Ct\,d(x,y)\). Hence
 Lemma~\ref{pointwise} gives \(\lip^X F(x)\le2Ct\) at every
 density-one point of \(A_{t,k}\) belonging to that set.
@@ -652,10 +677,6 @@ E. Pasqualetto, \emph{Metric Sobolev spaces I: equivalence of definitions}.
 \href{https://doi.org/10.1007/s00032-024-00407-7}{Milan J. Math. \textbf{92} (2024), no.~2, 255--347}.
 Correction, \href{https://doi.org/10.1007/s00032-025-00422-2}{Milan J. Math. \textbf{93} (2025), 551--555}.
 Numbering follows \href{https://arxiv.org/abs/2404.11190}{arXiv:2404.11190}.
-\bibitem{GT} N. Gigli and A. Tyulenev,
-\emph{Korevaar--Schoen's energy on strongly rectifiable spaces}.
-\href{https://doi.org/10.1007/s00526-021-02028-z}{Calc. Var. Partial Differential Equations
-\textbf{60} (2021), Paper No.~235}.
 \bibitem{CKLR} E. Caputo, J. Koivu, D. Lu\v ci\'c and T. Rajala,
 \emph{Closed \(BV\)-extension and \(W^{1,1}\)-extension sets}.
 \href{https://doi.org/10.1016/j.jfa.2025.111319}{J. Funct. Anal. \textbf{290} (2026), no.~7, Paper No.~111319}.

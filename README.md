@@ -16,17 +16,24 @@ I direct these investigations with assistance from OpenAI’s ChatGPT 6.3 Astra,
 
 ## Notes
 
-1. **Linear Sobolev extensions from domains in PI spaces and closed sets in Euclidean spaces** · v0.3 · 23 December 2026  
+1. **Note 01 · Linear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces** · v0.4 · 24 December 2026  
    [Proof guide](https://tmrajala.github.io/ai-mathematics/linear-extension.html) · [PDF](linear-extension.pdf) · [LaTeX](linear-extension.tex)  
-   **Verification incomplete.** The proposed results concern bounded domains in PI spaces and closed BV-extension sets in Euclidean spaces. The general closed-set question in PI spaces remains open.
-2. **Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces** · v0.3 · 21 December 2026  
+   The proposed theorem concerns closed BV-extension sets in PI spaces. The open-set result follows as Corollary 1.2. Human verification is incomplete.
+2. **Note 02 · Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces** · v0.3.1 · 24 December 2026  
    [Proof guide](https://tmrajala.github.io/ai-mathematics/nonlinear-extension.html) · [PDF](nonlinear-extension.pdf) · [LaTeX](nonlinear-extension.tex)  
-   **Initial human check complete.** On 21 December 2026, Tapio Rajala completed an initial check of all the arguments, including the quantitative estimate in Theorem 1.1. Both the arguments and the exposition still need revision. The proofs have not been formally verified in Lean.
-3. **Multicuts and linear extension of terminal data on nets in PI spaces** · v0.3 · 23 December 2026  
+   Tapio Rajala initially checked all arguments in v0.3, including the quantitative estimate. Anthropic Claude and Google Gemini were used to audit v0.3. The revisions to the closed representative argument and Lemmas 2.2 and 2.3 await human review.
+3. **Note 03 · Multicuts and linear extension of terminal data on nets in PI spaces** · v0.3 · 23 December 2026  
    [Proof guide](https://tmrajala.github.io/ai-mathematics/grid-multicut.html) · [PDF](grid-multicut.pdf) · [LaTeX](grid-multicut.tex)  
-   **Components checked separately.** Tapio Rajala checked the Euclidean arguments and made an initial check of the John cube construction and the weighted multicut argument in separate drafts. The combined PI-space proof, including the pseudometric in Section 4, the revised induction in Section 5 and the grid argument in Section 7, still needs a separate check. There is no Lean verification.
+   Tapio Rajala checked the Euclidean arguments and initially checked the John cube construction and the weighted multicut argument separately. The combined PI-space proof still needs review.
+4. **Note 04 · From nonlinear to linear Sobolev W¹,¹-extension on Euclidean domains** · v0.1 · 24 December 2026  
+   [Proof guide](https://tmrajala.github.io/ai-mathematics/euclidean-domains.html) · [PDF](euclidean-domains.pdf) · [LaTeX](euclidean-domains.tex)  
+   The domain proof awaits human verification. Tapio Rajala checked the grid arguments in a longer draft of Note 03. The condensed version of that proof has not been separately checked.
 
-Note 01 uses Theorem 1.1 of Note 03 to construct a linear BV-extension operator. For closed Euclidean sets, it also uses the individual Sobolev extensions and density estimate from Note 02. Section 7 of Note 03 recovers the finite-grid result from v0.2.
+## Reading routes
+
+For Euclidean domains, Note 04 uses only Proposition 5.1 of Note 03, v0.2, as its discrete input. The [Euclidean grid proof](grid-multicut-v0.2.pdf) and its [LaTeX source](grid-multicut-v0.2.tex) remain available separately.
+
+For closed sets in PI spaces, Note 01 uses the density, slope and approximation results of Note 02 and the weighted multicut theorem of Note 03, v0.3.
 
 ## Comments and feedback
 

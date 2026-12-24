@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multicuts and linear extension of terminal data on nets in PI spaces · Tapio Rajala</title>
-<meta name="description" content="Verification draft. On a net in a PI space, how much does it cost to separate several pairs of vertices at once? Can one linear operator extend all assignments of terminal values?">
+<meta name="description" content="Components checked separately. On a net in a PI space, how much does it cost to separate several pairs of vertices at once? Can one linear operator extend all assignments of terminal values?">
 <link rel="canonical" href="https://tmrajala.github.io/ai-mathematics/grid-multicut.html">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
@@ -11,7 +11,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Multicuts and linear extension of terminal data on nets in PI spaces",
-  "description": "Verification draft. On a net in a PI space, how much does it cost to separate several pairs of vertices at once? Can one linear operator extend all assignments of terminal values?",
+  "description": "Components checked separately. On a net in a PI space, how much does it cost to separate several pairs of vertices at once? Can one linear operator extend all assignments of terminal values?",
   "dateCreated": "2026-12-22",
   "dateModified": "2026-12-23",
   "version": "0.3",
@@ -22,12 +22,10 @@
   },
   "keywords": [
     "PI spaces",
-    "Nets",
-    "John cubes",
+    "Finite grids",
     "Multicuts",
-    "Graph modulus",
     "Total variation",
-    "Finite grids"
+    "Graph modulus"
   ],
   "encoding": [
     {
@@ -59,6 +57,9 @@
 <h2>How this fits into the project</h2>
 <p>Theorem 1.1 compares the minimum weighted multicut cost with the 1-modulus of the paths joining the prescribed pairs. The bound is independent of the mesh, the finite region and the number of demands.</p>
 <p>The second part of the theorem gives one positive linear operator for extending all terminal data with controlled total variation. <a href="linear-extension.html">Note 01</a> uses it in Proposition 2.1. Section 7 recovers the finite-grid result from v0.2.</p>
+<h2 id="euclidean">Euclidean grids · Note 03, v0.2</h2>
+<p><a href="euclidean-domains.html">Note 04</a> uses only <a href="grid-multicut-v0.2.pdf#page=7">Proposition 5.1 of Note 03, v0.2</a>. Its proof applies to full dyadic grids. The Euclidean argument received an initial human check in a longer draft. The condensed presentation has not been checked separately.</p>
+<div class="buttons"><a href="grid-multicut-v0.2.pdf">Read v0.2 PDF</a><a href="grid-multicut-v0.2.tex">Download v0.2 LaTeX</a></div>
 <h2>Guide to the proof</h2>
 <ol>
 <li><a href="grid-multicut.pdf#page=1">Graph modulus and multicuts · p. 1</a><br>Compare fractional lengths with the cost of separating all prescribed pairs.</li>
@@ -74,8 +75,9 @@
 <p>Tapio Rajala directed the investigation and prompted OpenAI ChatGPT 6.3 Astra. The model proposed substantial parts of the proof and drafted the manuscript. Tapio Rajala checked the Euclidean arguments and made an initial check of the John cube construction and the weighted multicut argument in separate drafts. The combined PI-space proof, including the pseudometric in Section 4, the revised induction in Section 5 and the grid argument in Section 7, still needs a separate check. There is no Lean verification.</p>
 <p><a href="https://github.com/tmrajala/ai-mathematics/commits/main/grid-multicut.tex">Revision history</a> · <a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback</a></p>
 <h2>Related notes</h2>
-<p><a href="linear-extension.html">Note 01 · Linear Sobolev extensions from domains in PI spaces and closed sets in Euclidean spaces</a></p>
+<p><a href="linear-extension.html">Note 01 · Linear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</a></p>
 <p><a href="nonlinear-extension.html">Note 02 · Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</a></p>
+<p><a href="euclidean-domains.html">Note 04 · From nonlinear to linear Sobolev W¹,¹-extension on Euclidean domains</a></p>
 </article>
 </main>
 <footer><span>Tapio Rajala · Mathematical research notes</span><a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback ↗</a>
