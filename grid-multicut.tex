@@ -6,7 +6,7 @@
 \usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Multicuts on nets in PI spaces}
-\fancyhead[R]{\small Note 03 / v0.3 draft\quad\thepage}
+\fancyhead[R]{\small Note 03 / v0.4 draft\quad\thepage}
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{prop}[thm]{Proposition}
@@ -23,7 +23,7 @@
 \thispagestyle{empty}
 \numberwithin{equation}{section}
 \hypersetup{pdftitle={Multicuts and linear extension of terminal data on nets in PI spaces}}
-\noindent{\small\sffamily\color{ink}NOTE 03 \quad / \quad v0.3 DRAFT \quad / \quad 23 DECEMBER 2026}
+\noindent{\small\sffamily\color{ink}NOTE 03 \quad / \quad v0.4 DRAFT \quad / \quad 27 DECEMBER 2026}
 \par\bigskip
 {\noindent\huge\bfseries Multicuts and linear extension of\\terminal data on nets in PI spaces\par}
 \bigskip\noindent{\color{ink}\rule{\linewidth}{0.8pt}}
@@ -34,9 +34,8 @@ supporting a weak \((1,1)\)-Poincaré inequality, we bound the minimum
 multicut cost by a constant times the graph \(1\)-modulus. The bound
 is independent of the mesh, the finite region and the number of demands.
 We deduce a simultaneous positive linear extension of real terminal
-data with controlled total variation. The proof constructs nested
-John cubes and uses them to estimate path distances inside each cube.
-Ordinary metric balls suffice for the cuts.
+data with controlled total variation. The proof uses exponentially weighted oscillation on
+graph balls and a scalar distance test to control repeated cuts.
 \end{abstract}
 
 \section{Introduction and main theorem}
@@ -71,19 +70,22 @@ Doubling gives metric doubling by packing disjoint small balls,
 hence properness by completeness.
 
 \step{Proof outline}
-Section~\ref{jc} constructs the cubes. In Section~3 we telescope
-averages along a chain of cubes to control distances using only
-internal edges. Section~4 uses this estimate to control the mass
-of a cut within a cube. Section~\ref{round} cuts along ordinary
-balls, avoiding any perimeter assumption on the cubes. Section~6
-then turns the multicut estimate into a single linear operator.
+Section~\ref{osc} transfers the Poincaré inequality to the net and
+selects a reference vertex for a family of scalar functions.
+Section~\ref{round} first separates blocks by minimizing perimeter
+with a volume penalty. Within each block a cut can remove targets
+beyond its selected ball. This prevents repeated costs at finer
+scales. Section~\ref{completion} constructs one linear rule for
+all terminal data.
 \newpage\begin{thm}\label{main}
 In a PI space fix \(h>0\) and a maximal \(h\)-separated net \(V\) and join distinct points
 at distance at most \(Mh\), for a sufficiently large fixed \(M\).
 Give edges \(e=uv\) costs \(c_e=m_u+m_v\), where
 \(m_v=\mu(B_X(v,h))\). For any finite nonempty \(H\subset V\),
 identify \(V\setminus H\) to one vertex if nonempty, keep the original costs, discard loops
-and retain parallel edges. On this finite graph the following hold.
+and retain parallel edges. Optionally add one more vertex joined
+to a nonempty subset of the graph by edges of arbitrary positive
+costs. On this finite graph the following hold.
 \begin{enumerate}
 \item For every finite list of demands and nonnegative lengths
 \(p_e\) giving every path joining a listed pair length at least one,
@@ -98,610 +100,374 @@ constant-preserving extension \(T\) of real data on \(S\) satisfying
  \TV(f)=\sum_{e=uv}c_e|f(u)-f(v)|.
 \]
 \end{enumerate}
-The threshold for \(M\) depends only on the PI data. The constants depend only on the PI data and \(M\).
+It suffices to take \(M\ge5\). The constants depend only on the PI data and \(M\).
 Both conclusions are unchanged if all costs are divided by \(h\).
 \end{thm}
 The proof uses the Poincaré inequality on \(X\) before identifying
 the exterior. It requires no Poincaré inequality on the quotient.
-A positive linear extension means that \(Ta|_S=a\) and \(Ta\ge0\)
+The net graph is connected by connectedness of $X$ and its open net cover, hence so is the final graph. A positive linear extension means that \(Ta|_S=a\) and \(Ta\ge0\)
 for \(a\ge0\), with one linear map \(T\) for all terminal data.
 
 
 A maximal \(h\)-separated set has mutual distances at least \(h\)
 and its open \(h\)-balls cover \(X\). The theorem concerns the full
 net with its exterior identified. Paths may pass through that vertex.
-Section~\ref{grid} recovers the finite grids of Note~03, v0.2.
-The linear operator is fixed before the data are given, as required
-in the PI-space application in Note~01 \cite{Linear}.
+The scalar test follows Appendix~A of Note~01 \cite{Linear}.
+The proof here is independent of that note.
 
-\medskip\noindent\textbf{Human contributions and verification.}
-Tapio Rajala
-\begin{itemize}\setlength{\itemsep}{1pt}
-\item proposed separating the discrete multicut problem from the
-Sobolev extension argument and suggested the graph modulus formulation,
-\item proposed using nested cubes, passing to the length metric and
-grouping fine cells toward larger scales,
-\item checked the Euclidean arguments and subsequently reported an
-initial check of the short John-cube construction and the weighted
-multicut argument in separate drafts.
-\end{itemize}
-\noindent OpenAI ChatGPT 6.3 Astra developed substantial parts of the proofs
-and prepared the text. This combined version, including the pseudometric in Section~4, the revised induction in Section~\ref{round} and the grid
-deduction, awaits a separate check. There is no Lean verification.
-
-\newpage\section{Nested John cubes}\label{jc}
-We need a curve from each child center to its parent center with
-clearance proportional to the parent scale. This section uses only
-metric doubling and geodesics. A domain is John with center \(u\)
-if every point can be joined to \(u\) by a curve whose distance to
-the complement at arclength \(t\) from the starting point is at least
-\(ct\) for a fixed \(c>0\).
-
-Let \(X\) be a geodesic doubling metric space. At each scale \(r=D^k\),
-\(k\in\mathbb Z\), fix any maximal \(r\)-separated net \(Z_r\).
-All balls are open. The nets are countable and locally finite by packing.
-
-
-\begin{thm}\label{cubes}
-For \(D\) sufficiently large depending only on doubling, there are nested
-Borel partitions into cells \(Q_r(u)\), \(u\in Z_r\), with
+\step{Contributions and verification}
+Tapio Rajala proposed the multicut formulation and checked earlier
+Euclidean arguments. OpenAI ChatGPT 6.3 Astra developed the proofs
+and drafted the text. This version awaits human and Lean verification.
+\newpage
+\section{Exponentially weighted oscillation on the net}\label{osc}
+Normalize $h=1$ by rescaling $d$. Take $M\ge 5$. On the full net
+write $d_G$ for the number of edges in a shortest path and
+$B(x,r)$ for the closed $d_G$-ball. We use $m(U)=\sum_{v\in U}m_v$,
+write $f_U$ for the $m$-average, and put
 \[
- B(u,r/4)\subset Q_r(u)\subset B(u,2r).
+ I_g(U)=\sum_{uv\in\E(U)}c_{uv}g_{uv},\qquad
+ \TV(f)=I_{|df|}(V),\quad |df|_{uv}=|f(u)-f(v)|,
 \]
-Their interiors are John domains with centers \(u\) and uniform constants.
-Moreover, each child center can be joined to its parent center by a curve
-of length at most \(LR\) whose open \(\eta R\)-neighborhood lies in the
-parent of scale \(R\). Here \(L,\eta>0\) depend only on doubling and \(D\).
-\end{thm}
+where $\E(U)$ consists of edges internal to $U$ and $g$ denotes
+nonnegative edge lengths. Constants below depend only on $M$ and the PI data.
 
-\begin{proof}
-We construct a graph on each net, then map each finer net to the next
-coarser one with connected fibers. Both choices precede the definition
-of the cells.
+By \cite[Lemma 6.1]{Koskela}, $X$ is quantitatively quasiconvex.
+Following a quasiconvex curve at unit intervals and choosing net
+points within one unit gives $d_G\le C d$ on $V$, while $d\le M d_G$.
+Thus for $r\ge1/2$, $m(B(x,r))\asymp\mu(B_X(x,r))$ by doubling,
+bounded overlap of unit balls and the net cover. Indeed for large
+$r$ the unit balls around $B(x,r)$ cover a fixed concentric fraction
+of the ambient ball, and for bounded $r$ the center suffices for
+the lower bound. Hence $m$ is doubling, degrees are bounded and
+adjacent masses are comparable.
 
-\step{Graphs on individual nets}
-Normalize the scale to one. Write
-\(f_i(x)=d(x,i)-w_i\) and \(h_{ij}=d(i,j)-w_i-w_j\).
-Choose \(w_i\in[0,1/10]\) so that for distinct \(i,j,k\),
-\begin{equation}\label{gap}
- |h_{ij}-h_{ik}|\ge\sigma\qquad\text{if }d(i,j),d(i,k)\le5 .
-\end{equation}
-Indeed, when choosing \(w_k\) in order, consider every earlier \(j\)
-and every possible common \(i\), even a later one, since \(w_i\) cancels.
-By packing there are boundedly many such pairs within distance ten of
-\(k\). Each forbids an interval of length \(2\sigma\), so a fixed
-\(0<\sigma<1/100\) suffices.
-
-For each pair with \(h_{ij}\le4\) choose a geodesic \([i,j]\) and its
-point \(q\) where \(f_i(q)=f_j(q)=h_{ij}/2\). Keep \(ij\) as an edge
-if every other score at \(q\) is at least \(h_{ij}/2+\sigma/2\).
-Then throughout this geodesic
-\begin{equation}\label{margin}
- f_k(x)\ge\min(f_i(x),f_j(x))+\sigma/2\qquad(k\ne i,j),
-\end{equation}
-since moving toward either endpoint decreases its score at unit speed.
-If the test fails for \(k\), then
-\(h_{ik}\le f_i(q)+f_k(q)<h_{ij}+\sigma/2\), and similarly for \(jk\).
-Both \(d(i,k)\) and \(d(j,k)\) are below five, so \eqref{gap} gives
-\(h_{ik},h_{jk}\le h_{ij}-\sigma\).
-Recursively replacing the pair by these two pairs terminates since
-\(h\ge4/5\). Thus every pair within distance four is linked by at most
-\(K=2^{\lceil4/\sigma\rceil+1}\) edges of span at most five.
-
-\step{Connected parent maps}
-Normalize the parent scale to one and put \(s=1/D\). Let \(N\) bound
-the number of parent centers in any ball of radius two. Put
-\(\epsilon=\sigma/(20N)\) and choose \(D\) with \((5K+3)s<\epsilon/4\).
-Write
-\[
- g_i(x)=f_i(x)-\min_j f_j(x),\qquad S_k(x)=\{i:g_i(x)\le k\epsilon\}.
-\]
-We label each fine center \(v\) by a parent \(p(v)\) so each fiber is
-connected in the fine graph and \(g_{p(v)}(v)\le N\epsilon\).
-First label a nearest fine center \(a_i\) to each \(i\) by \(i\).
-These seeds are distinct and \(g_i(a_i)=0\).
-
-
-For \(k=1,\ldots,N\), visit the fine centers \(v\) with
-\(|S_k(v)|\le k\) in any enumeration, skipping labeled vertices.
-At the start of stage \(k\), every unlabeled \(x\) satisfies
-\(|S_{k-1}(x)|\ge k\), trivially for \(k=1\). The error of a label \(j\) at \(x\) means \(g_j(x)\).
-At this point all labels have error at most \((k-1)\epsilon\), as we verify inductively.
-
-For an unlabeled \(v\) being visited, put \(S=S_k(v)\) and choose a
-minimizer \(i\) at \(v\). Follow a fine graph walk from \(v\) to \(a_i\)
-within \(\epsilon/4\) of a geodesic from \(v\) to \(i\).
-Indeed, sample the geodesic at intervals at most \(s\) and take nearest
-fine centers, using \(v,a_i\) at the ends. Successive centers are within
-\(3s\), so the connecting walks stay within \((5K+1)s\) of the geodesic.
-
-Along the geodesic \(i\) remains a minimizer and every \(g_j\) is
-nondecreasing, since \(f_i\) decreases at unit speed.
-As each \(g_j\) is \(2\)-Lipschitz, every vertex \(x\) of the walk satisfies
-\[
- S_{k-1}(x)\subseteq S,\qquad\text{since } g_j(x)>k\epsilon-\epsilon/2 \text{ for }j\notin S.
-\]
-Stop at the first labeled vertex \(y\). Its label belongs to \(S\)
-by the error bound, including for labels already given during this stage.
-At every preceding vertex \(x\), the inclusion is equality since
-\(|S_{k-1}(x)|\ge k\ge |S|\). Give all these vertices the label of \(y\).
-This preserves connectivity and gives error at most \((k-1)\epsilon\),
-as claimed. The last stage exhausts the net since \(S_N(v)\subset B(v,2)\).
-
-\step{From parents to cells}
-Choose these maps independently at every pair of consecutive levels.
-Each child center is within \(1.2\) parent scales of its parent by the
-error bound. For each \(x\), take nearest centers at scales tending to
-zero, breaking ties by enumeration, and consider their ancestor chains.
-At scale one choose the first center occurring infinitely often as the scale-one ancestor, then
-at each finer level the first center occurring infinitely often among
-chains agreeing with all previous choices. Use the parents for coarser
-levels. This is possible by local finiteness and the geometric series
-bound on ancestor distances. It is Borel since infinite occurrence is
-a countable intersection of countable unions of Borel conditions.
-The resulting cells are nested, and any chosen center at scale \(r\)
-has distance at most \(1.2r/(1-s)<2r\) from \(x\).
-
-Again normalize the parent scale to one. The chosen fine center \(v\)
-is within \(2s\) of \(x\), so its parent label satisfies
-\[
- g_{p(v)}(x)\le N\epsilon+4s<\sigma/4.
-\]
-Thus \(B(i,1/4)\) belongs to \(i\), since every other score there exceeds
-\(f_i\) by at least \(0.4\). By \eqref{margin} and the Lipschitz bound
-on the gaps, the open \(\sigma/10\)-neighborhood of every retained
-geodesic belongs to the union of its two endpoint cells.
-
-\step{John curves}
-Join \(v\) to \(a_{p(v)}\) by a simple fine graph path in their common
-fiber. Its number of edges is uniformly bounded by packing in
-\(B(p(v),2)\) at separation \(s\). Concatenate the fine edge geodesics.
-By the preceding paragraph at the fine scale their \(\sigma s/10\)-tubes
-lie in the parent. Append a geodesic from the seed to the parent center,
-using the inner ball for the same clearance. This proves the claimed
-length and tube bounds. For \(x\) in the interior, concatenate these
-curves up its chain starting at the limit \(x\). On the piece of parent
-scale \(t\), the length traveled is at most \(Lt/(1-s)\) and clearance
-in the original cell is at least \(\eta t\). This proves the John estimate.
-\end{proof}
-
-
-\step{Use in a PI space}
-By \cite[Lemma 6.1]{Koskela}, \(X\) is quantitatively quasiconvex.
-The length metric, defined by taking the infimum of curve lengths,
-is therefore bi-Lipschitz equivalent to \(d\). It is proper and hence
-geodesic. Apply Theorem~\ref{cubes} in this metric, keeping the original
-distance for the graph and the PI estimates. With \(\delta=1/D\),
-in the original metric we have at scales \(r_Q=\delta^k\)
-\[
- B_X(z_Q,ar_Q)\subset Q\subset B_X(z_Q,Ar_Q),\qquad 0<a\le1\le A .
-\]
-Each child center can be joined to \(z_Q\) by a curve of length at
-most \(Lr_Q\) such that
-\begin{equation}\label{tube}
- B_X(w,\eta r_Q)\subset Q\quad\text{for every point } w
- \text{ on the curve}.
-\end{equation}
-All these constants depend only on the PI data. Cells are indexed
-by level even if the same set occurs more than once.
-
-\section{Internal distances on a net}
-Normalize \(h=1\) by rescaling \(d\) before choosing the cubes. Use \(B(x,r)\) for closed net balls,
-\(m(U)=\sum_{v\in U}m_v\), and \(\E(U)\) for edges with both endpoints
-in \(U\). We write \(Q\) also for \(V\cap Q\), keeping the ambient
-cell when referring to \eqref{tube}. For edge weights \(g_e\ge0\) put
-\(I_g(U)=\sum_{e\in\E(U)}c_eg_e\). The notation \(\TV_U f\) means
-\(I_g(U)\) for \(g_{uv}=|f(u)-f(v)|\).
-
-Fix a small \(\epsilon>0\) with \(10\Lambda\epsilon<\min(a,\eta)\).
-Choose \(r_0\) with \(\epsilon r_0>20\) and \(ar_0\ge4\). Stop the partitions
-at the finest level with scale at least \(r_0\), and add singleton
-children of scale one. Choose \(M>4+2Ar_0/\delta\), so every bottom
-cell before the singletons spans a complete graph. Doubling, packing
-and the unit net cover give
-\[
- m(B(x,r))\asymp\mu(B_X(x,r))\quad(r\ge1),\qquad
- m(Q)\asymp \mu(B_X(z_Q,r_Q)).
-\]
-Indeed the unit balls have bounded multiplicity and cover the
-concentric half ball for radii at least four. Smaller radii use
-doubling and the center mass. For cells use the interior ball
-with \(ar_0\ge 4\). Thus child and parent masses and scales are
-comparable, and degrees are bounded.
-
-\begin{lem}[Internal distances]\label{metric}
-For every cell \(Q\) and every pseudometric \(D_0\) on its vertices
-with \(D_0(u,v)\le g_{uv}\) on internal edges,
-\begin{equation}\label{metricbound}
- \frac1{m(Q)}\sum_{u,v\in Q}m_um_v D_0(u,v)
- \le C r_Q I_g(Q).
-\end{equation}
-In particular the induced graph is connected, and the estimate holds
-for its internal path pseudometric with arbitrary lengths \(g_e\).
-\end{lem}
-\begin{proof}
-The singleton case is immediate.
-\step{Comparing two averages}
-For a scalar function \(f\) with edge differences bounded by \(g_e\)
-in \(Q\), extend \(f\) by zero to the other vertices. Interpolate
-on \(X\) by \(F=\sum_v f(v)\phi_v\), with \(\phi_v\) obtained by
-normalizing \((2-d(\cdot,v))_+\) by their sum. Its denominator is
-at least one. Packing gives uniformly bounded overlap of the supports and uniformly Lipschitz weights. For each geometric cell \(P\subseteq Q\)
-let \(A_P f\) be the mean of \(F\) on \(B_X(z_P,\epsilon r_P)\).
-On the final singleton level put \(A_{\{v\}}f=f(v)\).
-
-For a parent \(P\) and its child \(P'\) we claim
-\begin{equation}\label{step}
- |A_{P'}f-A_Pf|\le C\frac{r_P}{m(P)} I_g(P).
-\end{equation}
-For two geometric levels follow \eqref{tube}, taking balls of radius
-\(\epsilon r_P\) at arclength intervals at most \(\epsilon r_P\),
-including both endpoints. Use at most \(2+L/\epsilon\) balls.
-Compare consecutive means on a common ball of radius \(3\epsilon r_P\)
-centered on the curve. At the child end also compare with the
-concentric ball of radius \(\delta\epsilon r_P\).
-All ball measures are comparable to \(m(P)\).
-The PI dilates and their three-unit neighborhoods lie inside \(P\)
-by the choices of \(\epsilon,r_0\).
-
-Write \(\lip F\) for the upper pointwise Lipschitz constant. On any such dilate \(J\), \(\int_J\lip F\,d\mu\le C I_g(P)\).
-Indeed, on a unit ball centered at \(v\) meeting \(J\), subtract
-\(f(v)\) in the partition formula. At points of \(J\) in that ball
-the slope is bounded by \(C\sum_{w\in P:\,0<d(v,w)\le 4}|f(w)-f(v)|\)
-where only centers within distance two of the point are needed.
-These centers and \(v\) lie in \(P\). Integrate using the unit
-ball cover, retaining only internal edges. The local Lipschitz
-slope is an upper gradient here. Applying PI and summing the
-boundedly many comparisons proves \eqref{step}. At the bottom
-\(A_Pf\) is a convex combination of values in \(P\). Since this
-cell spans a clique and \(m_v\asymp m(P)\) for \(v\in P\),
-we obtain \eqref{step} directly.
-
-\step{Telescoping}
-For \(v\in Q\) telescope down its unique chain, obtaining
-\[
- |f(v)-A_Q f|\le T_Q(v):=
- C\sum_{P\subseteq Q:\,v\in P}\frac{r_P}{m(P)}I_g(P),
-\]
-where the sum uses levels down to the last geometric level. Here and below subcells in sums mean descendants in the indexed tree.
-Although \(A_Qf\) depends on \(f\), the bound does not. For a pair
-\(u,v\), apply this to the same function \(f=D_0(u,\cdot)\) at
-both endpoints to get \(D_0(u,v)\le T_Q(u)+T_Q(v)\).
-Now
-\[
- \sum_{v\in Q}m_v T_Q(v)
- = C\sum_{P\subseteq Q}r_P I_g(P)\le C' r_Q I_g(Q)
-\]
-by disjointness at each level and the geometric series. This proves
-\eqref{metricbound}. With \(g=0\) the indicator of a component
-cannot vary on \(Q\), proving connectivity.
-\end{proof}
-
-
-\section{Concentration in a cell}
-Write \(\kap(P)=m(P)/r_P\). All vertex integrals and means use \(m\) unless
-specified otherwise. Lengths \(p\ge0\) on the full net induce
-the path pseudometric \(d_p\). The graph is connected by quasiconvexity and the unit net cover. Put \(\rho=32d_p\) and \(\ball_x=\{v:\rho(x,v)\le8\}\).
-Paths defining this ball may leave the cell.
-
-\begin{lem}[Joint concentration]\label{mass}
-On a geometric cell \(Q\), suppose a vertex measure \(\lambda\)
-satisfies
-\[
- \lambda(Q\cap\ball_z)\le b,\qquad
- \lambda(P\cap\ball_z)\le D\kap(P)
-\]
-for all \(z\in V\) and descendants \(P\) including \(Q\) and
-the singletons. Then
-\begin{equation}\label{bound}
- \lambda(Q)\le b+CD I_p(Q).
+\begin{lem}\label{exp}
+Fix nonnegative edge lengths $g$, $x\in V$, a dyadic $r\ge1/2$
+and $E\subset B=B(x,r)$ with $m(E)>m(B)/2$.
+Put $\phi(y)=\exp(-d_G(x,y)/r)$.
+Some $z\in E$ satisfies, simultaneously for every $f:V\to\mathbb R$
+with $|df|\le g$,
+\begin{equation}\label{weighted}
+ \sum_y m_y\phi(y)|f(y)-f(z)|
+ \le Cr\sum_{uv\in\E(V)}c_{uv}\max(\phi(u),\phi(v))g_{uv}.
 \end{equation}
 \end{lem}
 \begin{proof}
-\step{Trace estimate}
-This is an analogue of the Meyers--Ziemer inequality \cite{MZ} for nested cubes.
-If a measure \(\nu\) on \(P\) satisfies \(\nu(W)\le D\kap(W)\)
-on its descendants including \(P\), then
+\step{Scalar ball estimate}
+For $A=B(a,t)$, $t\ge1/2$, and $|df|\le g$, we have
+\begin{equation}\label{scalar}
+ \sum_{y\in A}m_y|f(y)-f_A|\le Ct I_g(B(a,Lt))
+\end{equation}
+with fixed $L$. Interpolate by $F=\sum_v f(v)\psi_v$ on $X$,
+normalizing the tents $(2-d(\cdot,v))_+$ by their sum.
+The denominator is at least one, so the weights are uniformly Lipschitz
+with bounded overlap. On $B_X(v,1)$, subtracting $f(v)$ shows that
+both $|F-f(v)|$ and the upper pointwise slope of $F$ are bounded by
+$C\sum_{w\sim v}g_{vw}$, since only centers within four of $v$ occur locally.
+Take an ambient ball $J=B_X(a,Mt+2)$ containing the unit balls
+of $A$. Integrating the slope on $\Lambda J$ costs at most
+$C I_g(B(a,Lt))$ by the net cover and metric comparison. Apply PI
+on $J$ with this slope as upper gradient. Integrate
+$|f(v)-F_J|\le |f(v)-F|+|F-F_J|$ on each unit ball for $v\in A$
+and sum using bounded overlap. Replacing $F_J$ by $f_A$ costs at
+most a factor two. One may truncate $f$ first outside the range
+of the finitely many relevant values to ensure a Lipschitz interpolant.
+
+\step{The mean on the central ball}
+For $y\in B$ compare averages on $B(y,t)$ at successive dyadic
+radii from $1/2$ to $r$, then compare with $f_B$ via $B(x,2r)$.
+The first ball is a singleton. By \eqref{scalar} and doubling,
+\[
+ |f(y)-f_B|\le T(y):=C\sum_{1/2\le t\le r\ \mathrm{dyadic}}
+ \frac{t I_g(B(y,L't))}{m(B(y,t))}
+\]
+for a fixed larger $L'$. At each $t$, an edge with endpoint $u$
+is counted only for $y\in B(u,L't)$, where the denominators are
+comparable to $m(B(u,t))$. Thus
+$\sum_{y\in B}m_y T(y)\le Cr I_g(B(x,(L'+1)r))$.
+Choose $z$ minimizing $T$ on $E$. Since $T$ is independent of
+$f$, we have $m(B)|f(z)-f_B|\le 2\sum_{y\in B}m_y T(y)$ for all such $f$.
+
+\step{Beyond the central ball}
+For $|df|\le g$ cover $V$ by $B_a=B(a,r)$ with $r$-separated
+centers from a maximal such family. Follow a shortest path from
+$a$ to $x$ in steps of $r$ edges with a possibly shorter last step
+(use single edges if $r=1/2$). Comparing successive means by
+\eqref{scalar} on balls of radius $3r$ gives
+\[
+ \sum_{y\in B_a}m_y|f(y)-f_B|
+ \le Cr\sum_{b\text{ along the chain}}
+ \frac{m(B_a)}{m(B(b,r))} I_g(B(b,3Lr)),
+\]
+including the initial oscillation. Multiply by $\phi(a)$, comparable
+to $\phi$ on $B_a$. For an edge counted at $b$ with endpoint $u$
+and $jr\le d_G(a,b)<(j+1)r$, shortest paths give
+$\phi(a)\le e^{3L-j}\phi(u)$. The mass ratio and the number of
+possible $a$ for fixed $u,j$ grow at most polynomially in $1+j$
+by doubling and packing in $B(u,(j+1+3L)r)$. There are at most
+two such $b$ per chain and index. This bounds the weighted sum of
+$|f-f_B|$ by the right side of \eqref{weighted}. The choice of $z$
+pays for $|f_B-f(z)|$ since $\sum_y m_y\phi(y)\le C m(B)$ by
+doubling and $\phi$ is bounded below on $B(x,(L'+1)r)$.
+\end{proof}
+
+\section{Partitions by weighted cuts}\label{round}
+\begin{lem}\label{partition}
+For $q$ a pseudometric on $V$ bounded by one, use its edge values in $I_q$.
+Every finite $H\subset V$ has a partition into sets of $q$-diameter
+less than one with crossing cost inside $H$ at most $C I_q(V)$.
+\end{lem}
+\begin{proof}
+Assume $H\ne\varnothing$ and $I_q(V)<\infty$. Write $\rho=32q$,
+$g(y)=\sum_{z\sim y}c_{yz}\rho(y,z)$ and $g(U)=\sum_{y\in U}g(y)$.
+Thus $g(V)=64 I_q(V)$ and $g(y)\le C m_y$.
+Write $P(U)=\TV(\mathbf1_U)$ for perimeter.
+
+\step{One block per scale}
+Choose dyadic $s_*>\max(1,\operatorname{diam}_{d_G}H)$.
+Start at $U=V$ and run through increasing dyadic scales
+$1/2\le s<s_*$. Minimize over subsets $K\subset V$
+\[
+ P(K)+m(K)/s-g(U\cap K).
+\]
+A minimizer exists by a diagonal subsequence of indicators,
+Fatou's lemma and summability of $g$. Record $D=U\cap K$ at
+scale $s$ and remove it from $U$. Keep the final remainder at $s_*$.
+Comparison with the empty set gives $P(K)+m(D)/s\le g(D)$.
+Each edge between blocks is first separated by one such $K$, so
+\begin{equation}\label{blocks}
+ \sum_D P(D)+\sum_{D\ \mathrm{nonfinal}}m(D)/s_D\le 3g(V).
+\end{equation}
+For each block at scale $s>1/2$,
 \begin{equation}\label{trace}
- \int_P |f|\,d\nu\le CD\left(\TV_P f+r_P^{-1}\int_P|f|\,dm\right).
+ \sum_{y\in D}w(y)g(y)\le\TV(w)+(2/s)\sum_y m_y w(y)
+ \qquad(0\le w\le1).
 \end{equation}
-For an indicator \(1_A\) with \(m(A)>m(P)/2\) use the second
-term. Otherwise ascend from each singleton in \(A\) to the first
-ancestor with \(A\)-fraction at most half. The fraction there is
-bounded below by child-parent mass comparability. Keep maximal
-selected cells \(W\). They cover \(A\) disjointly and
-\(\kap(W)\le C\TV_W 1_A\) by \eqref{metricbound} for
-\(D_0(u,v)=|1_A(u)-1_A(v)|\). Sum and integrate over superlevels
-of \(|f|\) to get \eqref{trace}.
+Indeed compare the preceding minimizer at $s/2$ with its union
+with any set $A$ of finite mass and perimeter. The extra reward
+includes $g(A\cap D)$, while the extra cost is at most
+$P(A)+2m(A)/s$. Integrate for $A=\{w>t\}$, using edgewise coarea.
 
-\step{Selection}
-Let \(f_x(v)=\min(1,\rho(x,v))\) and
-\[
- E_x(P)=32\sum_{e\in\E(P):\,\min_{v\in e}\rho(x,v)\le2}c_ep_e.
-\]
-Set aside \(x\in Q\) with \((f_x)_Q\le1/8\). Their radius-half
-\(\rho\)-balls each contain at least three quarters of the mass
-of \(Q\) within \(Q\), hence intersect pairwise. The points set
-aside thus lie in one \(\ball_z\) if nonempty, costing at most \(b\).
+\step{Selecting centers}
+Fix a block $D$ and start with targets $H\cap D$. Among remaining
+targets $x$ and dyadic $1/2\le r\le s=s_D$ maximize $r$ subject to
+\begin{equation}\label{test}
+ m(B(x,r)\cap D\cap\{\rho(x,\cdot)\le1\})>m(B(x,r))/2 .
+\end{equation}
+The singleton radius qualifies. Always use the original block in
+\eqref{test}, so the radii never increase. Set
+$p(y)=\min(1,(2-\rho(x,y)/8)_+)$.
+Take as one part all remaining targets with $w(y)p(y)>t$,
+where $0<t<1$ and the weight $0\le w\le1$ equals one on remaining
+targets in $B(x,r)$. Thus $x$ is removed, the part has $q$-diameter
+less than one and later centers within $\rho$-distance eight of $x$
+are at graph distance greater than $r$.
 
-While points remain in \(Y\), initially the rest of \(Q\), choose
-a largest-scale descendant \(P\) and \(x\in P\cap Y\) satisfying
-\[
- \text{(a)}\quad E_x(P)>\tau\kap(P)
- \qquad\text{or}\qquad
- \text{(b)}\quad (f_x)_P\le1/8
-\]
-for a sufficiently small fixed \(\tau>0\). Remove \(U=Y\cap P\cap
-\ball_x\). Singletons qualify and each removal deletes its center.
-The tests use all original vertices, so scales cannot increase.
-If selected cells intersect, the later center lay in the earlier
-cell and survived, so their \(\rho\)-distance exceeds eight.
-For each fixed edge the selected cells containing it intersect.
-The radius-two \(\rho\)-balls about their selected centers are disjoint, so each endpoint is
-counted at most once and \(\sum E_x(P)\le64 I_p(Q)\).
+Let $\Delta(t)$ be the cost of edges between this part and the
+remaining targets after removal. Each crossing within $H\cap D$
+is counted once. Since $|dp|\le\rho/8$, averaging gives
+\begin{equation}\label{split}
+ \int_0^1\Delta(t)\,dt\le
+ \sum_{uv\in\E(D)}c_{uv}|w(u)-w(v)|+\tfrac18\sum_{y\in D}w(y)g(y).
+\end{equation}
 
-\step{Cost of a removal}
-In case (a), \(\lambda(U)\le D\kap(P)\le D E_x(P)/\tau\).
-Otherwise \(P\ne Q\) by the initial exclusion. On its parent \(W\)
-both tests fail for every \(y\in Y\cap P\) present before removal.
-Since \(\TV_W f_y\le E_y(W)\), the scalar consequence of
-\eqref{metricbound} gives
-\[
- |(f_y)_P-(f_y)_W|\le C r_W E_y(W)/m(W)\le C\tau,
- \qquad (f_y)_P>1/8-C\tau.
-\]
-Here we used \(m(P)\asymp m(W)\).
+\step{Largest radius}
+For $r=s$ take $w(y)=\min(1,(2-d_G(x,y)/s)_+)$ and a threshold
+with cost at most the mean. The balls $B(x,2s)$ have bounded overlap.
+Indeed among centers within $2s$ of a point choose a maximal subfamily
+pairwise more than two apart in $\rho$. Their majority sets in
+\eqref{test} are disjoint, each with mass comparable to that of
+the surrounding ball of radius $3s$. Each group within $\rho$-distance
+two of a chosen center is $s$-separated in $d_G$ by the removal rule.
+Thus by \eqref{split} the total cost is at most $C(g(D)+m(D)/s)$,
+charging each nonzero weight difference to an endpoint in the doubled
+ball and using $\sum_{z\sim y}c_{yz}\le C m_y$. On the final block
+there are boundedly many such centers since $H$ has diameter below
+$s_*$. Use $w=1$ there and omit the mass term.
 
-Put \(Z=P\cap\{\rho(x,\cdot)\le1/2\}\). By (b), \(m(Z)\ge3m(P)/4\).
-Apply Lemma~\ref{metric} to the pseudometric
+\step{One scalar test for $r<s$}
+Let $E$ be the majority set in \eqref{test}, $L_x=\{\rho(x,\cdot)\le2\}$
+and $\phi$ as in Lemma~\ref{exp}. For $z\in E$ put
 \[
- D_0(u,v)=\max_{z\in Z}|f_z(u)-f_z(v)|.
+ f_z=1-\mathbf1_D(1-\rho(z,\cdot))_+,\qquad
+ \nu(y)=\mathbf1_D(y)\left(g(y)+\sum_{v\sim y,\ v\notin D}c_{yv}\right).
 \]
-If \(f_z\) varies on an edge, an endpoint is within \(\rho\)-distance
-one of \(z\), hence within two of \(x\). Thus \(D_0\) vanishes on
-edges omitted from \(E_x(P)\) and is at most \(32p_e\) on the others.
-In particular \(\TV_P f_z\le E_x(P)\) and \(f_z(v)\le D_0(z,v)\).
-Since \(\sum_{z\in Z}m_z\int_P f_z\,dm\le C m(P)r_P E_x(P)\)
-by \eqref{metricbound}, some \(z\in Z\) satisfies
+All $|df_z|$ have the same edge bound $\lambda$: use zero on edges
+missing $D\cap L_x$, and otherwise $\rho$ inside $D$ and one across
+its boundary. Indeed $f_z=1$ off $D\cap L_x$ and truncation preserves
+the Lipschitz bound in $\rho$ on $D$. Charge $\lambda$ at an endpoint
+in $D\cap L_x$, using that $\phi$ varies by at most $e^2$ across an edge.
+Choose $z$ by Lemma~\ref{exp} with lengths $\lambda$.
+Since $f=f_z$ vanishes at $z$, \eqref{weighted} gives
+\begin{equation}\label{hb}
+ \sum_{uv}c_{uv}\max(\phi(u),\phi(v))|f(u)-f(v)|
+ +r^{-1}\sum_y m_y\phi(y)f(y)
+ \le C\sum_{y\in L_x}\phi(y)\nu(y).
+\end{equation}
+At every remaining target $y$ the test \eqref{test} failed at $y,2r$.
+On at least half of $B(y,2r)$ by mass, $u\notin D$ or $\rho(y,u)>1$.
+Either way $f(y)+f(u)\ge1$ by the triangle inequality. Hence
+\begin{equation}\label{force}
+ f(y)+f_{B(y,2r)}\ge1/2 .
+\end{equation}
+
+\step{A weight that also removes nearby targets outside the ball}
+Use the majorant
 \[
- \int_P f_z\,dm\le C r_P E_x(P),\qquad (f_z)_P\le C\tau .
+ b(y)=C_0\sum_u\frac{m_u f(u)}{m(B(u,r))}
+           \min(1,(3-d_G(y,u)/r)_+).
 \]
-For \(y\in U\), the truncated triangle inequality gives
-\(f_z(y)\ge(f_y)_P-(f_z)_P\ge1/16\) if \(\tau\) is small enough.
-Apply \eqref{trace} to \(\nu=\lambda\res U\), which satisfies its
-hypothesis since \(U\subset\ball_x\). Thus
-\(\lambda(U)\le16\int f_z\,d\nu\le CD E_x(P)\). Summation proves
-\eqref{bound}.
+It dominates $f_{B(y,2r)}$ by doubling for fixed large $C_0$.
+Each tent has edge differences at most $1/r$ and is supported
+in $B(u,3r)$, where $\phi$ is comparable to $\phi(u)$. Thus for
+$w=\min(1,2e\phi(f+b))$ we have
+\[
+ \TV(w)+r^{-1}\sum_y m_y w(y)\le C\sum_{y\in L_x}\phi(y)\nu(y).
+\]
+Indeed $|d\phi|_{uv}\le\max(\phi(u),\phi(v))/r$.
+For the product of $\phi$ with each tent the variation plus
+$r^{-1}$ times its mass is at most $C\phi(u)m(B(u,r))/r$
+by the incident edge bound. Sum with the displayed coefficients
+and apply \eqref{hb} also to the product $\phi f$.
+By \eqref{force}, $w(y)\ge\min(1,e\phi(y))$ at every remaining
+target. Combining \eqref{split} and \eqref{trace} gives
+\begin{equation}\label{mean}
+ \int_0^1\Delta(t)\,dt\le C_1\sum_{y\in L_x}\phi(y)\nu(y).
+\end{equation}
+
+\step{Choosing the threshold}
+Start with an empty set $Z$ of marked vertices for each block.
+For each cut with $r<s$ put $J_t=L_x\cap\{\phi>t\}$.
+Choose $t\in(0,1)$ with
+\begin{equation}\label{pay}
+ \Delta(t)\le C_1\left(\nu(J_t\setminus Z)
+           +\sum_{y\in L_x\cap Z}\phi(y)\nu(y)\right)
+\end{equation}
+and then add $J_t$ to $Z$. Such a threshold exists by integrating
+the right side and using \eqref{mean}. The first terms sum to at
+most $\nu(V)$.
+
+When $y$ is first marked at radius $r_0$, every remaining target
+$z\in B(y,r_0)$ with $\rho(y,z)\le2$ is removed. Indeed
+$\rho(x,z)\le4$, so $p(z)=1$ and $e\phi(z)\ge\phi(y)>t$,
+giving $w(z)p(z)>t$. This holds whether or not $y$ is a target.
+Allowing removal outside the selected ball is essential here:
+even when $y$ lies on its rim, the whole compatible part of
+$B(y,r_0)$ is cleared.
+Hence all later centers contributing to the second term at $y$
+are farther than $r_0$ from $y$. At each radius $r=2^{-j}r_0$
+these centers are $r$-separated since their pairwise $\rho$-distances
+are at most four. By packing, at most $C(1+i)^N$ lie at graph
+distance in $[ir,(i+1)r)$ from $y$, for a structural exponent $N$.
+Their total weight over all later cuts is at most
+\[
+ C\sum_{j\ge0}\sum_{i\ge2^j}(1+i)^N e^{-i}<\infty.
+\]
+Summing against $\nu$ bounds the smaller radius costs by
+$C\nu(V)=C(g(D)+P(D))$. Together with the largest radius
+estimate and \eqref{blocks}, which also pays for crossings between
+blocks, this proves the lemma.
 \end{proof}
 
-\section{Rounding with ordinary balls}\label{round}
 \begin{proof}[Proof of Theorem~\ref{main}, part 1]
-First take demands in \(H\) and feasible lengths of finite cost on
-the full graph. We seek a cut separating paths contained in \(H\).
-Truncate lengths at one. Take a minimum cost multicut \(F\) for the
-demands on the full graph. Such a cut exists by compactness of the
-product of edge indicators, closedness of each finite path constraint
-and lower semicontinuity of the cost. Cutting all edges incident to
-terminals has finite cost. Write
-\[
- \lambda(A)=\tfrac12\sum_{e\in F}c_e|e\cap A|,\qquad
- c(\partial W)=\sum_{e:\,|e\cap W|=1}c_e.
-\]
-\step{Comparison}
-We use a variable threshold as in region growing \cite{GVY} to
-estimate the mass of a minimum cut.
-For any \(W\subset V\),
-\begin{equation}\label{min}
- \lambda(W\cap\ball_z)\le c(\partial W)+4I_p(W).
-\end{equation}
-Indeed, for \(1/4<t<1/2\), isolate
-\(U=W\cap\{d_p(z,\cdot)<t\}\) and restore all internal edges.
-There is no demand inside \(U\). Minimality bounds the internal
-cut cost by the previously uncut boundary cost of \(U\).
-Adding the cut boundary edges gives
-\(\lambda(W\cap\ball_z)\le c(\partial U)\). Average over \(t\),
-using crossing probability at most \(4p_e\) inside \(W\).
+First consider a pseudometric $q\le1$ on the finite graph before
+adjoining the optional vertex. Pull it back to $V$ under the quotient
+map. Its edge sum is unchanged, since loops have distance zero and
+parallel edges retain their costs. Lemma~\ref{partition} partitions
+$H$ with the required bound on internal crossings.
 
-Put \(\kap(x,r)=m(B(x,r))/r\). For \(r\ge1\) some \(t\in[r,2r]\)
-satisfies \(c(\partial B(x,t))\le C_0\kap(x,r)\). Indeed average
-over \(t\), using edge span at most \(M\), bounded degree and
-doubling. Each edge crosses with probability at most \(M/r\) and
-the total cost of edges meeting \(B(x,2r)\) is at most \(C m(B(x,r))\).
-By \eqref{min},
-\begin{equation}\label{balls}
- \lambda(B(x,r)\cap\ball_z)\le C_0\kap(x,r)+4I_p(B(x,2r)).
-\end{equation}
+To include the exterior vertex if present, and then the optional
+vertex, use the following observation twice as needed. Given a
+partition on the old vertices for the restricted pseudometric,
+make the ball about the new vertex of uniform $q$-radius in
+$(1/4,1/2)$ one part, removing its points from all old parts.
+Its diameter is less than one. New crossings are on its boundary,
+of expected cost at most $4\sum_e c_e q(e)$ on the enlarged graph.
+For the exterior step the initial bound uses the full quotient
+edge sum. This proves the partition estimate on the final graph.
 
-\step{Testing at the cube scales}
-We prove the assertion for paths in \(H\) by induction on \(|H|\),
-the empty case being immediate. At each geometric level of scale \(s\)
-from the bottom up, test
-\begin{equation}\label{growth}
- I_p(B(x,4As))\le D_1\kap(x,4As)\qquad (x\in H).
-\end{equation}
-Choose \(D_1>2C_0+1\) large enough for the bottom level to pass.
-Indeed \(p_e\le1\) and bounded degree with comparable adjacent masses
-give \(I_p(B)\le C m(B)\), and the bottom scale is at most \(r_0/\delta\).
-
-Suppose all levels up to and including scale \(s\) pass. For a cube
-\(Q\) at that scale meeting \(H\), set \(b_Q=\sup_z\lambda(H\cap Q\cap\ball_z)\).
-We claim
-\begin{equation}\label{passed}
- \lambda(H\cap Q)\le b_Q+C I_p(Q),\qquad
- b_Q+I_p(Q)\le C\kap(Q).
-\end{equation}
-For every geometric descendant \(P\) of \(Q\), including \(Q\),
-meeting \(H\), take \(y\in H\cap P\). Since \(P\subset B(y,2Ar_P)\),
-\eqref{balls} at radius \(2Ar_P\) and the test \eqref{growth} at
-scale \(r_P\) give
-\[
- \lambda(H\cap P\cap\ball_z)+I_p(P)
- \le C(1+D_1)\kap(P).
-\]
-Here \(m(B(y,4Ar_P))\asymp m(P)\) by doubling. This proves the
-second estimate in \eqref{passed}. For singleton descendants the
-mass bound follows from bounded degree. Lemma~\ref{mass} applied
-to \(\lambda\res H\) now gives the first estimate in \eqref{passed}.
-
-If all tests pass, take \(s>\operatorname{diam}H\). Only boundedly
-many cubes at this level meet \(H\), by their disjoint inner balls
-and doubling. By \eqref{min} with \(W=V\), each \(b_Q\le4I_p(V)\).
-Summing the first inequality in \eqref{passed} gives
-\(\lambda(H)\le C I_p(V)\). Keep the cut edges internal to \(H\).
-
-\step{First failing scale}
-Otherwise let \(s\) be the first failing scale and \(x\in H\)
-a failing center. Set \(r=4As\). As above, choose \(W=B(x,t)\)
-with \(r\le t\le2r\) and \(c(\partial W)\le C_0\kap(x,r)\).
-The cubes \(Q\) of scale \(\delta s\) meeting \(H\cap W\) are
-bounded in number by packing, and each has
-\(\kap(Q)\le C\kap(x,r)\) by doubling. Both estimates in
-\eqref{passed} apply at this finer level, so
-\begin{equation}\label{inside}
- \lambda(H\cap W)\le C\kap(x,r).
-\end{equation}
-
-Retain only demands with both endpoints in \(H\setminus W\).
-Set \(p'_e=0\) inside \(W\), \(p'_e=1\) on \(\partial W\), and
-\(p'_e=p_e\) elsewhere. Every path for a retained demand entering
-\(W\) pays at least one, so \(p'\) is feasible on the full net.
-Failure of \eqref{growth} gives
-\[
- I_p(V)-I_{p'}(V)\ge I_p(B(x,r))-c(\partial W)
- \ge (D_1-C_0)\kap(x,r).
-\]
-Since \(x\) was removed, induction gives a cut in \(H\setminus W\)
-of cost at most \(C_* I_{p'}(V)\). Add the boundary edges in \(H\)
-and the edges of \(F\) internal to \(H\cap W\). This separates all
-original demands along paths in \(H\). By \eqref{inside} the added
-cost is at most \((C+C_0)\kap(x,r)\). Taking \(C_*\) large enough
-for the all-passing case and for \(C_*(D_1-C_0)\ge C+C_0\)
-closes the induction.
-
-\step{Exterior vertex}
-If \(H=V\) we are done. Otherwise lift quotient lengths to the full
-graph by assigning length zero to every edge with both endpoints
-outside \(H\). Apply the result to demands internal to \(H\), which remain
-feasible by projection of paths. In the quotient additionally cut
-the boundary of the ball about the exterior vertex of length radius
-\(t\) uniform in \((1/4,1/2)\). Its diameter is below one and the
-expected extra cost is at most four times the original fractional
-cost. All paths outside the ball lie in \(H\), proving the claim.
+Take $q$ to be path distance for the feasible lengths truncated
+at one (distance one between components). Deleting the crossing
+edges separates every demand since its endpoints have $q$-distance
+one. The edge sum is bounded by $\sum_e c_ep_e$.
 \end{proof}
-
 
 \section{Linear completion}\label{completion}
 \begin{proof}[Proof of Theorem~\ref{main}, part 2]
-The following argument works on any finite connected weighted
-graph with the bound in part 1. On the finite graph let \(K\) be the constant in part 1. Give edges auxiliary
-positive lengths \(l_e\), use the associated path metric \(d_l\),
-and set \(b(v)=d_l(v,S)\). We first find a retraction \(R\) to \(S\)
-with
+Use the partition estimate just proved with constant $K\ge1$.
+Give the edges positive lengths $l_e$, write $d_l$ for path distance,
+$b(v)=d_l(v,S)$ and $L=\sum_e c_el_e$. We construct a retraction
+$R$ onto $S$ satisfying the weighted $0$-extension bound \cite{CKR}
 \begin{equation}\label{ret}
- \sum_{e=uv}c_e d_l(Ru,Rv)\le A\sum_e c_e l_e,\qquad
- A=144K+5+6/\log 2.
+ \sum_{e=uv}c_e d_l(Ru,Rv)\le A L
 \end{equation}
+with $A$ depending only on $K$. Compare \cite{LN}.
 
-The left side of \eqref{ret} is a weighted \(0\)-extension objective
-\cite{CKR}. Compare the random partitions in \cite{LN}.
-\step{Choosing bands}
-For \(t=2^{k+\theta}\), \(k\in\mathbb Z\), use the bands
-\(B_t=\{t\le b<2t\}\) and \(H_t=\{t/2<b<3t\}\).
-Let \(J\) consist of edges with endpoints in no common \(B_t\).
-Writing \(a_e=\min(b(u),b(v))\), choose \(\theta\in[0,1)\) with
+\step{Distance bands}
+For $t=2^{k+\theta}$, $k\in\mathbb Z$, form $B_t=\{t\le b<2t\}$.
+Let $J$ consist of edges with endpoints in no common band, including
+edges incident to terminals. There is a shift $\theta\in[0,1)$ with
 \[
- \sum_{e\in J}c_e a_e\le(\log 2)^{-1}\sum_e c_e l_e .
+ \sum_{e=uv\in J}c_e(b(u)+b(v))\le (1+2/\log 2)L .
 \]
-Indeed for a uniform shift and \(a_e>0\), the probability of a
-threshold between the two distances is at most
-\(\log_2(1+l_e/a_e)\le l_e/(a_e\log 2)\), by counting shifted
-integers in the logarithmic interval.
+Indeed $b(u)+b(v)\le 2a_e+l_e$ for $a_e=\min(b(u),b(v))$.
+If $a_e>0$ the probability of separation under a uniform shift is
+at most $\log_2(1+l_e/a_e)\le l_e/(a_e\log 2)$ by counting shifted
+integers between the logarithms. For $a_e=0$ only $l_e$ is needed.
 
 \step{One retraction}
-In each nonempty \(B_t\) demand all pairs at \(d_l\)-distance
-greater than \(t/2\). Use lengths \(2l_e/t\) on edges meeting
-\(H_t\) and zero elsewhere. A path staying inside \(H_t\) pays
-at least one. Otherwise, through the first exit edge the original
-length is at least \(t/2\) by the Lipschitz bound on \(b\).
-Part 1 gives a cut \(F_t\) with
-\(t c(F_t)\le 2K\sum_{e:\,e\cap H_t\ne\varnothing}c_e l_e\),
-where \(c(F_t)=\sum_{e\in F_t}c_e\).
-In each surviving component map the vertices in \(B_t\) to a
-terminal nearest to one of them. Their mutual distances are at
-most \(t/2\). Fix the terminals. Then \(d_l(v,Rv)\le3b(v)\).
-Within a band, edges with different images belong to \(F_t\)
-and their image distances are at most \(12t+l_e\). Each edge
-meets at most six enlarged bands, so this part costs at most
-\((144K+1)\sum c_e l_e\). On \(J\) the image distance is at most
-\(6a_e+4l_e\), proving \eqref{ret} by the choice of shift.
-
-\step{All data simultaneously}
-We use the congestion minimax argument of \cite[Lemma 5]{AF}.
-See also \cite[Theorem 8]{EG} and \cite[Theorems 4.3--4.4]{MM}.
-Consider the finite set of retractions together with simple paths
-\(\gamma_e\) from \(Ru\) to \(Rv\) for every \(e=uv\), empty for
-equal images. Set \(M_j=\sum_{e:\,j\in\gamma_e}c_e\).
-By \eqref{ret} with shortest paths, for each positive \(l\) some
-choice satisfies \(\sum_j l_j M_j\le A\sum_j l_j c_j\).
-This holds for nonnegative \(l\) by finiteness and passage to the
-limit. Thus the convex hull of load vectors meets
-\(\{w:w_j\le A c_j\}\). Otherwise strict separation gives a
-contradictory nonnegative \(l\), since this set is unbounded below
-in every coordinate. Take the distribution from a convex combination
-in the intersection. Then \(Ta(v)=\mathbb E[a(Rv)]\) has all the
-claimed algebraic properties and, for \(f|_S=a\),
+On each nonempty band use $q=\min(1,d_l/t)$ and give all vertices
+outside it a common label at distance one from the band. Partition
+the full graph and keep the parts inside the band. They have
+$d_l$-diameter less than $t$, and the cost of crossing edges
+internal to the band is at most
 \[
- \TV(Ta)\le\sum_{j=uv}\mathbb E[M_j]|f(u)-f(v)|\le A\TV(f).
- \qedhere
+ K\left(t^{-1}\sum_{e\in\E(B_t)}c_e l_e+c(\partial B_t)\right).
 \]
+Map each part to a terminal nearest one representative. Fix terminals.
+Then $d_l(v,Rv)\le3b(v)$, and images of two vertices in a common
+band are at distance at most $6t+l_e$ when joined by $e$.
+Thus the within-band cost is at most
+$(6K+1)L+6K\sum_t t c(\partial B_t)$.
+The last sum before its factor is at most
+$\sum_{e=uv\in J}c_e(b(u)+b(v))$ by charging the endpoints.
+On $J$ the image distance is at most $3(b(u)+b(v))+l_e$.
+Together these estimates give \eqref{ret}.
+
+\step{A distribution that works for all cuts}
+For each subset $U$ of the finite vertex set let
+$C_U(R)=\TV(\mathbf1_U\circ R)$. For any weights $\lambda_U\ge0$
+take $l_e=\sum_U\lambda_U|d\mathbf1_U|_e$.
+Estimate \eqref{ret} extends to zero lengths by adding $\epsilon$
+and passing to a constant subsequence of retractions. Each indicator
+difference across the images of an edge is bounded by the sum of
+its differences along any joining path. Hence some $R$ satisfies
+\[
+ \sum_U\lambda_U C_U(R)
+ \le\sum_{e=uv} c_e d_l(Ru,Rv)
+ \le A\sum_U\lambda_U c(\partial U).
+\]
+Thus the convex hull of the vectors $(C_U(R))_U$ meets the box
+$\{w:w_U\le A c(\partial U)\}$. Otherwise strict separation gives
+contradictory nonnegative weights, since the box is unbounded below
+in every coordinate. Use the resulting distribution of retractions
+and set $Ta(v)=\mathbb E[a(Rv)]$. This is a positive linear
+constant-preserving extension. For every $f|_S=a$, integrating
+the cut bounds over $U=\{f>t\}$ gives
+$\TV(Ta)\le\mathbb E\TV(f\circ R)\le A\TV(f)$ by edgewise coarea.
 \end{proof}
 
-
-\section{The original finite grids}\label{grid}
-\begin{prop}
-Both conclusions of Theorem~\ref{main} hold on the nearest-neighbor
-grid \(\{1,\ldots,N\}^n\) with unit costs and constants depending
-only on \(n\).
-\end{prop}
-\begin{proof}
-Assume \(N\ge2\). Use \(X=[1,N]^n\) with the maximum metric and
-Lebesgue measure. Its balls are boxes with side lengths between
-\(\min(r,N-1)\) and \(2\min(r,N-1)\), up to null sets. This gives
-doubling. For PI, average the upper gradient estimate between two
-independent uniform points of a box along the path changing their
-coordinates one at a time. In each direction the remaining coordinates
-are uniform, so the expected integral is bounded by the side length
-times the box average of the upper gradient. Sum over directions.
-
-The grid is a maximal unit net. Take the whole net as \(H\).
-Its edge costs in Theorem~\ref{main} are comparable to one.
-Route each net edge along a fixed coordinate path in the grid
-of length at most \(nM\), using the edge itself for nearest neighbors.
-Each grid edge occurs in boundedly many routes by counting endpoints
-within distance \(nM\). Give each net edge the sum of the feasible
-grid lengths along its route. Feasibility follows by concatenation,
-and the cost increases by at most a dimensional factor. Restrict a
-net multicut to the grid edges. This proves part 1, so the general
-argument of Section~\ref{completion} gives part 2.
-\end{proof}
-\clearpage\begin{thebibliography}{99}
+\begin{thebibliography}{99}
 \small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \bibitem{ABPPW} N. Albin, M. Brunner, R. Perez, P. Poggi-Corradini
 and N. Wiens, \emph{Modulus on graphs as a generalization of standard
 graph theoretic quantities}, Conform. Geom. Dyn. \textbf{19} (2015),
 298--317. \href{https://doi.org/10.1090/ecgd/287}{doi:10.1090/ecgd/287}.
-\bibitem{AF} R. Andersen and U. Feige,
-\emph{Interchanging distance and capacity in probabilistic mappings}.
-\href{https://arxiv.org/abs/0907.3631}{arXiv:0907.3631} (2009).
 \bibitem{CKR} G. C\u alinescu, H. Karloff and Y. Rabani,
 \emph{Approximation algorithms for the 0-extension problem}.
 \href{https://doi.org/10.1137/S0097539701395978}{SIAM J. Comput.
 \textbf{34} (2005), no.~2, 358--372}.
-\bibitem{EG} M. Englert, A. Gupta, R. Krauthgamer, H. R\"acke,
-I. Talgam-Cohen and K. Talwar,
-\emph{Vertex sparsifiers: new results from old techniques}.
-\href{https://doi.org/10.1137/130908440}{SIAM J. Comput.
-\textbf{43} (2014), no.~4, 1239--1262}.
 \bibitem{GVY} N. Garg, V. V. Vazirani and M. Yannakakis,
 \emph{Approximate max-flow min-(multi)cut theorems and their applications}.
 \href{https://doi.org/10.1137/S0097539793243016}{SIAM J. Comput.
@@ -714,16 +480,7 @@ Czech Academy of Sciences, Prague, 2003, 133--147.
 \emph{Extending Lipschitz functions via random metric partitions}.
 \href{https://doi.org/10.1007/s00222-004-0400-5}{Invent. Math.
 \textbf{160} (2005), no.~1, 59--95}.
-\bibitem{MM} K. Makarychev and Y. Makarychev,
-\emph{Metric extension operators, vertex sparsifiers and Lipschitz
-extendability}. Proc. 51st IEEE Symposium on Foundations of Computer
-Science (FOCS 2010), 255--264. Numbering follows
-\href{https://arxiv.org/abs/1006.4607}{arXiv:1006.4607}.
-\bibitem{MZ} N. G. Meyers and W. P. Ziemer,
-\emph{Integral inequalities of Poincar\'e and Wirtinger type for \(BV\) functions}.
-Amer. J. Math. \textbf{99} (1977), no.~6, 1345--1360.
-\bibitem{Linear} T. Rajala (project editor), \emph{Linear Sobolev extensions
-from domains in PI spaces and closed sets in Euclidean spaces}, Note 01, v0.3,
+\bibitem{Linear} T. Rajala (project editor), \emph{Linear Sobolev \(W^{1,1}\)-extension from closed BV-extension sets in PI spaces}, Note 01, v0.5 verification draft,
 \href{https://tmrajala.github.io/ai-mathematics/linear-extension.html}{project page}.
 \end{thebibliography}
 \end{document}

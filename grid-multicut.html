@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multicuts and linear extension of terminal data on nets in PI spaces · Tapio Rajala</title>
-<meta name="description" content="Components checked separately. On a net in a PI space, how much does it cost to separate several pairs of vertices at once? Can one linear operator extend all assignments of terminal values?">
+<meta name="description" content="Verification pending. On a net in a PI space, how much does it cost to separate several pairs of vertices at once? Can one linear operator extend all assignments of terminal values?">
 <link rel="canonical" href="https://tmrajala.github.io/ai-mathematics/grid-multicut.html">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
@@ -11,10 +11,10 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Multicuts and linear extension of terminal data on nets in PI spaces",
-  "description": "Components checked separately. On a net in a PI space, how much does it cost to separate several pairs of vertices at once? Can one linear operator extend all assignments of terminal values?",
+  "description": "Verification pending. On a net in a PI space, how much does it cost to separate several pairs of vertices at once? Can one linear operator extend all assignments of terminal values?",
   "dateCreated": "2026-12-22",
-  "dateModified": "2026-12-23",
-  "version": "0.3",
+  "dateModified": "2026-12-27",
+  "version": "0.4",
   "url": "https://tmrajala.github.io/ai-mathematics/grid-multicut.html",
   "editor": {
     "@type": "Person",
@@ -22,7 +22,7 @@
   },
   "keywords": [
     "PI spaces",
-    "Finite grids",
+    "Nets",
     "Multicuts",
     "Total variation",
     "Graph modulus"
@@ -50,29 +50,29 @@
 <main>
 <article class="paper">
 <a href="index.html#notes">← All notes</a>
-<div class="kicker">Note 03 &nbsp; / &nbsp; v0.3 &nbsp; / &nbsp; 23 Dec 2026</div>
-<h1>Multicuts and linear extension of terminal data on nets in PI spaces</h1><span class="status">Components checked separately</span>
+<div class="kicker">Note 03 &nbsp; / &nbsp; v0.4 &nbsp; / &nbsp; 27 Dec 2026</div>
+<h1>Multicuts and linear extension of terminal data on nets in PI spaces</h1><span class="status">Verification pending</span>
 <p>On a net in a PI space, how much does it cost to separate several pairs of vertices at once? Can one linear operator extend all assignments of terminal values?</p>
-<div class="buttons"><a class="main" href="grid-multicut.pdf">Read PDF · 10 pages</a><a href="grid-multicut.tex" download>Download LaTeX</a><a href="https://github.com/tmrajala/ai-mathematics/issues/new?title=Note+03+%28v0.3%29+%E2%80%94+&amp;body=Multicuts+and+linear+extension+of+terminal+data+on+nets+in+PI+spaces%0A%0APage%2C+lemma+or+equation%3A+%0A%0AComment+or+question%3A+%0A%0ASuggested+reference+%28optional%29%3A+">Comments and feedback ↗</a></div>
+<div class="buttons"><a class="main" href="grid-multicut.pdf">Read PDF · 7 pages</a><a href="grid-multicut.tex" download>Download LaTeX</a><a href="https://github.com/tmrajala/ai-mathematics/issues/new?title=Note+03+%28v0.4%29+%E2%80%94+&amp;body=Multicuts+and+linear+extension+of+terminal+data+on+nets+in+PI+spaces%0A%0APage%2C+lemma+or+equation%3A+%0A%0AComment+or+question%3A+%0A%0ASuggested+reference+%28optional%29%3A+">Comments and feedback ↗</a></div>
 <h2>How this fits into the project</h2>
 <p>Theorem 1.1 compares the minimum weighted multicut cost with the 1-modulus of the paths joining the prescribed pairs. The bound is independent of the mesh, the finite region and the number of demands.</p>
-<p>The second part of the theorem gives one positive linear operator for extending all terminal data with controlled total variation. <a href="linear-extension.html">Note 01</a> uses it in Proposition 2.1. Section 7 recovers the finite-grid result from v0.2.</p>
+<p>The second part gives one positive linear operator for all terminal data with controlled total variation. The proof estimates oscillation on graph balls with exponential weights. It then uses a common distribution of retractions for all cuts.</p>
+<p>The partition argument shares ideas with <a href="linear-extension.html">Note 01</a> and <a href="euclidean-domains.html">Note 04</a>. Both Sobolev notes now prove their own partition estimates.</p>
 <h2 id="euclidean">Euclidean grids · Note 03, v0.2</h2>
-<p><a href="euclidean-domains.html">Note 04</a> uses only <a href="grid-multicut-v0.2.pdf#page=7">Proposition 5.1 of Note 03, v0.2</a>. Its proof applies to full dyadic grids. The Euclidean argument received an initial human check in a longer draft. The condensed presentation has not been checked separately.</p>
+<p>This archived version treats finite Euclidean grids. Tapio Rajala checked the Euclidean argument in a longer draft. The condensed version has not been checked separately.</p>
 <div class="buttons"><a href="grid-multicut-v0.2.pdf">Read v0.2 PDF</a><a href="grid-multicut-v0.2.tex">Download v0.2 LaTeX</a></div>
 <h2>Guide to the proof</h2>
 <ol>
-<li><a href="grid-multicut.pdf#page=1">Graph modulus and multicuts · p. 1</a><br>Compare fractional lengths with the cost of separating all prescribed pairs.</li>
-<li><a href="grid-multicut.pdf#page=2">Theorem 1.1 · p. 2</a><br>Read both conclusions and the precise assumptions on the net.</li>
-<li><a href="grid-multicut.pdf#page=3">Nested John cubes · p. 3</a><br>Group small cells into larger cells while preserving paths to the centers.</li>
-<li><a href="grid-multicut.pdf#page=5">Internal distances on a net · p. 5</a><br>Estimate path lengths using only edges inside the cell.</li>
-<li><a href="grid-multicut.pdf#page=6">Concentration in a cell · p. 6</a><br>Control the distribution of mass using a pseudometric.</li>
-<li><a href="grid-multicut.pdf#page=7">Rounding with ordinary balls · p. 7</a><br>Use balls to select the edges of a multicut.</li>
-<li><a href="grid-multicut.pdf#page=8">Linear completion · p. 8</a><br>Pass from retractions to one operator for every assignment of terminal data.</li>
-<li><a href="grid-multicut.pdf#page=9">The original finite grids · p. 9</a><br>Recover the Euclidean grid result from the net theorem.</li>
+<li><a href="grid-multicut.pdf#page=1">Graph modulus and multicuts · p. 1</a><br>Compare feasible edge lengths with the cost of separating all prescribed pairs.</li>
+<li><a href="grid-multicut.pdf#page=2">Theorem 1.1 · p. 2</a><br>Check the assumptions on the net and the two conclusions.</li>
+<li><a href="grid-multicut.pdf#page=3">Lemma 2.1 · p. 3</a><br>Select one reference vertex for a family of functions with common edge bounds.</li>
+<li><a href="grid-multicut.pdf#page=4">Lemma 3.1 · p. 4</a><br>Split the net into blocks and select balls at dyadic scales.</li>
+<li><a href="grid-multicut.pdf#page=5">One scalar test · p. 5</a><br>Localize the cost of a cut using a truncated distance function.</li>
+<li><a href="grid-multicut.pdf#page=6">Choosing the threshold · p. 6</a><br>Control repeated costs and finish the multicut argument.</li>
+<li><a href="grid-multicut.pdf#page=7">A distribution that works for all cuts · p. 7</a><br>Use convex separation and coarea to obtain one operator for all terminal data.</li>
 </ol>
-<h2>Provenance and status</h2>
-<p>Tapio Rajala directed the investigation and prompted OpenAI ChatGPT 6.3 Astra. The model proposed substantial parts of the proof and drafted the manuscript. Tapio Rajala checked the Euclidean arguments and made an initial check of the John cube construction and the weighted multicut argument in separate drafts. The combined PI-space proof, including the pseudometric in Section 4, the revised induction in Section 5 and the grid argument in Section 7, still needs a separate check. There is no Lean verification.</p>
+<h2>Contributions and verification</h2>
+<p>Tapio Rajala proposed the multicut formulation and checked earlier Euclidean arguments. OpenAI ChatGPT 6.3 Astra developed the proofs and drafted the text. This version awaits human verification. The proofs have not been verified in Lean.</p>
 <p><a href="https://github.com/tmrajala/ai-mathematics/commits/main/grid-multicut.tex">Revision history</a> · <a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback</a></p>
 <h2>Related notes</h2>
 <p><a href="linear-extension.html">Note 01 · Linear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</a></p>

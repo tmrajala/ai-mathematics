@@ -14,7 +14,7 @@
   "description": "v0.3 initially checked · revisions pending. Does the BV-extension property of a closed set in a complete doubling PI space imply the W¹,¹-extension property?",
   "dateCreated": "2026-12-19",
   "dateModified": "2026-12-24",
-  "version": "0.3.1",
+  "version": "0.4",
   "url": "https://tmrajala.github.io/ai-mathematics/nonlinear-extension.html",
   "editor": {
     "@type": "Person",
@@ -22,9 +22,9 @@
   },
   "keywords": [
     "PI spaces",
-    "Closed sets",
-    "BV functions",
-    "Sobolev extension"
+    "BV extension",
+    "Cheeger differentiability",
+    "Lipschitz approximation"
   ],
   "encoding": [
     {
@@ -49,29 +49,30 @@
 <main>
 <article class="paper">
 <a href="index.html#notes">← All notes</a>
-<div class="kicker">Note 02 &nbsp; / &nbsp; v0.3.1 &nbsp; / &nbsp; 24 Dec 2026</div>
+<div class="kicker">Note 02 &nbsp; / &nbsp; v0.4 &nbsp; / &nbsp; 24 Dec 2026</div>
 <h1>Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</h1><span class="status">v0.3 initially checked · revisions pending</span>
 <p>Does the BV-extension property of a closed set in a complete doubling PI space imply the W¹,¹-extension property?</p>
-<div class="buttons"><a class="main" href="nonlinear-extension.pdf">Read PDF · 10 pages</a><a href="nonlinear-extension.tex" download>Download LaTeX</a><a href="https://github.com/tmrajala/ai-mathematics/issues/new?title=Note+02+%28v0.3.1%29+%E2%80%94+&amp;body=Nonlinear+Sobolev+W%C2%B9%2C%C2%B9-extension+from+closed+BV-extension+sets+in+PI+spaces%0A%0APage%2C+lemma+or+equation%3A+%0A%0AComment+or+question%3A+%0A%0ASuggested+reference+%28optional%29%3A+">Comments and feedback ↗</a></div>
+<div class="buttons"><a class="main" href="nonlinear-extension.pdf">Read PDF · 10 pages</a><a href="nonlinear-extension.tex" download>Download LaTeX</a><a href="https://github.com/tmrajala/ai-mathematics/issues/new?title=Note+02+%28v0.4%29+%E2%80%94+&amp;body=Nonlinear+Sobolev+W%C2%B9%2C%C2%B9-extension+from+closed+BV-extension+sets+in+PI+spaces%0A%0APage%2C+lemma+or+equation%3A+%0A%0AComment+or+question%3A+%0A%0ASuggested+reference+%28optional%29%3A+">Comments and feedback ↗</a></div>
 <h2>Proposed result and comments</h2>
 <p>Let X be a complete metric measure space with a doubling measure μ of full support (supp μ = X) and a weak (1,1)-Poincaré inequality. Equip a closed subset E with the restricted measure. Suppose each f ∈ BV(E) has an extension F ∈ BV(X) with ‖F‖<sub>BV(X)</sub> ≤ M ‖f‖<sub>BV(E)</sub> for a fixed M ≥ 1. The proposed conclusion is that each u ∈ W¹,¹(E) has an extension U ∈ W¹,¹(X) satisfying</p>
 <div class="formula">‖U‖<sub>W¹,¹(X)</sub> ≤ C M<sup>Q+1</sup> ‖u‖<sub>BV(E)</sub> ≤ C M<sup>Q+1</sup> ‖u‖<sub>W¹,¹(E)</sub>.</div>
 <p>Here Q = log₂ C<sub>D</sub> for a doubling constant C<sub>D</sub> &gt; 2, and C depends only on the doubling and Poincaré data. In ℝ<sup>n</sup> with Lebesgue measure and n ≥ 2, we can take Q = n.</p>
 <p>This note addresses <a href="https://arxiv.org/abs/2503.15716">Question 1.3 in the preprint by Caputo, Koivu, Lučić and Rajala</a>. The paper appeared in <a href="https://doi.org/10.1016/j.jfa.2025.111319"><em>J. Funct. Anal.</em> 290 (2026), no. 7, 111319</a>. The authors proved the implication for compact planar sets with finitely many complementary components. In the proposed generalization, the extension may depend nonlinearly on the input.</p>
 <p>I find the current proof strategy conceptually satisfying. By Proposition 3.2 and Remark 3.3 of the cited paper, we may first replace E by the closure of its density-one points. For a Lipschitz function with bounded support, we use a McShane extension near this representative and a Lipschitz approximation of a BV extension farther away. We join the two in a thin transition region.</p>
-<p>To treat a general W¹,¹(E) function, we use the <a href="https://doi.org/10.2140/apde.2024.17.455">density theorem of Eriksson-Bique and Soultanis</a> to approximate it in the Sobolev norm, hence also in the BV(E) norm, by Lipschitz functions with bounded support. Since the extension need not be linear, we choose the approximations so that the successive differences have summable BV(E) norms. We then extend those differences individually and sum the extensions.</p>
+<p>For general Sobolev data, Lemma 2.4 combines scalar slope approximation with Cheeger’s differentiability theorem on the ambient space. We choose Lipschitz approximants with summable errors in BV(E), extend successive differences separately and sum the extensions.</p>
 <p>Can a single bounded linear operator produce the extensions? <a href="linear-extension.html">Note 01</a> proposes an argument for this stronger conclusion.</p>
 <h2>Guide to the proof</h2>
 <ol>
+<li><a href="nonlinear-extension.pdf#page=1">Theorem 1.1 · p. 1</a><br>See how the extension bound depends on the BV-extension constant.</li>
 <li><a href="nonlinear-extension.pdf#page=2">Choice of closed representative · p. 2</a><br>Compare the ambient relaxations for the two representatives.</li>
-<li><a href="nonlinear-extension.pdf#page=4">Lemma 2.2 · p. 4</a><br>Use doubling to compare pointwise slopes at a density-one point.</li>
+<li><a href="nonlinear-extension.pdf#page=4">Lemma 2.2 · p. 4</a><br>Compare pointwise slopes at a density-one point.</li>
 <li><a href="nonlinear-extension.pdf#page=5">Lemmas 2.3 and 2.4 · p. 5</a><br>Control the slope on the agreement set and obtain approximation in the Sobolev norm.</li>
 <li><a href="nonlinear-extension.pdf#page=6">Lemma 3.1 · p. 6</a><br>Derive the lower density estimate using a radial cutoff.</li>
-<li><a href="nonlinear-extension.pdf#page=7">Proposition 3.3 · p. 7</a><br>Glue the Lipschitz and BV approximations near the closed set.</li>
+<li><a href="nonlinear-extension.pdf#page=8">Proposition 3.3 · p. 8</a><br>Join the Lipschitz and BV approximations near the closed set.</li>
 <li><a href="nonlinear-extension.pdf#page=9">Proof of Theorem 1.1 · p. 9</a><br>Extend successive differences and sum the resulting series.</li>
 </ol>
-<h2>Provenance and status</h2>
-<p>Tapio Rajala directed the investigation. OpenAI ChatGPT 6.3 Astra proposed substantial parts of the arguments and drafted the manuscript. Tapio Rajala initially checked all arguments in v0.3, including the quantitative estimate. Anthropic Claude and Google Gemini were used to audit v0.3. The revisions to the closed representative argument and Lemmas 2.2 and 2.3 await human review. The proofs have not been verified in Lean.</p>
+<h2>Contributions and verification</h2>
+<p>Tapio Rajala initially checked v0.3, including the quantitative estimate. Anthropic Claude and Google Gemini were used to audit v0.3. The revisions to the closed representative argument and Lemmas 2.2–2.4 await human review. OpenAI ChatGPT 6.3 Astra developed the proofs and drafted the text. The proofs have not been verified in Lean.</p>
 <p><a href="https://github.com/tmrajala/ai-mathematics/commits/main/nonlinear-extension.tex">Revision history</a> · <a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback</a></p>
 <h2>Related notes</h2>
 <p><a href="linear-extension.html">Note 01 · Linear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</a></p>

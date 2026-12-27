@@ -6,7 +6,7 @@
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Nonlinear Sobolev W\textonesuperior,\textonesuperior-extension from closed BV-extension sets in PI spaces}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}\(W^{1,1}\)-extension from closed \(BV\)-extension sets}
-\fancyhead[R]{\small Research note v0.3.1\quad\thepage}
+\fancyhead[R]{\small Research note v0.4\quad\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{lem}[thm]{Lemma}
@@ -32,7 +32,7 @@
 \definecolor{verifiedblue}{HTML}{1756A9}
 \begin{document}
 \thispagestyle{empty}
-\noindent{\small\sffamily\color{ink} RESEARCH NOTE v0.3.1 \quad / \quad 24 DECEMBER 2026}
+\noindent{\small\sffamily\color{ink} RESEARCH NOTE v0.4 \quad / \quad 24 DECEMBER 2026}
 \par\bigskip
 {\noindent\huge\bfseries Nonlinear Sobolev \(W^{1,1}\)-extension\\[3pt] from closed \(BV\)-extension sets\\[3pt] in PI spaces\par}
 \bigskip
@@ -97,7 +97,7 @@ depend nonlinearly on the datum.
 Tapio Rajala directed the investigation and initially checked all arguments in v0.3,
 including the quantitative estimate. OpenAI ChatGPT 6.3 Astra proposed substantial
 parts of the arguments and drafted the text. Anthropic Claude and Google Gemini
-were used to audit v0.3. The revisions await human review.
+were used to audit v0.3. The revisions, including the new proof of Lemma~\ref{approx}, await human review.
 The proofs have not been verified in Lean.\par
 \smallskip\noindent
 \url{https://tmrajala.github.io/ai-mathematics/nonlinear-extension.html}\par}
@@ -161,12 +161,11 @@ provides the norm bound. The proof estimates the cost of joining
 of \(E\). The global Lipschitz
 constant of \(F\) will disappear from the final estimate.
 
-For general Sobolev data we use the norm-density theorem of
-Eriksson-Bique and Soultanis \cite{EBS}. The key hypothesis here is
-finite Hausdorff dimension, which \(E\) inherits from \(X\).
-The equivalence theorem of Ambrosio, Ikonen, Lu\v ci\'c and
-Pasqualetto \cite{AILP} connects their Newtonian formulation with
-our test plans. We choose Lipschitz approximants with summable
+For general Sobolev data we use the scalar slope approximation
+of Ambrosio, Ikonen, Lu\v ci\'c and Pasqualetto \cite{AILP}.
+Cheeger's differentiability theorem on \(X\) lets us take convex
+combinations that converge in the Sobolev norm on \(E\).
+We choose Lipschitz approximants with summable
 errors in \(BV(E)\), extend successive differences separately
 and sum the resulting series.
 
@@ -376,18 +375,61 @@ For every \(u\in\W(E)\) there exist \(v_j\in\bs(E)\) such that
 \]
 \end{lem}
 \begin{proof}
-Since \(X\) is doubling, \(\dim_{\rm H}E\le\dim_{\rm H}X<\infty\)
-(see \cite[p.~2]{Korte}).
-By Eriksson-Bique and Soultanis \cite[Theorems 1.5 and 1.9]{EBS},
-finite Hausdorff dimension gives a \(1\)-weak differentiable
-structure on \(E\), and hence Lipschitz functions with bounded
-support are norm-dense in \(N^{1,1}(E)\). Here the theorem applies
-to the restricted metric measure space itself. No doubling or
-Poincar\'e assumption on \(m\) is needed.
+We use the convexification idea of Eriksson-Bique and Soultanis
+\cite[Theorem 1.9]{EBS}, working with ambient Lipschitz functions.
+Take \(h_j\in\bs(E)\) as in the proof of Lemma~\ref{scalar}, so
+\(h_j\to u\) and \(\lipa^E h_j\to g_u\) in \(L^1(m)\).
+Pass to a subsequence with
+\(H=g_u+\sum_j|\lipa^E h_j-g_u|\in L^1(m)\).
+Choose Lipschitz extensions \(F_j\) to \(X\) by \cite{Mc}.
+By the density theorem and Lemma~\ref{pointwise}, simultaneously
+for all \(j\) at \(m\)-almost every \(x\),
+\begin{equation}\label{majorslope}
+ \lip^X F_j(x)=\lip^E h_j(x)\le\lipa^E h_j(x)\le H(x).
+\end{equation}
 
-By Lemma~\ref{scalar} we can therefore choose \(v_j\in\bs(E)\)
-with \(\|v_j-u\|_{\W(E)}\to0\). The same lemma applied to
-\(v_j-u\) gives the displayed inequality.
+\step{Ambient coordinates}
+By H\"older's inequality \(X\) supports a weak \((1,2)\)-Poincaré
+inequality. Apply Cheeger's theorem \cite[Theorem 4.38]{Cheeger}
+on \(X\). On each of the countably many charts with Lipschitz
+coordinates \(\varphi:X\to\R^d\), \(d\le N\), we have measurable
+coefficient vectors \(b_{F_j}(x)\) satisfying
+\[
+ \lip^X\big(F_j-b_{F_j}(x)\cdot\varphi\big)(x)=0 .
+\]
+The coefficient is held fixed when taking the slope.
+By uniqueness for the zero function, \(p_x(a)=\lip^X(a\cdot\varphi)(x)\)
+is a norm a.e. Its minimum on the unit sphere is measurable by
+taking a countable dense subset. Split the chart according to the
+first integer \(k\ge1\) for which this minimum is at least \(1/k\).
+Replacing \(\varphi\) by \(k\varphi\) and dividing the coefficients
+by \(k\), we obtain \(p_x(a)\ge |a|\).
+Make the charts disjoint and pad coefficients by zeros to dimension
+\(N\). On a common full-measure set the slope triangle inequality gives
+\[
+ \lip^X F(x)=p_x(b_F(x))
+\]
+for every finite linear combination \(F\) of the \(F_j\), using
+the same combination of their coefficients in the active chart.
+
+\step{One sequence of convex combinations}
+By \eqref{majorslope}, \(|b_{F_j}|\le H\) on \(E\) almost everywhere.
+Thus a subsequence converges weakly in \(L^1(m;\R^N)\) by the
+Dunford--Pettis theorem (the common majorant also controls the
+tails outside large balls). By Mazur's lemma form convex combinations
+\(V_k\) of the corresponding tails of \(F_j\) such that \(b_{V_k}\)
+converges strongly in \(L^1(m;\R^N)\), hence a.e. after extraction.
+Then \(v_k=V_k|_E\in\bs(E)\) and \(v_k\to u\) in \(L^1(m)\).
+For \(m\)-a.e. \(x\), continuity of the fixed norm \(p_x\) gives
+\[
+ \lip^E(v_k-v_l)(x)\le p_x(b_{V_k}(x)-b_{V_l}(x))\longrightarrow0
+ \qquad(k,l\to\infty).
+\]
+The right side is bounded by \(2H(x)\) by \eqref{majorslope}
+and convexity. Dominated convergence and the upper gradient
+property of the pointwise slope show that \(v_k\) is Cauchy in
+\(\W(E)\). Completeness identifies its limit with \(u\).
+Lemma~\ref{scalar} gives the \(BV\) inequality.
 \end{proof}
 
 \section{Extending Lipschitz and Sobolev functions}\label{lips}
@@ -707,9 +749,9 @@ Numbering follows \href{https://arxiv.org/abs/1301.6897}{arXiv:1301.6897}.
 \((1,1)\)-Poincar\'e inequality}.
 Preprint, 7 September 2026,
 \href{https://arxiv.org/abs/2609.07790}{arXiv:2609.07790}.
-\bibitem{Korte} R. Korte,
-\href{https://math.tkk.fi/reports/a540.pdf}{\emph{Geometric properties of metric measure spaces and Sobolev-type inequalities}}.
-Helsinki University of Technology, Institute of Mathematics,
-Research Reports A540, Espoo, 2008.
+\bibitem{Cheeger} J. Cheeger, \emph{Differentiability of Lipschitz
+functions on metric measure spaces}.
+\href{https://doi.org/10.1007/s000390050094}{Geom. Funct. Anal.
+\textbf{9} (1999), no.~3, 428--517}.
 \end{thebibliography}
 \end{document}
