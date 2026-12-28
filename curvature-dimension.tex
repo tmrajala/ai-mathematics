@@ -1,0 +1,2201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{185461}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Equivalence and tensorization of curvature--dimension conditions}
+\fancyhead[R]{\small Note 05 / v0.1\quad\thepage}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\E}{\operatorname{Ent}_{\m}}
+\newcommand{\U}{U_N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cds}{\mathrm{CD}^*}
+\newcommand{\cde}{\mathrm{CD}^e}
+\newcommand{\G}{\mathcal G}
+\newcommand{\V}{\mathcal V}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\p}{\boldsymbol\pi}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks
+\newcommand{\C}{\mathcal C}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sig}{\sigma}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{empty}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Equivalence and tensorization of curvature--dimension conditions}}
+\noindent{\small\sffamily\color{ink}NOTE 05 \quad / \quad v0.1 \quad / \quad VERIFICATION DRAFT \quad / \quad 28 DECEMBER 2026}
+\par\bigskip
+{\noindent\huge\bfseries Equivalence and tensorization\\[3pt]of curvature--dimension conditions\par}
+\medskip\noindent{\color{ink}\rule{\linewidth}{0.8pt}}
+
+\begin{abstract}
+We give a candidate proof of the equivalence of the full, reduced and
+entropic curvature--dimension conditions for $1\le N<\infty$ without
+additional nonbranching assumptions. The reduced and entropic conditions give a midpoint
+volume bound. We use it to obtain the entropy and power comparisons
+on a common plan for boundedly supported finite-entropy endpoints. For $N\ge2$,
+a transverse comparison in dimension $N-1$ and a two-time inequality
+allow successive insertions on finite grids. Below two we use
+quadraticity of the Cheeger energy and local-to-global comparison.
+A separate recoupling argument proves entropic tensorization, including
+infinite dimensions under Gaussian integrability. For finite dimensions
+all three conditions tensorize with the sum of the dimensions and the
+smaller curvature bound.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip\noindent\textbf{Contributions and verification.}
+Tapio Rajala proposed the questions, guided the investigation and
+contributed to the presentation. OpenAI ChatGPT 6.3 Astra developed the proof
+arguments and drafted the manuscript. Independent human verification
+is pending.
+\clearpage
+\section{Definitions and main results}\label{definitionssec}
+Let $X$ be nonempty and let $(X,d,\m)$ be complete and separable with a full-support Borel
+measure finite on bounded sets. Write $\mathcal P_2(X)$ for the
+probabilities with finite second moment and $W_2$ for the quadratic
+Wasserstein distance. Put
+\[
+ \E(\rho\m)=\int\rho\log\rho\dd\m,\qquad
+ \U(\mu)=\exp(-\E(\mu)/N),
+\]
+with entropy $+\infty$ for measures having a nonzero singular part.
+Before a growth bound is available, finite entropy means
+$\mu=\rho\m$ with $\int|\rho\log\rho|\dd\m<\infty$.
+We use $\U$ only where the entropy is defined.
+Let $s_k$ solve $s_k''+ks_k=0$, $s_k(0)=0$, $s_k'(0)=1$, and put
+$c_k=s_k'$. For $0<t<1$ write
+$\sigma_{K,N}^{(t)}(r)=s_{K/N}(tr)/s_{K/N}(r)$, with value $t$ at
+zero and $+\infty$ at and beyond the first positive zero of the
+denominator. Write $S_N(r)=\sigma_{K,N}^{(1/2)}(r)$, so that
+$S_N(r)=1/(2c_{K/N}(r/2))$ below the cutoff.
+
+\paragraph{Conventions.}
+For a finite measure with absolutely continuous part $\rho\m$ put
+$R_M(\mu)=\int\rho^{1-1/M}\dd\m$ for $M>1$ and
+$R_1(\mu)=\m(\{\rho>0\})$. For $M>1$ put
+\[
+ \tau_{K,M}^{(t)}(l)=t^{1/M}
+ (\sigma_{K,M-1}^{(t)}(l))^{1-1/M}.
+\]
+At dimension one use the pointwise limit from $M>1$,
+\[
+ \tau_{K,1}^{(t)}(l)=
+ \begin{cases}
+ t &\text{if } K\le0\text{ or }l=0,\\
+ +\infty &\text{if } K>0\text{ and }l>0 .
+ \end{cases}
+\]
+The reduced condition $\cds(K,N)$ requires, for each pair of
+boundedly supported absolutely continuous probabilities
+$\rho_i\m$, an optimal coupling $\pi$ and a joining $W_2$-geodesic
+of absolutely continuous probabilities such that, for every
+$0<t<1$ and every finite $M\ge N$,
+\begin{equation}\label{definitions}
+ R_M(\mu_t)\ge\int\left[
+ b_{K,M}^{(1-t)}(d(x,y))\rho_0(x)^{-1/M}
+ +b_{K,M}^{(t)}(d(x,y))\rho_1(y)^{-1/M}
+ \right]\dd\pi(x,y)
+\end{equation}
+with $b=\sigma$. We use the full condition $\mathrm{CD}(K,N)$
+in the same formulation with $b=\tau$.
+We allow the coupling on the right to differ from the coupling
+inducing the geodesic. Our conclusions also give a single inducing
+plan. The entropic condition $\cde(K,N)$ is the existence statement
+in \eqref{goal} below for all pairs of finite-entropy probabilities
+in $\mathcal P_2(X)$. We require finite entropy along the joining
+geodesic. The growth estimates in Section~2 ensure that entropy
+is well defined under these hypotheses.
+
+\begin{theorem}[Equivalence]\label{equiv}
+Under the standing assumptions, for $K\in\R$ and $1\le N<\infty$,
+\[
+ \mathrm{CD}(K,N)\quad\Longleftrightarrow\quad
+ \cds(K,N)\quad\Longleftrightarrow\quad\cde(K,N).
+\]
+At $N=1$ the convention above applies, including at zero distance.
+\end{theorem}
+
+\paragraph{Products.}
+If each factor satisfies any of the three conditions in finite
+dimension, the product with the Euclidean product metric and product
+measure satisfies all three with the smaller curvature bound and the
+sum of the dimensions (Theorem~\ref{tensor} and Corollary~\ref{ordinary}).
+The proofs here do not use the companion \emph{Comparison on subintervals}.
+
+\paragraph{Coefficient comparisons.}
+Put $b_r(z)=s_z(r)/s_z(1)$ for $0\le r\le1$, $z<\pi^2$.
+Thus $\sigma_{K,N}^{(r)}(l)=b_r(Kl^2/N)$ below the cutoff.
+For $0<r<1$, the Euler product gives
+\[
+ \log(b_r(z)/r)=\sum_{k\ge1}\log\frac{k^2\pi^2-r^2z}{k^2\pi^2-z}.
+\]
+Each summand has positive increasing derivative
+$(1-r^2)k^2\pi^2/((k^2\pi^2-r^2z)(k^2\pi^2-z))$.
+Hence $F(u)=\log(b_r(Ku)/r)$ is convex with $F(0)=0$ for all $K$.
+For $l$ below the cutoff for $\tau_{K,N}$ and $M\ge N>1$,
+use convexity first at $l^2/M$ relative to $l^2/(M-1)$,
+then at $l^2/(M-1)$ relative to $l^2/(N-1)$. This gives
+\begin{equation}\label{coeffs}
+ \sigma_{K,M}^{(r)}(l)\le \tau_{K,M}^{(r)}(l)
+ \le r^{1-N/M}\big(\tau_{K,N}^{(r)}(l)\big)^{N/M}.
+\end{equation}
+The first inequality holds on its own for all $l$ by the infinite
+value convention. At $M=1$ it follows by taking $M\downarrow1$
+in that inequality, using the limit in Section~\ref{lowsec}
+(and the infinite full coefficient at positive distances for $K>0$).
+Thus the full condition implies the reduced
+condition, as in \cite[Proposition 2.5]{BS}.
+
+\paragraph{Proof structure.}
+Theorems~\ref{main} and~\ref{reverse} link the reduced and entropic
+conditions. For the full comparison Theorem~\ref{alltimes} uses
+allocation in dimension $N-1\ge1$. Below two, Theorem~\ref{low}
+uses only Section~2 and published results.
+
+\begin{theorem}\label{main}
+Let $K\in\R$ and $1\le N<\infty$. If $X$ satisfies $\cds(K,N)$,
+then for every pair $\mu_0,\mu_1\in\mathcal P_2(X)$ of finite entropy
+there exists a constant-speed $W_2$-geodesic between them satisfying,
+with $D=W_2(\mu_0,\mu_1)$,
+\begin{equation}\label{goal}
+ \U(\mu_t)\ge
+ \sigma_{K,N}^{(1-t)}(D)\U(\mu_0)+
+ \sigma_{K,N}^{(t)}(D)\U(\mu_1)
+ \qquad(0<t<1).
+\end{equation}
+Thus $X$ satisfies $\cde(K,N)$.
+\end{theorem}
+
+Erbar, Kuwada and Sturm \cite{EKS} proved the reduced and entropic
+conditions equivalent under essential nonbranching. To handle overlap
+we select both comparisons on speed intervals and recombine by
+convexity in squared distance. For disintegration, optimal potentials
+and dynamical representation see \cite{V}.
+
+\paragraph{Entropy estimates.}
+Whenever $Z=\int e^{-\alpha r^2}\dd\m<\infty$ for $r=d(o,\cdot)$
+and $\alpha>0$, set $\widehat\m=Z^{-1}e^{-\alpha r^2}\m$. On $\mathcal P_2(X)$,
+\[
+ \E(\mu)=\operatorname{Ent}_{\widehat\m}(\mu)-\alpha\int r^2\dd\mu-\log Z .
+\]
+Thus $\E$ is lower semicontinuous in $W_2$ and bounded below on
+second-moment bounded families. If finite-entropy laws $\mu_j\to\mu$ in $W_2$ with
+$\E(\mu_j)\to\E(\mu)<\infty$, the densities converge in $L^1$.
+Indeed the averages $\eta_j=(\mu_j+\mu)/2$ converge in $W_2$ to
+$\mu$, so the gap
+$(\E(\mu_j)+\E(\mu))/2-\E(\eta_j)$ tends to zero by convexity
+and lower semicontinuity. It equals the mean of the two relative
+entropies against $\eta_j$, so Pinsker gives the claim.
+
+\section{A common midpoint bound}
+Assume either $\cds(K,N)$ or $\cde(K,N)$, $1\le N<\infty$.
+Consider boundedly supported probability laws with densities
+bounded by $1/u,1/v$ respectively, $u,v>0$. If all optimal
+couplings have distances in a closed interval $I$, there is
+a Wasserstein midpoint such that every Borel carrier $Z$ of it satisfies
+\begin{equation}\label{input}
+ \m(Z)^{1/N}\ge (\inf_I S_N)(u^{1/N}+v^{1/N}).
+\end{equation}
+Indeed, for the reduced condition \cite{BS} use $R_N$ at the midpoint.
+Its upper bound is $\m(Z)^{1/N}$ by H\"older (directly for $N=1$),
+and each inverse density power on the right is bounded below
+by the corresponding cap to power $-1/N$. For the entropic condition
+use $\U$ instead, Jensen on $Z$, and $W_2\in I$. The density caps
+give finite entropy and the same lower bounds for the endpoint $\U$'s.
+Gluing the two optimal legs of any midpoint produces an optimal
+outer pair and metric midpoints almost surely, by equality in the
+integrated bound $d(x,y)^2\le2d(x,z)^2+2d(z,y)^2$.
+Thus the comparison coupling need not induce the midpoint.
+
+Apply \eqref{input} to normalized
+restrictions to $B_r(x)$ and $B_{r/8}(x)$. All midpoints lie in
+$B_{3r/4}(x)$ by the triangle inequality. Dropping the second
+term gives
+\[
+ \m(B_r(x))\le [2\cosh(r\sqrt{K_-/N})]^N\m(B_{3r/4}(x)),
+ \qquad K_-=\max(0,-K).
+\]
+Here the endpoint distances are at most $2r$. Iteration gives local
+doubling uniformly in the center at bounded scales. In a bounded
+ball, disjoint balls of a fixed smaller radius centered there have
+uniformly positive measure by iterating up to a radius containing
+the original ball. Hence bounded sets are totally bounded and $X$
+is proper. Iterating down to radius one costs $O(\log r)$ constant
+factors in the logarithm and a geometric sum of radii, giving
+$\m(B_r(o))\le C e^{Cr}$ for $r\ge1$ at a fixed $o$.
+Hence the entropy estimates of Section~1 apply with $\alpha=1$.
+Midpoints of point masses follow by approximating them with
+normalized ball restrictions and taking a limit of midpoint triples.
+Completeness then gives geodesicity by dyadic subdivision.
+
+For $K>0$, $\operatorname{diam}X\le\pi\sqrt{N/K}$, since otherwise
+two small normalized balls give an infinite bound in \eqref{input}
+on a bounded region.
+
+\section{One selection principle for entropy and powers}
+We work on compact sets in a proper geodesic space. The selection
+argument itself has no curvature hypothesis.
+Fix compactly supported absolutely continuous probabilities
+$\alpha=\rho_0\m,\ \beta=\rho_1\m$, with supports $P,T$,
+and an optimal coupling $\pi$. Choose continuous optimal potentials
+$\varphi,\chi$ on $P,T$ with $\varphi(x)+\chi(y)\le d(x,y)^2$.
+Take a compact ball $Q$ containing the supports and all metric midpoints and define
+\[
+ \G=\{(x,z,y)\in P\times Q\times T:
+ 2d(x,z)^2+2d(z,y)^2=\varphi(x)+\chi(y)\}.
+\]
+Each triple gives an optimal contact pair and its midpoint.
+For compact $E\subset P,F\subset T$ let $Z(E,F)$ be the middle
+projection of $\G\cap(E\times Q\times F)$.
+
+Let $\V$ be the set of middle marginals of laws on $\G$ with
+outer marginals $\alpha,\beta$. It is compact, convex and nonempty
+by compact selection over $\pi$. Every member is a Wasserstein
+midpoint by the triangle inequality. At fixed $z$ the allowed
+pairs form a rectangle. Indeed the nonnegative contact deficit
+is a sum of separate endpoint functions, so crossing two zero
+pairs gives two more zero pairs.
+
+For $k>0$ put $T_k(\nu)=\int_Q\min(\rho,k)\dd\m$. On probabilities
+on $Q$,
+\begin{equation}\label{tests}
+ T_k(\nu)=\inf_{0\le f\le1,\ f\in C(Q)}
+ \left(\int f\dd\nu+k\int_Q(1-f)\dd\m\right).
+\end{equation}
+Indeed, choose the pointwise minimum off a carrier of the singular
+part, take $f=0$ on that null carrier and approximate in
+$L^1(\nu+\m|_Q)$ by continuous tests. Thus $T_k$ is upper
+semicontinuous. So is $R_M$ for $M>1$, by reverse Fatou and
+\begin{equation}\label{layer}
+ R_M(\nu)=q_M(1-q_M)\int_0^\infty T_k(\nu)k^{q_M-2}\,dk,
+ \qquad q_M=1-1/M,
+\end{equation}
+since $T_k\le\min(1,k\m(Q))$. The formula follows by splitting
+the scalar integral at the density value.
+
+\subsection{Ordered selection for compact relations}
+The following argument will also apply away from the midpoint
+with a weighted reference measure. The symbols in this subsection
+are local.
+
+Use compact metric spaces $X,Z,Y$ and a compact relation
+$\C\subset X\times Z\times Y$ whose fiber at each $z$ is a product.
+Write $Z(E,F)$ for the middle projection after restricting the ends to
+$E,F$. Write $\pi$ for a probability on the outer projection, with
+marginals $\beta_X,\beta_Y$. Let $\V$ consist of the middle laws
+of probabilities on $\C$ with those two individual end marginals.
+Suppose $n$ is a finite Borel measure on $Z$ and $W$ is measurable,
+positive and finite $\pi$-almost everywhere. Fix a positive finite
+Borel version. Assume for compact $E\subset X,F\subset Y$ that
+\begin{equation}
+ \int_{E\times F}W\dd\pi\le n(Z(E,F)).
+ \label{rectord}
+\end{equation}
+In particular $W\pi$ is finite. For either endpoint $e=x$ or $e=y$,
+say that bounded nonnegative Borel weights $c(z),d(e)$ are ordered
+if $c(z)\ge d(e)$ on every triple outside cylinders over an $n$-null
+middle set and a null set for the chosen end marginal. The exceptions
+may depend on the pair of weights.
+
+\begin{lemma}[Simultaneous ordered selection]\label{ordered}
+There exists a single $\nu=f n\in\V$ such that for either endpoint,
+every ordered pair and every $k>0$,
+\begin{equation}
+ \int c(z)\min(f(z),k)\dd n(z)
+ \ \ge\ \int d(e)\min(1,kW(x,y))\dd\pi(x,y).
+ \label{cutord}
+\end{equation}
+More precisely, define a probability on $X\times Y\times[0,\infty)$ by
+\begin{equation}\label{stripinput}
+ d\Lambda(x,y,s)=W(x,y)\ind_{\{s<1/W(x,y)\}}\dd\pi(x,y)\,ds .
+\end{equation}
+There is a probability $\gamma$ on $\C\times[0,\infty)$ with
+$\gamma_Z=\nu$ and joint marginals
+\begin{equation}\label{stripmarg}
+ \gamma_{X,s}=\Lambda_{X,s},\qquad
+ \gamma_{Y,s}=\Lambda_{Y,s},\qquad
+ \gamma_{Z,s}\le n\otimes ds .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textbf{A capacity bound.}
+For any finite measure $\lambda$ on $X\times Y$ with
+$\lambda(E\times F)\le n(Z(E,F))$ on compact rectangles,
+we first construct a measure on $\C$ with the two end marginals
+$a,b$ of $\lambda$ and middle marginal at most $n$.
+On the disjoint unions $X\sqcup Z$ and $Z\sqcup Y$ take
+$a\oplus n$ and $n\oplus b$. Use the closed relation consisting
+of the two adjacent projections of $\C$ and the diagonal from
+$Z$ to $Z$. Write $U(E)$ for the middle neighbors of $E\subset X$
+and $V(H)$ for the last neighbors of $H\subset Z$.
+
+For compact $E,H$, the image of $E\sqcup H$ is
+$(U(E)\cup H)\sqcup V(H)$. For compact $F\subset Y\setminus V(H)$
+we have $Z(E,F)\subset U(E)\setminus H$. Exhausting the complement
+of $V(H)$ from within gives
+\[
+ a(E)-b(V(H))\le\lambda(E\times(Y\setminus V(H)))
+ \le n(U(E)\setminus H).
+\]
+Thus every compact set has image mass at least its mass. Normalize
+by the common total mass, omitting the trivial zero case. The
+closed-relation criterion \cite[Theorem 2.5(ii), preprint]{Les}
+gives a coupling on this relation. Returning to the original mass,
+the two adjacent blocks have the same middle marginal, since each
+uses $n$ less the same diagonal mass. Glue them there. Rectangularity
+puts the resulting measure on $\C$.
+
+\textbf{Adding a common coordinate.}
+For $j=0,1,\ldots$ put $L=[j,j+1]$ and apply the capacity bound
+on $X\times L,Z\times L,Y\times L$ to the compact relation
+\[
+ \{((x,s),(z,s),(y,s)):(x,z,y)\in\C,\ s\in L\}.
+\]
+It is rectangular at $(z,s)$ since the common coordinate is fixed.
+Use $\Lambda|_{\{s\in L\}}$ pushed to $((x,s),(y,s))$ as input and
+$n\otimes ds|_L$ as middle bound. For compact end sets $E,F$
+in these spaces, their sections $E_s,F_s$ are compact. The new
+middle image is compact with section exactly $Z(E_s,F_s)$.
+Thus the input mass on the rectangle is bounded by
+\[
+ \int_L\int_{E_s\times F_s}W\dd\pi\,ds
+ \le\int_L n(Z(E_s,F_s))\,ds
+\]
+by \eqref{rectord}. Identify the three copies of $s$ in the
+resulting measure. Sum these measures over $j$ without normalization.
+Integer boundaries have zero mass by the middle bound.
+Since $\int_0^\infty W\ind_{\{s<1/W\}}\,ds=1$ pointwise, the sum
+is a probability satisfying \eqref{stripmarg}.
+
+\textbf{Reading off the cutoffs.}
+The middle projection $\nu$ belongs to $\V$ and is absolutely
+continuous by the bound on each finite strip. For $k>0$ let
+$\nu_k(B)=\gamma(z\in B,s<k)$. Since $\nu_k\le\nu=f n$ and
+$\nu_k\le k n$, we have
+\[
+ \int c\min(f,k)\dd n
+ \ge\int c\dd\nu_k
+ \ge\int_{\{s<k\}}d(e)\dd\gamma
+ =\int d(e)\min(1,kW)\dd\pi .
+\]
+Each pair's exceptional cylinders are null for the same $\gamma$.
+No choice of measure depends on the weights or the cutoff.
+\end{proof}
+
+For $0<\alpha<1$ integrate \eqref{cutord} against the kernel of
+\eqref{layer} with $q=1-\alpha$. Since
+$\min(1,kW)=W\min(1/W,k)$, the same law satisfies
+\begin{equation}\label{powerord}
+ \int c f^{1-\alpha}\dd n\ge \int d(e)W^\alpha\dd\pi .
+\end{equation}
+This holds simultaneously for all the ordered weights and exponents.
+
+\subsection{The midpoint criterion}
+Return to the midpoint relation $\G$ above.
+\begin{lemma}\label{cuts}
+Suppose $0<w<\infty$ almost everywhere for $\pi$ and for all compact $E,F$,
+\begin{equation}\label{vol}
+ \int_{E\times F}w\dd\pi\le\m(Z(E,F)).
+\end{equation}
+One midpoint $\nu=f\m\in\V$ satisfies
+\[
+ T_k(\nu)\ge\int\min(1,kw)\dd\pi,\qquad
+ R_M(\nu)\ge\int w^{1/M}\dd\pi
+ \quad(k>0,\ M>1).
+\]
+If $\log w\in L^1(\pi)$, the same law satisfies
+$\E(\nu)\le-\int\log w\dd\pi$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{ordered} and \eqref{powerord} with $n=\m|_Q$,
+$c=d=1$, $W=w$. For the last assertion put $h=1/M$, so that
+$\int(1/f)^h\dd\nu\ge\int w^h\dd\pi$.
+For $u>0$ the slopes $(u^h-1)/h$ decrease to $\log u$ as
+$h\downarrow0$. On both probability spaces the slope at $1/2$
+is integrable since $\int (1/f)\dd\nu\le\m(Q)$ and $w\in L^1$.
+Subtract one, divide by $h$ and use monotone convergence from
+this upper bound. This gives $-\E(\nu)\ge\int\log w\dd\pi$.
+\end{proof}
+
+\section{Contact sets on subintervals}
+With the potentials of Section~3 let $C$ be their equality set
+and $\Gamma$ all geodesics with endpoint pair in $C$. The speed
+$\ell=d(\gamma_0,\gamma_1)$ is bounded by $R=\max_C d$, so
+$\Gamma$ is compact by properness. Write $e_t(\gamma)=\gamma_t$.
+
+\begin{lemma}\label{inner}
+At every $0<r<1$, $\ell=v_r\circ e_r$ on $\Gamma$ for a continuous
+$v_r$ on $e_r(\Gamma)$. For $0\le a<b\le1$, the projected relation
+$C_{ab}=(e_a,e_b)(\Gamma)$ is exactly a quadratic contact set on
+$e_a(\Gamma)\times e_b(\Gamma)$. Every minimizing segment between
+a pair in it extends to a member of $\Gamma$ at these times.
+\end{lemma}
+\begin{proof}
+Two members of $\Gamma$ of lengths $l_1,l_2$ meeting at $r$
+satisfy, by outer cyclical monotonicity and the crossed paths,
+\[
+ l_1^2+l_2^2\le(rl_1+(1-r)l_2)^2+(rl_2+(1-r)l_1)^2
+ =l_1^2+l_2^2-2r(1-r)(l_1-l_2)^2.
+\]
+Thus $\ell$ is constant on fibers. Continuity follows from the
+compact-to-Hausdorff quotient map $e_r$.
+
+Define
+\[
+ F(x)=\max_{u\in P}\{\varphi(u)-d(u,x)^2/a\},\qquad
+ G(y)=\max_{v\in T}\{\chi(v)-d(y,v)^2/(1-b)\}.
+\]
+At $a=0$ take $F=\varphi$, and at $b=1$ take $G=\chi$.
+In these cases fix $u=x$ or $v=y$, respectively, and omit the
+zero-duration terms below.
+The action inequality gives $F(x)+G(y)\le d(x,y)^2/(b-a)$
+with equality on $C_{ab}$. Conversely at equality, maximizers
+$u,v$ satisfy
+\[
+ \varphi(u)+\chi(v)=
+ d(u,x)^2/a+d(x,y)^2/(b-a)+d(y,v)^2/(1-b)
+ \ge d(u,v)^2\ge\varphi(u)+\chi(v).
+\]
+Thus any choice of minimizing segments concatenates to an outer
+contact geodesic. Multiply both potentials by $b-a$.
+\end{proof}
+
+In particular, if a finite measure is carried by $C_{ab}$, every
+optimal coupling of its marginals is carried there too. Indeed the
+integrated dual deficit is zero for all such optimizers. This also
+applies after any integrable nonnegative reweighting.
+
+\section{Endpoint allocation and volume}
+Let $C\subset P\times T$ be a compact relation between compact
+metric spaces, with projections $p_0,p_1$. Let $m_0,m_1$ be finite
+Borel measures on the two spaces. For a finite positive measure
+$\lambda$ on $C$ write $\lambda_i=(p_i)_\#\lambda$. A pair
+$(\xi,\zeta)$ on $C$ is admissible if $\xi_0\le m_0$ and
+$\zeta_1\le m_1$. For $d\ge1$ and $A,B>0$ put
+\[
+ \Phi(u,v)=(Au^{1/d}+Bv^{1/d})^d,\qquad
+ \Psi(u,v)=\Phi(u,v)-A^du-B^dv .
+\]
+Write $J(\xi,\zeta)=\int_C\Phi(d\xi,d\zeta)$, integrating the
+function of the two densities against any common dominating measure.
+Homogeneity makes this well defined. Define $I$ similarly with $\Psi$.
+
+\begin{lemma}[Simultaneous allocation]\label{alloc}
+There is one admissible pair $\xi\sim\zeta$, possibly both zero,
+maximizing $I$ for every $d\ge1$ and $A,B>0$. There are positive
+finite Borel functions $r_i$ with
+\[
+ d\xi/d\zeta=r_0(x)=r_1(y)\quad\zeta\text{-a.e.}
+\]
+Every finite measure $\eta$ on $C$ with $\eta_0\ll\xi_0$ and
+$\eta_1\ll\zeta_1$ satisfies $r_0(x)\le r_1(y)$ almost everywhere
+for $\eta$. If an admissible pair $\xi^0\sim\zeta^0$ uses both
+budgets in full, then $\xi_0=m_0$, $\zeta_1=m_1$ and the same
+pair $(\xi,\zeta)$ maximizes all the functionals $J$.
+\end{lemma}
+\begin{proof}
+\textbf{Entropy transport on the relation.}
+If $C$ is empty or a budget vanishes, take the zero pair and $r_i=1$.
+Otherwise minimize the entropy-transport functional with costs zero
+on $C$ and $+\infty$ off $C$, budgets $m_i$ and both entropies
+$F(t)=t\log t-t+1$. Equivalently minimize
+$\sum_i\int F(d\gamma_i/dm_i)\dd m_i$ on finite measures $\gamma$
+carried by $C$ with $\gamma_i\ll m_i$. The zero competitor has finite
+cost, the cost function is lower semicontinuous and $F$ is superlinear.
+
+By \cite[Theorem 3.3(i) and Corollary 4.16, arXiv version]{LMS}
+there is a minimizer with Borel densities $\sigma_i=d\gamma_i/dm_i$
+and $m_i$-conull Borel sets $G_i$ on which
+\[
+ \sigma_0(x)\sigma_1(y)\ge1
+ \quad ((x,y)\in C\cap(G_0\times G_1)),\qquad
+ \sigma_0(x)\sigma_1(y)=1\quad\gamma\text{-a.e.}
+\]
+Indeed in \cite[(4.46)--(4.47), arXiv version]{LMS} the potentials are
+$-\log\sigma_i$ on the positive density sets and $+\infty$
+on unused budget. Opposite infinities sum to zero in
+\cite[(4.16), arXiv version]{LMS}. Remove the two budget-null
+third pieces of \cite[Lemma 2.3]{LMS} before applying the edge
+inequality. No potential can now be $-\infty$, so both densities
+are positive on every remaining edge.
+
+Put $U_i=G_i\cap\{0<\sigma_i<\infty\}$ and
+$d\xi=d\gamma/\sigma_0(x)$, $d\zeta=d\gamma/\sigma_1(y)$.
+These are equivalent with $\xi_0=m_0|_{U_0}$ and
+$\zeta_1=m_1|_{U_1}$. On $U_0,U_1$ take
+$r_0=\sigma_0^{-2}$ and $r_1=\sigma_1^2$, extending by one elsewhere.
+The product bounds give the ratio identity and pointwise order
+on $C\cap(U_0\times U_1)$. Every admissible equivalent pair
+$\lambda\sim\mu$ is concentrated there, since both measures give
+full mass to $G_0\times G_1$ and every remaining edge has positive
+densities. Thus $\lambda_0\le\xi_0$ and $\mu_1\le\zeta_1$.
+In particular, compatible full budgets are saturated.
+
+\textbf{Comparison at every threshold.}
+Discard the mutually singular parts of any competitor by restricting
+both densities to where both are positive. This leaves $I$ unchanged.
+For the remaining pair $\lambda\sim\mu$ and $t>0$ the order gives
+\[
+ \int\min(d\lambda,t\,d\mu)
+ \le \xi_0\{r_0\le t\}+t\zeta_1\{r_1>t\}
+ =\int\min(d\xi,t\,d\zeta).
+\]
+Indeed $\{r_0>t\}$ forces $r_1>t$, and on the selected pair the
+ratios coincide. For $d>1$ set $p=1/d$, $f(s)=\Psi(s,1)$.
+Then $-f''(s)=AB(1-p)s^{p-2}(As^p+B)^{1/p-2}$,
+$f(0)=f'(\infty)=0$. Integrating twice by Tonelli gives
+$\Psi(u,v)=\int_0^\infty\min(u,tv)(-f''(t))\,dt$, also on the axes.
+This proves maximality for $I$, trivially so for $d=1$.
+With full budgets the linear terms in $J$ are maximal as well,
+including against competitors with singular parts.
+\end{proof}
+
+\subsection{From support estimates to volume}
+For both midpoints and transverse sections use the compact rectangular
+relation of Section~3 with outer projection $C$ and finite measures
+$n_0,n_1,n$ on the first, last and middle spaces. Keep $\Phi$ as above.
+
+\begin{lemma}[Allocation of volume]\label{av}
+Suppose for every compact $E,F$ and probability on
+$C\cap(E\times F)$ with marginals bounded by $n_0/u,n_1/v$,
+where $u,v>0$, one has
+\[
+ n(Z(E,F))\ge\Phi(u,v).
+\]
+Then for any equivalent finite measures $\xi^0,\zeta^0$ on $C$
+with $\xi^0_0\le n_0$, $\zeta^0_1\le n_1$,
+\[
+ n(Z(X,Y))\ge\int_C\Phi(d\xi^0,d\zeta^0).
+\]
+The assertion applies also to the relation restricted to any
+compact endpoint rectangle.
+\end{lemma}
+\begin{proof}
+For every $d\ge1$ use $m_0=\xi^0_0,m_1=\zeta^0_1$ as budgets
+in Lemma~\ref{alloc}. The resulting pair saturates both and
+$J(\xi,\zeta)\ge J(\xi^0,\zeta^0)$.
+
+By the construction in Lemma~\ref{alloc}, delete the two
+budget-null complements of $U_i$. On every remaining edge of
+$C$ we have $r_0(x)\le r_1(y)$. In the trivial zero case the
+claim is immediate.
+
+\textbf{Adding the volumes.}
+Partition the ratios into $I_j=[a_j,b_j)$ with
+$a_j=(1+\delta)^j$, $b_j=a_{j+1}$, $j\in\mathbb Z$.
+Within each class exhaust the two endpoint ratio preimages
+off the deleted sets by increasing compact sets $E_j,F_j$
+modulo the respective budget null sets. For distinct classes
+the images $Z(E_j,F_j)$ are disjoint, since a common point
+would pair a higher first ratio with a lower last ratio.
+If $m=\xi(E_j\times F_j)>0$, the normalized restriction of
+$\xi$ has marginals bounded by $n_0/m,b_j n_1/m$ since
+$\xi\le b_j\zeta$ there. The corresponding compact image has measure at
+least $m\Phi(1,1/b_j)$. Sum over finitely many classes, exhaust their compact
+approximations and then increase the finite lists, using $r=r_0=r_1$
+almost surely for both allocations, to obtain
+\[
+ n(Z(X,Y))\ge\sum_j\xi(\{r\in I_j\})\Phi(1,1/b_j)
+ \ge (1+\delta)^{-1}\int\Phi(1,1/r)\dd\xi .
+\]
+Let $\delta\downarrow0$. \end{proof}
+
+\section{A common plan for the entropic and reduced comparisons}
+\begin{theorem}\label{reverse}
+For $1\le N<\infty$, $\cde(K,N)$ implies $\cds(K,N)$.
+In fact for each pair of boundedly supported absolutely continuous
+probabilities $\rho_i\m$ there is an optimal dynamical plan $\p$
+whose laws $\mu_t=(e_t)_\#\p$ are absolutely continuous and satisfy
+for every $0<t<1$ and every finite $M\ge N$
+\begin{equation}\label{target}
+ R_M(\mu_t)\ge\int\left[
+ \sigma_{K,M}^{(1-t)}(\ell)\rho_0(\gamma_0)^{-1/M}
+ +\sigma_{K,M}^{(t)}(\ell)\rho_1(\gamma_1)^{-1/M}
+ \right]\dd\p(\gamma),
+ \qquad \ell=d(\gamma_0,\gamma_1).
+\end{equation}
+For boundedly supported finite-entropy endpoints the same plan
+satisfies \eqref{goal}. This joint conclusion holds under either
+initial hypothesis of Section~2.
+\end{theorem}
+
+We prove Theorems~\ref{main} and~\ref{reverse} together by subdividing
+between interior times, where position determines speed.
+
+\subsection{Midpoint selection}
+\begin{lemma}\label{getvol}
+Assume the midpoint bound \eqref{input} of Section~2 for every
+boundedly supported probability pair with bounded densities.
+In the compact contact setting of Section~3 let all contact distances
+lie in a closed interval $I$ and let $0<D_*\le\inf_I S_N$ be finite.
+For absolutely continuous endpoints there is one absolutely continuous
+midpoint $\nu$ satisfying, simultaneously for $M\ge N$, $M>1$,
+\[
+ R_M(\nu)\ge 2^{N/M-1}D_*^{N/M}(R_M(\alpha)+R_M(\beta)).
+\]
+If both endpoints have finite entropy, the same midpoint satisfies
+$\U(\nu)\ge D_*(\U(\alpha)+\U(\beta))$.
+\end{lemma}
+\begin{proof}
+Every pair admitting a coupling on the contact set has all its
+optimal couplings there by duality. Hence \eqref{input} verifies
+Lemma~\ref{av} with $d=N$, $A=B=D_*$ and the three restrictions
+of $\m$, since for endpoints in compact $E,F$ the midpoint is
+carried by $Z(E,F)$. For $\tau=\pi|_{E\times F}$ take
+$\xi^0=\rho_0(x)^{-1}\tau$, $\zeta^0=\rho_1(y)^{-1}\tau$.
+They are equivalent with the required marginal bounds. This gives
+\eqref{vol} with $w=D_*^N(\rho_0^{-1/N}+\rho_1^{-1/N})^N$.
+Apply Lemma~\ref{cuts} and concavity of the power $N/M$ for $R_M$.
+If both endpoints have finite entropy, $\log w\in L^1(\pi)$ by
+compact support. The entropy conclusion of the same lemma and
+convexity of $\log(e^x+e^y)$ give the remaining bound.
+\end{proof}
+
+\subsection{Preparing the endpoint laws}\label{prepare}
+Fix compactly supported finite-entropy endpoints and the family
+$\Gamma$ of Section~4. We need an initial dynamical optimizer
+$\bar\p$ with finite entropy at dyadics and entropy convergence
+at the ends along dyadics. Put $\kappa=-K_-R^2/N$.
+Bisect recursively. On a neighboring interval $[a,b]$ take the
+projected potentials of Lemma~\ref{inner} on the node supports.
+Distances are at most $(b-a)R$, so Lemma~\ref{getvol} applies
+with $D_*=1/(2c_\kappa((b-a)/2))$. Each new law is of finite
+entropy. The two halves stay in the projected relations since
+the midpoint triples extend to $\Gamma$. The node laws form a
+$W_2$-geodesic on dyadics by equality of the total length and
+outer distance. Extend by completeness and take a dynamical
+representation, necessarily carried by $\Gamma$.
+
+Writing $\bar\mu_t=\bar\rho_t\m$ at dyadics, we have
+\[
+ U_N(\bar\mu_t)\ge
+ \frac{s_\kappa(1-t)U_N(\mu_0)+s_\kappa(t)U_N(\mu_1)}{s_\kappa(1)} .
+\]
+Indeed the right side satisfies the midpoint recursion with equality.
+Lower semicontinuity of entropy gives the required endpoint convergence.
+
+\subsection{Subdivision by speed}
+\textbf{Finite construction.} Fix dyadic $0<\delta<1/2$, put
+$h=1-2\delta$, and partition $[0,R]$ into finitely many disjoint
+intervals $I$, assigning each boundary point once. Condition
+$\bar\p$ on $\ell\in I$ for each positive mass $m_I$. At times
+$\delta,1-\delta$ these normalized marginals are the restrictions
+of the original laws to their speed classes divided by $m_I$.
+Set $L_I=\inf I$ for $K\ge0$ and $L_I=\sup I$ otherwise.
+On any neighboring interval $[a,b]\subset[\delta,1-\delta]$ in
+a class, the projected contact distances belong to $(b-a)\overline I$
+by continuity of the speed at the ends. They are uniformly below
+the positive cutoff by Section~2. Apply Lemma~\ref{getvol} with
+$D_*=S_N((b-a)L_I)$. For $r=(b-a)L_I$, convexity in Section~1 gives $2^{N/M-1}S_N(r)^{N/M}\ge S_M(r)$ below the cutoff.
+Thus the midpoint bound uses at least $S_M((b-a)L_I)$ for $R_M$
+and $S_N((b-a)L_I)$ for $\U$. The new node still has speeds in
+$I$ almost surely by Lemma~\ref{inner}. Its speed agrees with that
+at the left node, so excluded boundary speeds acquire no mass.
+The halves again belong to their projected contact relations.
+All normalized restrictions to classes have finite entropy initially,
+and the midpoint bound preserves this.
+
+Perform $n$ bisection levels in each class, keeping the outer
+segments. Write $\lambda_s^I$ for the normalized laws. At
+$s=\delta+h\theta$ with $0<\theta<1$ on this grid we obtain
+\begin{equation}\label{node}
+ R_M(\lambda_s^I)\ge
+ \sigma_{K,M}^{(1-\theta)}(hL_I)R_M(\lambda_\delta^I)
+ +\sigma_{K,M}^{(\theta)}(hL_I)R_M(\lambda_{1-\delta}^I).
+\end{equation}
+Here $M\ge N$, $M>1$. The same formula holds with $(R_M,M)$ replaced by $(\U,N)$.
+Both follow by induction since the right sides solve the corresponding
+constant-coefficient equation and have equality in midpoint subdivision.
+
+\textbf{Gluing.} Choose optimal couplings on the final neighboring
+legs and lift them to minimizing segments by measurable selection
+on the compact path relation. Glue these and the conditional outer
+segments by disintegration at consecutive nodes. All legs have
+the same speed along each concatenation by the interior speed
+functions. The integrated action equals that of the original
+conditional plan, namely the conditional integral of $\ell^2$,
+since the first interior speed distribution is unchanged.
+The original conditional outer coupling is optimal by the outer
+potentials. The glued outer marginals are unchanged, so squared
+outer distance is bounded above by action with equality in integral.
+Hence equality holds almost surely and the concatenations belong
+to $\Gamma$. In particular the joint distributions of each outer
+endpoint and speed agree with the original ones. Mix the plans
+with weights $m_I$ to obtain $\p_n$.
+
+At each constructed interior node different classes are mutually
+singular by $v_s$. Multiply \eqref{node} by $m_I^{1-1/M}$ and sum.
+With $L_n(\ell)=L_I$ on $I$, the result is
+\begin{align}
+ R_M((e_s)_\#\p_n)\ge\int\big[&
+ \sigma_{K,M}^{(1-\theta)}(hL_n(\ell))
+ \bar\rho_\delta(\gamma_\delta)^{-1/M}\notag\\
+ &+\sigma_{K,M}^{(\theta)}(hL_n(\ell))
+ \bar\rho_{1-\delta}(\gamma_{1-\delta})^{-1/M}\big]\dd\bar\p .
+ \label{sum}
+\end{align}
+Only the original plan occurs on the right.
+
+\textbf{Entropy of the mixture.}
+At each of these nodes, including the two ends of the middle interval,
+disjointness gives
+\[
+ \log U_N((e_s)_\#\p_n)=
+ \sum_I m_I\log\big(m_I^{-1/N} U_N(\lambda_s^I)\big).
+\]
+Indeed the total density in class $I$ is $m_I$ times its normalized
+density. Put $D_n^2=\sum_I m_I L_I^2$. Apply the entropy version
+of \eqref{node} after multiplication by $m_I^{-1/N}$.
+Taking logs and averaging gives
+\begin{equation}\label{mixbound}
+ U_N((e_s)_\#\p_n)\ge
+ \sigma_{K,N}^{(1-\theta)}(hD_n)U_N(\bar\mu_\delta)
+ +\sigma_{K,N}^{(\theta)}(hD_n)U_N(\bar\mu_{1-\delta}).
+\end{equation}
+Here Jensen applies first to $\log(e^x+e^y)$ and then to each
+log coefficient as a convex function of squared distance
+(Section~1). The factors $m_I^{-1/N}$ occur at all three nodes.
+
+\subsection{Passage to the limit}\label{passage}
+\textbf{Endpoint convergence.} As $\delta\downarrow0$,
+$\E(\bar\mu_\delta)\to\E(\mu_0)$ along dyadics by Section~\ref{prepare}.
+Thus $\bar\rho_\delta\to\rho_0$ in $L^1$ by Section~1.
+Thus $\bar\rho_\delta^{q_M}\to\rho_0^{q_M}$ in $L^1$ by the
+power inequality and finite volume of the common compact region.
+In particular
+\[
+ \bar\rho_\delta(\gamma_\delta)^{-1/M}
+ \longrightarrow \rho_0(\gamma_0)^{-1/M}\quad\text{in }L^1(\bar\p).
+\]
+Indeed approximate the latter inverse density by $f\in C(Q)$
+in $L^1(\mu_0)$, enlarging $Q$ to contain all paths. The error
+against $f(\gamma_\delta)$ is
+$\|\bar\rho_\delta^{q_M}-f\bar\rho_\delta\|_1$, tending to
+$\|\rho_0^{q_M}-f\rho_0\|_1$, and $f(\gamma_\delta)$ converges
+uniformly. The same holds at the other end.
+
+\textbf{Limit.} Take $\delta=2^{-n-2}\downarrow0$ and partitions
+of mesh tending to zero. Extract one weak limit $\p$ on $\Gamma$.
+For any $0<t<1$ choose constructed interior nodes $s_n\to t$.
+Then $\theta_n\to t$ and the corresponding laws converge weakly
+to $(e_t)_\#\p$ by uniform control of speeds. Since $L_n\to\ell$ uniformly as functions of speed,
+$D_n^2\to\int\ell^2\dd\bar\p=W_2(\mu_0,\mu_1)^2$. Thus \eqref{mixbound} and upper
+semicontinuity give \eqref{goal} on this plan. Equality with the
+positive cutoff is impossible by the uniform upper bound
+$\m(Q)^{1/N}$ and the positive limiting endpoint values.
+In \eqref{sum}
+truncate each coefficient from above at a fixed positive level.
+These truncated functions converge uniformly in $\ell$, since
+the capped coefficients are continuous even at the positive
+cutoff for time parameters in compact subsets of $(0,1)$.
+Use the endpoint convergence and upper semicontinuity of $R_M$,
+then remove the cap by monotone convergence. The resulting right
+side equals that of \eqref{target} for $\p$, because both joint
+endpoint-speed distributions pass unchanged to the limit.
+The same subsequence works for all $t,M$ with $M\ge N$, $M>1$.
+
+\textbf{General bounded supports.} Normalize $\min(\rho_i,j)$
+to densities $\rho_i^j$. These converge in $L^1$, and their
+$q_M$ powers do likewise for fixed $M>1$. Extract a weak limit of
+the resulting plans on a common compact family of geodesics.
+It is optimal by convergence of the endpoints in $W_2$. With
+coefficients capped, replace $(\rho_i^j)^{-1/M}$ by continuous
+$f$ as above. The error before multiplication by the cap is
+$\|(\rho_i^j)^{q_M}-f\rho_i^j\|_1$, with the same limiting
+estimate. Pass to the limit and remove the cap. This proves
+\eqref{target} for $M>1$, $M\ge N$. As $M\to\infty$, Fatou gives
+a lower limit of at least one on the right. On the left domination by
+$1+\rho_t$ on the compact ball gives the absolutely continuous mass.
+Hence every intermediate law is absolutely continuous. If $N=1$, now
+let $M\downarrow1$, using domination by $1+\rho_t$ on the left
+and Fatou on the right.
+
+\textbf{Unbounded finite-entropy endpoints.} Normalize the restrictions of each
+endpoint to $B_j(o)$ for large $j$. They converge in $W_2$ by
+second-moment convergence and their entropies converge by integrating
+$\rho\log\rho$ on the balls and accounting for normalization.
+For the chosen geodesics between the restrictions,
+$d(o,\gamma_t)\le 2d(o,\gamma_0)+d(o,\gamma_1)$.
+The squared right sides are uniformly integrable under all these
+plans by uniform integrability of the two squared endpoint radii.
+Properness gives tightness, hence pointwise relative compactness
+in $W_2$. Equicontinuity gives a uniformly convergent subsequence.
+At positive curvature the limit distance cannot reach the cutoff,
+since the midpoint lower bounds would diverge while the second
+moment bound gives a common entropy lower bound. Now pass to the
+limit by upper semicontinuity.
+
+This proves both theorems. \hfill$\square$
+
+\section{From the reduced condition to transverse volume}\label{volsec}
+From here through Section~\ref{combine} assume $\cds(K,N)$ with $2\le N<\infty$.
+Here $D=N-1$ is the transverse dimension and the cost is now
+$d^2/2$. We use $\Gamma$ for the entire contact family.
+\renewcommand{\G}{\Gamma}
+Put $q=1-1/N$, $p=1/q=N/D$, $V(\mu)=R_N(\mu)^p$.
+Write $d_M=\pi\sqrt{M/K}$ for $K>0$ and $d_M=\infty$ otherwise.
+
+Fix compact outer endpoint sets $P,T$ and continuous potentials
+$\varphi,\chi$ on them satisfying $\varphi(u)+\chi(v)\le d(u,v)^2/2$.
+Let $\G$ consist of \emph{all} constant-speed geodesics on $[0,1]$
+joining equality pairs in $P\times T$. Write $X_t=e_t(\G)$,
+$C_{ab}=(e_a,e_b)(\G)$ and
+\[
+ Z_c(E,F)=\{\gamma_c:\gamma\in\G,\ \gamma_a\in E,\ \gamma_b\in F\}.
+\]
+At $0<t<1$ the speed $L_t(x)$ is determined by $x=\gamma_t$.
+For $0<s<1$ define the propagated label on this contact set by
+\[
+ \Phi_s^t(\gamma_t)=\varphi(\gamma_0)-s|\dot\gamma|^2/2.
+\]
+At a fixed spatial point differentiate on the occupied time set
+$\T_x=\{t:x\in X_t\}$. On the moving part put
+\[
+ w_s(t,x)=\partial_t\Phi_s^t(x),\qquad
+ D_s(t,x)=w_s(t,x)/L_t(x)^2 .
+\]
+Section~\ref{geom} specifies versions and a common full-measure set
+of regular times. Integrals of these weights on slices are with
+respect to $\m$, never with respect to the transported law.
+
+\begin{theorem}[One-sided volume comparison]\label{volmain}
+There is a full Lebesgue measure set $G\subset(0,1)$ depending
+only on the outer contact set and potentials and the reference
+measure. Take $a<c<b$ in $G$, $s\in(0,a)\cup(b,1)$ and
+$\theta=(c-a)/(b-a)$. Let $\pi$ be any probability on $C_{ab}$
+with marginals $\rho_a\m,\rho_b\m$. Write $L=L_a(x)=L_b(y)$ and
+\[
+ S_0(L)=\sigma_{K,D}^{(1-\theta)}((b-a)L),\qquad
+ S_1(L)=\sigma_{K,D}^{(\theta)}((b-a)L).
+\]
+For compact $E\subset X_a$, $F\subset X_b$, restrict both sides
+to speeds in $B=\{l>0:(b-a)l<d_D\}$. Then
+\begin{align}
+ &\int_{Z_c(E,F)\cap\{L_c\in B\}}D_s(c,z)\dd\m(z)\notag\\
+ &\quad\ge\int_{(E\times F)\cap\{L\in B\}}
+ \left[S_0(L)\left(\frac{D_s(a,x)}{\rho_a(x)}\right)^{1/D}
+ +S_1(L)\left(\frac{D_s(b,y)}{\rho_b(y)}\right)^{1/D}
+ \right]^D\dd\pi .\label{voltarget}
+\end{align}
+The same holds with $B$ replaced by any Borel subset of it.
+\end{theorem}
+
+We use the propagated potentials of Cavalletti and Milman \cite{CM}
+and prove the contact facts directly. The grid argument uses
+Theorem~\ref{volmain}, Lemma~\ref{diameter} and Theorem~\ref{prod}.
+Section~\ref{combine} gives a separate estimate for a prescribed coupling.
+
+\subsection{Contact geometry and regular times}\label{geom}
+Apply Lemma~\ref{inner} with potentials scaled to cost $d^2/2$.
+Compactness gives joint continuity of $L_t(x)$ on the occupied
+graph locally in time. Extend $\varphi_t$ to all $x$ by the forward
+formula. By the action inequality,
+\[
+ \varphi_t(x):=\max_{u\in P}\{\varphi(u)-d(u,x)^2/(2t)\}
+ \le\min_{v\in T}\{d(x,v)^2/(2(1-t))-\chi(v)\}.
+\]
+On $X_t$ equality holds and
+$\Phi_s^t=\varphi_t+(t-s)L_t^2/2$. For arbitrary $x,y$ and
+$0<a<b<1$ the forward formula and the triangle inequality give
+\begin{equation}\label{contact}
+ \varphi_a(x)-\varphi_b(y)\le d(x,y)^2/(2(b-a)).
+\end{equation}
+On $X_a\times X_b$ equality characterizes $C_{ab}$. Every minimizing segment
+between such a pair extends to $\G$. In particular the contact
+triples at $a,c,b$ form a compact rectangular relation, since the
+two equalities on $[a,c]$ and $[c,b]$ suffice by the action inequality.
+
+\begin{lemma}\label{reg}
+On each compact interior time interval, $t\mapsto\Phi_s^t(x)$
+on $\T_x$ is uniformly Lipschitz and strictly increasing on the
+moving part. Almost everywhere on the space-time graph for
+$dt\,d\m$, on positive speeds,
+\[
+ w_s=L_t^2+(t-s)L_t\partial_tL_t,\qquad
+ \min\left(\frac{s}{t},\frac{1-s}{1-t}\right)
+ \le D_s\le
+ \max\left(\frac{s}{t},\frac{1-s}{1-t}\right).
+\]
+There are regular times $G$ as in Theorem~\ref{volmain} at which
+these formulas hold $\m$-almost everywhere on the moving slice
+and the zero extensions of $w_s$ are $L^1(\m)$ Lebesgue
+differentiable in time, simultaneously for all $s$.
+\end{lemma}
+\begin{proof}
+For $t_1<t_2$ in $\T_x$ put $l_i=L_{t_i}(x)$. Comparing the
+maximizers at the two times shows $t_1l_1\le t_2l_2$ (add the
+two maximizing inequalities). The backward minimizers likewise
+give $(1-t_1)l_1\ge(1-t_2)l_2$. Hence either the entire fiber
+is stationary or it is moving, and the speed is uniformly Lipschitz
+on compact interior intervals. At fixed $x$, the outer values
+$\Phi_0^t=\varphi(\gamma_0)$ and $\Phi_1^t=-\chi(\gamma_1)$
+are nondecreasing. In fact their increments are at least
+$((t_2l_2)^2-(t_1l_1)^2)/(2t_2)$ and
+$(((1-t_1)l_1)^2-((1-t_2)l_2)^2)/(2(1-t_1))$, respectively,
+by optimality at $t_2$ and $t_1$. They cannot both vanish on
+a moving fiber. Use $\Phi_s=(1-s)\Phi_0+s\Phi_1$.
+
+For fixed $x$, $\varphi_t(x)$ is convex in $-1/t$, being a
+maximum of affine functions. Thus $F(t,x)=\partial_t^+\varphi_t(x)$
+exists and $t^2F(t,x)$ is nondecreasing. At every occupied time
+the two smooth bounds obtained by fixing the contact endpoints
+touch and have common derivative $L_t(x)^2/2$. Hence
+$F=L_t^2/2$ there. Almost everywhere in time $F$ is differentiable.
+At such moving fiber density points the relative speed derivative
+is $\partial_t F/L_t$. The two speed inequalities give
+$-L_t/t\le\partial_tL_t\le L_t/(1-t)$, proving the formulas.
+
+These tests are Borel. Indeed $F$ is Borel and right continuous
+in time, so one may test differentiability with rational increments.
+Use zero off the graph and on the stationary part.
+On the exceptional moving set one may set $w_s=L_t^2$.
+Apply Fubini and the Lebesgue differentiation theorem in
+$L^1(\m|_Q)$ to the two coefficients of the affine dependence on
+$s$, where $Q$ is a common compact ball. Choose $G$ so that
+also the fiber density and $F$-differentiability tests above hold
+$\m$-almost everywhere on each moving slice.
+\end{proof}
+
+\subsection{A window estimate and dilation}\label{dil}
+\paragraph{Continuity at the ends.}
+For $M\ge N$, upper semicontinuity of $R_M$ on a compact ball follows from
+\eqref{tests}--\eqref{layer}, also for bounded masses.
+Along a reduced geodesic
+$R_M$ is continuous at the endpoints by the lower bound (use
+Fatou) and upper semicontinuity. In fact if $\rho_t\m\to\rho_0\m$
+weakly with $R_M$ converging then $\rho_t^{q_M}\to\rho_0^{q_M}$
+in $L^1$. The integral of the nonnegative Jensen gap for the
+average of the two densities tends to zero by upper semicontinuity.
+Strict concavity on bounded density ranges gives convergence in
+measure by truncation, since both densities have mass one. Their
+powers are uniformly integrable by H\"older. Moreover the densities
+themselves converge in $L^1$ by equality of masses and Scheff\'e's
+lemma on a.e.\ converging subsequences.
+
+\begin{lemma}[Window estimate]\label{transfer}
+Let $\mathcal H$ be a compact family of geodesics on $[a,b]$ in
+a compact ball $Q$, carrying a reduced plan with laws $f_t\m$.
+Write $Y_t=e_t(\mathcal H)$. On this graph let $r=\Lambda(t,x)$
+be continuous, constant along paths, and Lipschitz and injective
+on each time fiber at fixed $x$. Suppose
+$w=|\partial_t\Lambda|>0$ almost everywhere on the graph for
+$dt\,d\m$, with a bounded nonnegative Borel extension to $[a,b]\times Q$.
+Fix $a<c<b$. At $a,b,c$ assume $L^1(\m|_Q)$ Lebesgue differentiation
+of $w$ (one-sided at the ends), and suppose
+$f_i\le w(i,\cdot)/U_i$ for $i=a,b$, with $U_i>0$.
+
+Use closed windows $T_i$ of lengths $h_i\asymp\varepsilon$ within
+$O(\varepsilon)$ of $i=a,b,c$. Sample a path of the plan and an
+independent uniform time in $T_i$. At the ends write the joint law
+of label and position as $dr\,\alpha_{i,r}$ and put
+$m_r=\|\alpha_{i,r}\|$, independent of $i$.
+For the middle put
+\[
+ Z_r=\{\gamma_t:\gamma\in\mathcal H\text{ of label }r,\ t\in T_c\}.
+\]
+For a fixed norm increasing on the positive quadrant and constants
+$b_i^\varepsilon\to b_i>0$, suppose for almost every $r$ with
+$0<m_r<\infty$ we have
+\begin{equation}\label{window}
+ \m(Z_r)^{1/N}m_r^q\ge
+ \left\|\left(b_i^\varepsilon(h_c/h_i)^{1/N}R_N(\alpha_{i,r})
+ \right)_{i=a,b}\right\|.
+\end{equation}
+Then
+\begin{equation}\label{wlimit}
+ \left(\int_{Y_c}w(c,x)\dd\m\right)^{1/N}
+ \ge \left\|\left(b_i U_i^{1/N}\right)_{i=a,b}\right\|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take joint densities for $dt\,f_t\m$. By the one-dimensional area
+formula on each time fiber, the joint density at $(\Lambda(t,x),x)$
+is $f_t(x)/(h_i w(t,x))$ on the window image and zero elsewhere.
+The inverse is Borel by compactness and injectivity. Thus
+\[
+ \begin{aligned}
+ h_i^{-1/N}\int R_N(\alpha_{i,r})\,dr
+ &=h_i^{-1}\int_{T_i}\int_Q w(t,x)^{1/N}f_t(x)^q\dd\m\,dt\\
+ &\longrightarrow \int_Q w(i,x)^{1/N}f_i(x)^q\dd\m
+ \ge U_i^{1/N}.
+ \end{aligned}
+\]
+Use endpoint continuity for $f_t^q$, then boundedness of $f_i$,
+Lebesgue differentiation and $|x^{1/N}-y^{1/N}|\le|x-y|^{1/N}$
+for nonnegative $x,y$. The graph of $Z_r$ is compact. Integrate
+\eqref{window}, divide by $h_c^{1/N}$ and use the triangle inequality
+on the right. By H\"older and $\int m_r\,dr=1$, the left is at most
+$(h_c^{-1}\int\m(Z_r)\,dr)^{1/N}$. The same area formula gives
+\[
+ h_c^{-1}\int\m(Z_r)\,dr
+ =h_c^{-1}\int_{T_c}\int_{Y_t}w(t,x)\dd\m\,dt
+ \le\int_{Y_c}w(c,x)\dd\m+o(1).
+\]
+Indeed replace $w(t)$ by $w(c)$ in the average. Compactness puts
+$Y_t$ inside every fixed neighborhood of $Y_c$ for $t$ close to $c$.
+Shrink the neighborhood. No differentiation of the restricted slices
+is required.
+\end{proof}
+
+\begin{lemma}[Dilation]\label{dilation}
+Suppose two boundedly supported absolutely continuous probabilities
+admit a coupling with
+\[
+ d(x,y)=u(y)-u(x)\in I=[l_-,l_+]\subset(0,d_D),\qquad
+ u(y)=k u(x),
+\]
+where $u$ is 1-Lipschitz and $k>0$, $k\ne1$.
+Set $j_t=1-t+tk$, and let $l_*$ be $l_-$ for $K\ge0$, $l_+$
+otherwise. At any $0<t<1$ there is an intermediate law $\nu_t$
+such that
+\begin{equation}\label{dilbound}
+ j_t^{-1/D}V(\nu_t)\ge
+ \sigma_{K,D}^{(1-t)}(l_*)V(\mu_0)
+ +\sigma_{K,D}^{(t)}(l_*)k^{-1/D}V(\mu_1).
+\end{equation}
+Its realizing triples have calibrated endpoints with the same
+dilation. The assertion scales to arbitrary equal finite masses.
+\end{lemma}
+\begin{proof}
+Whenever equality $d(x,y)=u(y)-u(x)$ holds with an increasing
+affine relation between the two scalar values, every optimal coupling
+has both properties. Indeed the scalar quadratic cost is a lower
+bound, attained by the given coupling, and the increasing scalar
+coupling is unique. Thus every joining geodesic satisfies
+$u(\gamma_t)=j_tu(\gamma_0)$ almost surely in its dynamical realization.
+
+\textbf{Midpoint volume.}
+Take compact endpoint sets $E,F$ admitting such a dilation coupling
+of probabilities with densities bounded by $1/U_0,1/U_1$.
+Let $\mathcal H$ consist of all calibrated paths with these ends,
+ratio $k$ and lengths in $I$. It carries a reduced plan. Put
+$J_t=j_t/j_{1/2}=1+\delta(t-1/2)$ and $U=u(\gamma_{1/2})$.
+Then $\delta U=\ell\in I$ and $u(\gamma_t)=J_tU$. Use
+\[
+ \Lambda(t,x)=\delta^{-1}\log(|u(x)|/J_t),\qquad w=1/J_t.
+\]
+The sign of $U$ is fixed, so the label determines $U$.
+For arbitrary $A_i>0$ and uniform $v\in[0,1]$ use windows traced by
+$t_0=\varepsilon A_0v$, $t_1=1-\varepsilon A_1(1-v)$ and
+$t_c=(t_0+t_1)/2$, where $c=1/2$.
+
+Given $r$ the endpoint laws are $\alpha_{i,r}/m_r$. Matching the same path and $v$ gives
+calibration and an increasing affine relation between the scalar
+coordinates $J_{t_i}U$ (both slopes are $\varepsilon A_i\ell>0$).
+Hence every optimal pair has the same $v$ at both ends and length
+in $I_\varepsilon=[(1-\varepsilon(A_0+A_1))l_-,l_+]$.
+Every midpoint lies in $Z_r$ almost surely. Indeed append the original
+prefix and suffix to the new segment. The three speeds equal $\ell$
+and the total scalar increment is $\ell$, so the resulting path
+belongs to $\mathcal H$ and reaches the midpoint at $t_c$.
+
+Contact potentials for these conditional laws can be
+taken from the scalar affine map $y'=ax'+b$, $a>0$. The inequality
+$2x'(y'-b)\le a(x')^2+(y'-b)^2/a$ bounds the cross term of the
+scalar squared cost with equality precisely on this map. Thus even
+on the compact supports all contacts are calibrated with lengths
+in $I_\varepsilon$. By Lemma~\ref{getvol} at $M=N$ and H\"older
+on $Z_r$, restoring the common mass gives
+\[
+ \m(Z_r)^{1/N}m_r^q\ge
+ (\min_{I_\varepsilon} S_N)\sum_i R_N(\alpha_{i,r}).
+\]
+No measurable choice of conditional plans is involved. In
+\eqref{window} use the sum norm and
+$b_i^\varepsilon=(h_i/h_c)^{1/N}\min_{I_\varepsilon} S_N$,
+where $h_i=\varepsilon A_i$, $h_c=(h_0+h_1)/2$.
+Since $w(i)=1/J_i$, the cap parameters in Lemma~\ref{transfer}
+are $U_i/J_i$. Thus \eqref{wlimit} gives
+\[
+ \m(Y_{1/2})^{1/N}\ge S_N(l_*)\sum_i
+ \left(\frac{2 A_i U_i}{(A_0+A_1)J_i}\right)^{1/N}.
+\]
+Taking $A_i=(U_i/J_i)^{1/D}$ and raising to $p$ gives
+\[
+ \m(Y_{1/2})^{1/D}\ge C_N(l_*)\sum_i (U_i/J_i)^{1/D},
+ \qquad C_N(l)=\tfrac12(2S_N(l))^{N/D}.
+\]
+
+\textbf{One absolutely continuous midpoint.}
+On the original supports the calibrated midpoint triples with
+ratio $k$ and lengths in $I$ are rectangular. At a common midpoint
+the scalar values of both ends are fixed, so crossed paths again
+attain the scalar bound. Apply Lemma~\ref{av} on each compact
+rectangle with $d=D$, coefficients $P_i=C_N(l_*)J_i^{-1/D}$ and
+the two inverse-density allocations of Lemma~\ref{getvol} for the
+given coupling $\pi$. The preceding volume estimate verifies its
+hypothesis. With $W=(\sum_iP_i\rho_i(x_i)^{-1/D})^D$ in
+Lemma~\ref{ordered}, unit weights and \eqref{powerord}
+give one absolutely continuous midpoint $\nu$ satisfying
+\[
+ R_N(\nu)\ge\int\left(\sum_i P_i\rho_i(x_i)^{-1/D}\right)^q\dd\pi,
+ \qquad V(\nu)\ge\sum_i P_i V(\mu_i).
+\]
+Here $\rho_i$ are the original endpoint densities. The second inequality
+uses the reverse triangle inequality in $L^q(\pi)$ for nonnegative
+functions, since $q/D=1/N$.
+
+\textbf{Subdivision.} For $h=1/n$ use the vectors
+$W_i=j_{ih}^{-1/D}V(\mu_{ih})$ of joining geodesics with
+absolutely continuous grid laws. A reduced geodesic gives one
+competitor and $0<W_i\le\max_t j_t^{-1/D}\m(Q)^{1/D}$ on a common
+compact ball $Q$. At node $i$ the two neighbors admit a calibrated
+coupling with dilation $j_{(i+1)h}/j_{(i-1)h}$ and lengths in $2hI$.
+The local construction gives an absolutely continuous replacement
+midpoint. Keeping the other nodes preserves their step distances
+and total length, hence still gives a joining geodesic.
+The two normalizing factors $J_0,J_1$ are
+$j_{(i-1)h}/j_{ih},j_{(i+1)h}/j_{ih}$ by affinity.
+Thus the new value is at least $C_N(2hl_*)(W_{i-1}+W_{i+1})$.
+For these vectors the replacement factor is $1/(2d_n)$ with
+$d_n=(2C_N(2hl_*))^{-1}=c_{K/N}(hl_*)^{N/D}
+=1-\kappa h^2/2+O(h^4)$, $\kappa=Kl_*^2/D<\pi^2$.
+Choose a vector within $h^3$ of the supremum of the sum of the
+interior logarithms. Then $W_{i-1}+W_{i+1}\le2e^{h^3}d_nW_i$.
+For $\lambda<\kappa$ let $y$ solve $y''+\lambda y=0$ with
+the same end values. It is positive. Since
+$y((i-1)h)+y((i+1)h)=2c_\lambda(h)y(ih)$ and
+$c_\lambda(h)>e^{h^3}d_n$ eventually, the minimum of $W_i/y(ih)$
+is at an end. Thus $W_i\ge y(ih)$. On a common compact ball take
+one uniformly converging subsequence of geodesics by Arzel\`a--Ascoli.
+At nodes tending to $t$, upper semicontinuity of $V$ and then
+$\lambda\uparrow\kappa$ give \eqref{dilbound}. Only the absolutely
+continuous part of the limiting intermediate law is needed.
+Scaling follows from $pq=1$.
+\end{proof}
+
+\subsection{Exterior windows and the support estimate}\label{support}
+Fix the times in Theorem~\ref{volmain}. Use a closed speed interval
+$I=[l_-,l_+]$ with $l_->0$, $(b-a)l_+<d_D$ and put
+$B_i=\min_I S_i$ for $i=0,1$. Take compact $E,F$ in the two
+slices with speeds in $I$. Suppose probabilities $f_a\m,f_b\m$
+on $E,F$ admit a coupling in $C_{ab}$ and satisfy, for $A,B>0$,
+\begin{equation}\label{bud}
+ f_a\le w_s(a,\cdot)/A,\qquad f_b\le w_s(b,\cdot)/B .
+\end{equation}
+We prove
+\begin{equation}\label{supportbound}
+ \int_{Z_c(E,F)} w_s(c,z)\dd\m(z)
+ \ge (B_0 A^{1/D}+B_1 B^{1/D})^D .
+\end{equation}
+
+Use the compact family $\mathcal H$ of contact paths restricted
+to $[a,b]$ with ends in $E,F$. Then $Y_c=Z_c(E,F)$.
+By Lemma~\ref{inner} this family carries a reduced plan. Apply
+Lemma~\ref{transfer} with $\Lambda(t,x)=\Phi_s^t(x)$ and the original
+extension of $w_s$ from Lemma~\ref{reg}. In particular the regular
+times do not depend on $E,F$.
+
+Put $a'=a+2\varepsilon$, $b'=b-2\varepsilon$,
+$c'=(1-\theta)a'+\theta b'$. For $i=a,b,c$ let
+\[
+ t_i(v)=s+v(i'-s),\quad 1-\varepsilon\le v\le1+\varepsilon,
+ \qquad I_i^\varepsilon=t_i([1-\varepsilon,1+\varepsilon]),
+ \quad h_i=2\varepsilon |i'-s|.
+\]
+For small $\varepsilon$ all three windows are inside $[a,b]$,
+and $t_c(v)=(1-\theta)t_a(v)+\theta t_b(v)$.
+Use the same path and uniform $v$ at both ends.
+
+For a label $r$ let $P_r=\{\gamma_s:\gamma\in\G,\
+\Phi_s^s(\gamma_s)=r\}$. For nonempty $P_r$ define
+$u_r=\operatorname{dist}(\cdot,P_r)$ when $s<a$ and
+$u_r=-\operatorname{dist}(\cdot,P_r)$ when $s>b$.
+On a path with this label,
+\[
+ u_r(\gamma_t)=(t-s)|\dot\gamma|\qquad(a\le t\le b).
+\]
+Indeed the actual point at $s$ gives the upper distance bound
+and \eqref{contact} with any other point of $P_r$ gives the lower
+one. Given the label, matching the same path and $v$ at both ends
+calibrates the distance by $u_r$ with dilation $k=(b'-s)/(a'-s)>0$,
+$k\ne1$. Hence every optimal recoupling has
+$u_r(y)=ku_r(x)$ and $d(x,y)=u_r(y)-u_r(x)$.
+
+\textbf{Exact location.}
+Represent such a pair by $x=\gamma^0_{t_a(v_0)}$,
+$y=\gamma^1_{t_b(v_1)}$ on original paths of label $r$, extended to
+$\G$. This is possible almost surely by conditioning. Take any point
+$z$ at fraction $\theta$ on a minimizing segment between them.
+If $s<a$, put $p_0=\gamma^0_s$. Then
+\[
+ d(p_0,x)+d(x,y)=u_r(y)\le d(p_0,y).
+\]
+Equality follows. Since $p_0$ and $\gamma^1_s$ have the same
+potential and the same distance to $y$, \eqref{contact} extends
+the broken path through $x,z$ to a contact path of label $r$
+and speed $|\dot\gamma^1|\in I$. The fraction up to $x$ is $1/k$,
+placing $x,z$ at $t_a(v_1),t_c(v_1)$. If $s>b$, use $p_1=\gamma^1_s$
+and $d(x,y)+d(y,p_1)=-u_r(x)\le d(x,p_1)$ instead. The segment
+from $x$ to $p_1$ has the speed of $\gamma^0$, with $y,z$ at
+$t_b(v_0),t_c(v_0)$. In fact $v_0=v_1$ by injectivity of the
+label on the time fiber of $x$ or $y$, respectively, so the two
+original speeds agree by calibration.
+Now attach the prefix of $\gamma^0$ and suffix of $\gamma^1$ at
+these common parameter values. Indeed the new segment has length
+$(t_b(v_0)-t_a(v_0))|\dot\gamma^0|$ and equality in \eqref{contact}
+by the common label and speed. Adding the two outer action equalities
+therefore gives a contact path retaining its original ends in $E,F$
+at $a,b$. Hence $z\in Z_r$ exactly.
+
+\textbf{Cancellation of the widths.}
+Let $B_i^\varepsilon$ denote the minima defining $B_i$ with the
+length interval $(b-a)I$ replaced by
+$[(1-\varepsilon)(b'-a')l_-,(1+\varepsilon)(b'-a')l_+]$.
+They tend to $B_i$ and the new interval remains subcritical.
+In Lemma~\ref{dilation}, $k=h_b/h_a$ and $j_\theta=h_c/h_a$.
+Since the law at fraction $\theta$ is carried by $Z_r$,
+H\"older bounds its $R_N$ by $\m(Z_r)^{1/N}m_r^q$ even in the
+presence of a singular part. Thus \eqref{dilbound} gives exactly
+\eqref{window} with the $\ell^p$ norm and
+$b_a^\varepsilon=(B_0^\varepsilon)^{1/p}$,
+$b_b^\varepsilon=(B_1^\varepsilon)^{1/p}$, since $p/N=1/D$.
+Raise \eqref{wlimit} to $N$ to obtain \eqref{supportbound}.
+
+\subsection{Proof of the volume comparison}\label{finish}
+On the speed interval of Section~\ref{support} use
+$\nu_i=w_s(i,\cdot)\m|_{X_i}$ for $i=a,b,c$.
+Apply Lemma~\ref{av} to the contact triples restricted to $E,F$
+with measures $\nu_a,\nu_b,\nu_c$, exponent $D$ and coefficients
+$B_0,B_1$. Its hypothesis is \eqref{supportbound} for all compact
+subrectangles. For $\tau=\pi|_{E\times F}$ take
+\[
+ \xi^0=\frac{w_s(a,x)}{\rho_a(x)}\tau,\qquad
+ \zeta^0=\frac{w_s(b,y)}{\rho_b(y)}\tau.
+\]
+These measures are equivalent by Lemma~\ref{reg}, with constrained
+marginals bounded by $\nu_a,\nu_b$. Thus even for $D=1$ we have
+\begin{equation}\label{volweighted}
+ \int_{Z_c(E,F)}w_s(c,z)\dd\m(z)\ge
+ \int\left[B_0(w_s(a,x)/\rho_a(x))^{1/D}
+ + B_1(w_s(b,y)/\rho_b(y))^{1/D}\right]^D\dd\tau .
+\end{equation}
+
+\textbf{Removing the squared speed.}
+For a compact subset of $I$ restrict both endpoint sets to its
+speed preimages. This restricts the middle image by exactly the
+same speeds. Hence \eqref{volweighted} is domination of finite
+measures on $I$ after pushforward by speed, by inner regularity.
+Integrate $l^{-2}$ against both measures. This cancels $L_c^2$
+on the left and $L^2$ on the right, also on any Borel subset.
+Partition into disjoint intervals of vanishing mesh, using the
+minima on their closures. Uniform convergence of the coefficients
+and domination by a constant times $\rho_a^{-1}+\rho_b^{-1}$
+give \eqref{voltarget} on $I$. Exhaust the positive subcritical
+range and use monotone convergence.
+
+\begin{lemma}[Diameter from one exterior anchor]\label{diameter}
+If $K>0$, then $\operatorname{diam}X\le d_D$.
+\end{lemma}
+\begin{proof}
+Otherwise take normalized restrictions to two bounded balls
+separated by $l_0>d_D$. Fix a dynamical realization $\eta$ of
+a reduced geodesic between them. Its interior laws are absolutely
+continuous. Choose outer optimal potentials on the compact supports,
+and let $R$ bound the speeds of the entire contact family.
+Choose $a<c$ in $G$ with $(1-a)l_0>d_D$ and $(c-a)R<d_D$.
+Fix $s\in(0,a)$.
+
+For $b\in G\cap(c,1)$ put
+\[
+ g_b(l)=
+ \left(\frac{\sin((b-c)l\sqrt{K/D})}
+ {\sin((b-a)l\sqrt{K/D})}\right)^D
+ \quad\text{if }0<(b-a)l<d_D,
+\]
+and zero otherwise. Apply Theorem~\ref{volmain} with $E=X_a$,
+$F=X_b$ and $\pi=(e_a,e_b)_\#\eta$. Drop the second term inside
+the power and enlarge the domain on the left. Writing
+$(e_a)_\#\eta=\rho_a\m$ gives
+\[
+ \int g_b(\ell)\frac{D_s(a,\gamma_a)}{\rho_a(\gamma_a)}\dd\eta
+ \le \int_{X_c\cap\{L_c>0\}}D_s(c,z)\dd\m(z)<\infty .
+\]
+The right side is independent of $b$, as is the weight
+$D_s(a,\gamma_a)/\rho_a(\gamma_a)$, positive and finite
+$\eta$-almost surely. Integrate over $G\cap(c,1)$ and use Tonelli.
+For every $l\in[l_0,R]$, $b_*=a+d_D/l$ lies in $(c,1)$.
+As $b\uparrow b_*$ the numerator tends to a strictly positive
+number and the denominator vanishes linearly. Thus $g_b(l)$
+has divergent integral even on the regular times, since $D\ge1$.
+This contradicts the integrated bound.
+\end{proof}
+
+\section{From transverse volume to the full condition}
+\subsection{A two-time contact inequality}\label{productsec}
+We now use the same contact set but no curvature hypothesis.
+Write $z_t(x)=\partial_t L_t(x)/L_t(x)$ at moving points of
+fiber differentiability, always holding the spatial point fixed.
+Then $D_s(t,x)=1+(t-s)z_t(x)$.
+
+\begin{theorem}[Endpoint product for prescribed couplings]\label{prod}
+For each $t\in G$ there is a Borel null set $N_t\subset X_t$
+such that for every $a<b$ in $G$ and every moving contact pair
+$(x,y)\in C_{ab}$ outside the two endpoint null sets,
+\begin{equation}\label{xy}
+ X=D_b(a,x)=1-(b-a)z_a(x),\qquad
+ Y=D_a(b,y)=1+(b-a)z_b(y),\qquad XY\ge1 .
+\end{equation}
+In particular the inequality holds almost surely for every
+coupling in Theorem~\ref{volmain}, including couplings singular with
+respect to a previously selected one.
+\end{theorem}
+\begin{proof}
+Use the good points of Lemma~\ref{reg}, excluding at each regular
+time only a Borel null set where its differentiability conclusions
+may fail. At a good moving point $(t,x)$,
+$\partial_t F(t,x)=L_t(x)^2 z_t(x)$. Since $\varphi_t(x)$ is
+locally Lipschitz in time, integration of its right derivative gives
+\[
+ \varphi_{t+h}(x)=\varphi_t(x)+
+ \tfrac12 L_t(x)^2\big(h+z_t(x)h^2\big)+o(h^2)
+\]
+for unrestricted $h$. Put $\Delta=b-a$ and $l=d(x,y)/\Delta$.
+For all small $u,v$ the function
+\[
+ \frac{\Delta^2 l^2}{2(\Delta+v-u)}
+ -\varphi_{a+u}(x)+\varphi_{b+v}(y)
+\]
+is nonnegative by \eqref{contact} and vanishes at zero. Its
+quadratic term is $l^2(Xu^2-2uv+Yv^2)/(2\Delta)$, so $XY\ge1$.
+\end{proof}
+
+\subsection{Simultaneous interpolation}\label{induction}
+\begin{theorem}\label{alltimes}
+Let $\rho_0\m,\rho_1\m$ be boundedly supported absolutely continuous
+probabilities and let $\bar\p$ be any dynamical representation
+of a joining geodesic supplied by $\cds(K,N)$. There exists
+one optimal dynamical plan $\p$ with the two joint laws
+$(e_i,\ell)_\#\p=(e_i,\ell)_\#\bar\p$, $i=0,1$, whose time
+marginals $\mu_t$ are absolutely continuous and satisfy
+for every $0<t<1$ and every finite $M\ge N$
+\begin{equation}\label{time}
+ R_M(\mu_t)\ge\int\left[
+ \tau_{K,M}^{(1-t)}(\ell)\rho_0(\gamma_0)^{-1/M}
+ +\tau_{K,M}^{(t)}(\ell)\rho_1(\gamma_1)^{-1/M}
+ \right]\dd\bar\p .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix continuous optimal potentials on the compact endpoint supports
+and the entire contact family $\G$ of Section~\ref{volsec}. The plans
+on $\G$ having the two prescribed endpoint--speed laws form a
+nonempty weakly compact set containing $\bar\p$. For each $t,M$
+the constraint \eqref{time} is closed by \eqref{tests}--\eqref{layer},
+using the absolutely continuous part. We need only realize finitely
+many constraints at a time.
+
+\textbf{Insertion with a fixed right endpoint.}
+Fix regular times $a<b$ and any finite list of regular times
+strictly between them. Write $i(v)=a+(b-a)v$ for time in the
+original coordinates. All subscripts $v$ on laws and functions
+in this construction refer to this normalized interval.
+The length $l=(b-a)\ell$
+is determined on every slice used, including $a,b$. It ranges
+over a compact subcritical interval since for $K>0$,
+$l\le(b-a)d_D<d_D$ by Lemma~\ref{diameter}. Write
+\[
+ A_v=\sigma_{K,D}^{(1-v)}(l),\qquad B_v=\sigma_{K,D}^{(v)}(l),
+ \quad A_0=B_1=1,\quad B_0=A_1=0 .
+\]
+On each slice use the reference measure and ratio
+\[
+ m_v=D_b(i(v),\cdot)\m|_{X_{i(v)}},\qquad
+ s_v=\frac{D_a(i(v),\cdot)}{D_b(i(v),\cdot)} .
+\]
+Here the slices are restricted as above, and both weights equal
+one at stationary points. Lemma~\ref{reg} gives positive upper
+and lower bounds for fixed $a,b$. Affinity and the product
+inequality give
+\begin{equation}\label{orient}
+ \frac1{D_b(i(v),\cdot)}=(1-v)s_v+v,\qquad
+ s_t(x)\le s_u(z)\quad(t<u)
+\end{equation}
+on good contact pairs. Indeed for $i=i(t)<k=i(u)$ one has
+\[
+ s_u(z)-s_t(x)=\frac{b-a}{k-i}
+ \frac{D_k(i,x)D_i(k,z)-1}{D_b(i,x)D_b(k,z)}\ge0
+\]
+by Theorem~\ref{prod}. The exceptional sets are null for the
+individual reference measures, independently of any recoupling.
+
+Let $\nu_0,\nu_1$ be the original laws at $a,b$. Whenever
+$\nu_v=f_v m_v$ has been constructed, set $h_v=f_v^{-1/D}$
+on its positive finite density set and zero elsewhere.
+In particular, writing $\rho_a,\rho_b$ for ordinary densities,
+\begin{equation}\label{ends11}
+ s_0 h_0^D=\rho_a^{-1},\qquad h_1^D=\rho_b^{-1}
+\end{equation}
+almost surely for the respective laws.
+
+Starting with $\bar\p$, insert the nodes in increasing order.
+For a step $t\to u$, $0\le t<u<1$, let $\eta$ be the current
+coupling at $i(t),b$. Put
+\[
+ P=\sigma_{K,D}^{((1-u)/(1-t))}((1-t)l),\qquad
+ Q=\sigma_{K,D}^{((u-t)/(1-t))}((1-t)l).
+\]
+The scalar interpolation equation on the shorter interval gives
+\begin{equation}\label{rec11}
+ A_u=P A_t,\qquad B_u=P B_t+Q .
+\end{equation}
+Theorem~\ref{volmain} on this interval, with exterior anchor
+decreasing to $b$ from above, gives the rectangle inequality
+for $m_u$ and
+\[
+ W=(P h_t(x)+Q h_1(y))^D
+\]
+under $\eta$. Indeed $D_b(i(t),x)$ divided by the ordinary
+density of $\nu_t$ equals $h_t(x)^D$ almost surely. The same
+holds at $b$. The limit uses bounded weights and coefficients
+on these fixed slices and integrable reciprocal densities.
+On the stationary diagonal the submarginals agree and $P+Q=1$,
+giving the comparison there separately. In particular $W$ is
+positive and finite $\eta$-almost surely and integrable.
+
+By Lemma~\ref{ordered} and \eqref{powerord} one contact triple
+law with individual end marginals $\nu_t,\nu_1$ has middle law
+$\nu_u=f_u m_u$ satisfying, for all finite $M\ge N$,
+\begin{equation}\label{step11}
+ \int J(l,s_u)h_u^{D/M}\dd\nu_u
+ \ge \int J(l,s_t)(P h_t+Q h_1)^{D/M}\dd\eta
+\end{equation}
+for every bounded nonnegative Borel $J(l,s)$ nondecreasing in $s$.
+Indeed \eqref{orient} orders the tests off the two null cylinders.
+We may clip $s$ to the bounded range of the ratios.
+
+Lift the triple law to contact segments by compact selection and
+glue to the current prefix and suffix at $i(t),b$ by disintegration.
+The pairing may change. The sum of the three actions is the sum
+of the potential drops, hence $\varphi(\gamma_0)+\chi(\gamma_1)$.
+This is at most half the squared outer distance, itself bounded by
+the sum of actions. Equality gives a contact path. The retained
+outer legs have positive durations, so each determines the total
+speed. Both endpoint--speed laws and all earlier nodes are preserved.
+
+\textbf{Induction.}
+Fix $M$ and write $j=D/M$, $e=1/M$, $g=1-N/M$. Put
+$H(x,y,z)=x^g y^e z^j$ on the nonnegative octant, omitting the
+first factor if $g=0$. Since $g+e+j=1$, $H$ is homogeneous and
+superadditive by H\"older. At every constructed $v<1$ we claim
+for all bounded nonnegative Borel functions $\alpha,\beta,\lambda$
+of $l$ that
+\begin{align}
+ &\int H(\alpha+\beta B_v,\alpha s_v+\beta B_v,\lambda h_v)\dd\nu_v
+ \notag\\
+ &\quad\ge\int H(\alpha,\alpha s_0,\lambda A_v h_0)\dd\nu_0
+ +\int B_v H(\beta,\beta,\lambda h_1)\dd\nu_1 .\label{invariant}
+\end{align}
+At $v=0$ this is equality. For $v=u$ the left integrand is
+$J(l,s_u)h_u^j$ with $J(l,s)=H(\alpha+\beta B_u,\alpha s+\beta B_u,\lambda)$,
+an admissible test. By \eqref{step11} and \eqref{rec11} the left
+side dominates the integral under $\eta$ of $H$ evaluated on the sum
+\[
+ (\alpha+P\beta B_t,\alpha s_t+P\beta B_t,P\lambda h_t)
+ +Q(\beta,\beta,\lambda h_1).
+\]
+Separate by superadditivity. The first term uses only $\nu_t$,
+so apply \eqref{invariant} there with $(\alpha,P\beta,P\lambda)$.
+The second uses only $\nu_1$. Homogeneity combines the right-end
+coefficients into $PB_t+Q=B_u$, while the left uses $PA_t=A_u$.
+This proves the claim without choosing any law anew.
+
+At a selected $0<v<1$ take $(\alpha,\beta,\lambda)=(1-v,v/B_v,1)$, bounded
+by compact subcriticality for this fixed $v$. By \eqref{orient} the
+left side is $R_M(\nu_v)$. By \eqref{ends11} the two terms on the
+right integrate the ordinary inverse density powers at $a,b$ with
+coefficients $r^{1-j}(\sigma_{K,D}^{(r)}(l))^j$ for $r=1-v,v$.
+These coefficients are $r^{1-N/M}(\tau_{K,N}^{(r)}(l))^{N/M}$
+and by \eqref{coeffs} dominate $\tau_{K,M}^{(r)}(l)$.
+The outer legs at $a,b$ are unchanged, so $\bar\p$ gives both
+end laws with their lengths. Consequently, writing $v=(i-a)/(b-a)$ at a selected time $i$,
+\begin{align}
+ R_M(\nu_v)\ge\int\big[&
+ \tau_{K,M}^{(1-v)}((b-a)\ell)\rho_a(\gamma_a)^{-1/M}
+ \notag\\
+ &+\tau_{K,M}^{(v)}((b-a)\ell)\rho_b(\gamma_b)^{-1/M}
+ \big]\dd\bar\p .\label{node11}
+\end{align}
+
+\textbf{Compactness.}
+Approximate the finitely many requested times by regular interior
+nodes $i_n$ in their original order, with regular anchors
+$a_n\downarrow0$, $b_n\uparrow1$. Take one weak limit of the plans
+just constructed along a subsequence. Uniform speed bounds give
+weak convergence at the moving nodes to the requested marginals.
+By Section~\ref{dil} the original reduced geodesic has $L^1$
+density convergence at both ends. The continuous approximation in Section~\ref{passage} therefore gives
+$L^1(\bar\p)$ convergence of the two evaluated inverse powers
+at exponent $1/N$. Pass to almost sure convergence along a further
+subsequence, which gives all $1/M$ by taking powers. In \eqref{node11}
+the coefficients converge in $[0,\infty]$, including divergence at
+the positive cutoff when $M=N$. The limiting inverse densities are
+positive almost surely. Fatou on the right and upper semicontinuity
+on the left give all the requested constraints.
+
+The finite intersection property now gives one plan satisfying \eqref{time} for every
+$t,M$. As $M\to\infty$ the right side has lower limit at least
+one by Fatou, while the left tends to the absolutely continuous
+mass by domination by $1+\rho_t$ on the common ball. Thus every law
+is absolutely continuous. Each endpoint term uses just one preserved
+joint law, so the resulting plan itself induces the comparison.
+\end{proof}
+
+\begin{corollary}[Critical length]\label{strict}
+If $K>0$, every optimal coupling between absolutely continuous
+probabilities gives zero mass to $\{d(x,y)=d_D\}$.
+\end{corollary}
+\begin{proof}
+Otherwise normalize its restriction to that set. The restriction
+is optimal for its own marginals, since an improvement could be
+inserted in the original coupling. These marginals are absolutely
+continuous with bounded support by Lemma~\ref{diameter}.
+Their Wasserstein distance equals $d_D$, so every optimal coupling
+between them has distance $d_D$ almost surely by the diameter bound.
+This contradicts Theorem~\ref{alltimes} at $M=N$ and $t=1/2$.
+\end{proof}
+
+\subsection{Volume for a prescribed coupling}\label{combine}
+The grid construction can change the pairing. Here we retain
+the prescribed coupling on the right of a single volume comparison.
+This consequence is independent of the grid argument.
+In the notation of Theorem~\ref{volmain} define
+\[
+ W(x,y)=\left[
+ \tau_{K,N}^{(1-\theta)}(\Delta L)\rho_a(x)^{-1/N}
+ +\tau_{K,N}^{(\theta)}(\Delta L)\rho_b(y)^{-1/N}
+ \right]^N,\qquad \Delta=b-a .
+\]
+
+\begin{corollary}[Full coefficients at a prescribed section]\label{volsharp}
+For every Borel $I\subset[0,\infty)$,
+\begin{equation}\label{fullvol}
+ \m(Z_c(E,F)\cap\{L_c\in I\})
+ \ge\int_{(E\times F)\cap\{L\in I\}} W\dd\pi .
+\end{equation}
+\end{corollary}
+\begin{proof}
+All realized lengths $\Delta L$ are uniformly subcritical by
+compactness and, for $K>0$, Lemma~\ref{diameter} and $\Delta<1$.
+Work first on the moving part of $I$. In
+Theorem~\ref{volmain} pass to $s\uparrow a$ from below and $s\downarrow b$
+from above by dominated convergence. The weights are affine in
+$s$ and bounded on the fixed slices. The right integrands are
+dominated by a constant times $\rho_a^{-1}+\rho_b^{-1}$ under
+$\pi$. These limits are taken after the exterior construction.
+Combine with multipliers $1-\theta,\theta$. The two limits use a common set of regular times.
+The left weight is exactly $(1-\theta)D_a(c,z)+\theta D_b(c,z)=1$ on the moving
+slice. Both right sides use the same $\pi$. Put
+$U=S_0(L)\rho_a(x)^{-1/D}$ and $V_*=S_1(L)\rho_b(y)^{-1/D}$.
+At almost every pair their combined integrand is
+\begin{align*}
+ &(1-\theta)(U+Y^{1/D}V_*)^D+\theta(X^{1/D}U+V_*)^D\\
+ &\quad\ge(1-\theta+\theta X)(U+X^{-1/D}V_*)^D\\
+ &\quad\ge\left[(1-\theta)^{1/N}U^{D/N}
+             +\theta^{1/N}V_*^{D/N}\right]^N=W .
+\end{align*}
+First lower $Y$ to $1/X$ by Theorem~\ref{prod}. The two
+exceptional endpoint sets are null for the respective marginals
+even when $\pi$ is singular relative to a different coupling.
+For the second inequality apply H\"older with exponents $N,N/D$
+to the vectors
+\[
+ ((1-\theta)^{1/N},(\theta X)^{1/N}),\qquad
+ (U^{D/N},(X^{-1/D}V_*)^{D/N}).
+\]
+Their scalar product is independent of $X$.
+
+If $0\in I$, add the stationary contribution. On stationary pairs $x=y$ the two marginal restrictions
+are identical, since zero speed is determined at either end.
+The densities agree almost everywhere there, so $W=1/\rho_a$
+on those pairs. Their integral is bounded by the volume of the
+stationary part of $E\cap F$, disjoint from the moving section.
+\end{proof}
+
+\section{Low dimensions and conclusion of the equivalence}\label{lowsec}
+
+
+\begin{theorem}[Low dimensions]\label{low}
+Let $1\le N<2$ and $K\in\R$. Under the standing assumptions,
+suppose that $X$ satisfies $\cds(K,N)$. Then $X$ satisfies
+$\mathrm{CD}(K,N)$ with the zero-distance
+convention $\tau_{K,1}^{(t)}(0)=t$. For each admissible endpoint
+pair the unique optimal dynamical plan realizes all the inequalities.
+For $K>0$ and $N=1$ the space consists of a single point.
+\end{theorem}
+\noindent The numbered references to \cite{ES,EKS,RS,Li} in this
+proof use the linked preprint versions.
+\begin{proof}
+\textbf{A dimension estimate directly from the reduced condition.}
+Fix $N<n<2$. Section~2 at dimension $n$ gives properness,
+geodesicity and Gaussian integrability. Fix $R\ge1$, $x\in B_R(o)$,
+$0<r<1$, and take normalized restrictions to $B_R(o)$ and
+$B_{r/4}(x)$. All endpoint distances are at most $3R$. At time
+$1-\delta$, $\delta=r/(8R)$, each realizing path lies in $B_r(x)$
+since $3R\delta+r/4<r$. For $l\le3R$,
+$\sigma_{K,n}^{(\delta)}(l)\ge c_R\delta$ with $c_R=1$ for
+$K\ge0$ and $c_R=w/\sinh w$, $w=3R\sqrt{-K/n}$, otherwise.
+The first term in \eqref{definitions} and H\"older yield
+\[
+ \m(B_r(x))^{1/n}\ge R_n(\mu_{1-\delta})
+ \ge c_R\delta\,\m(B_R(o))^{1/n}.
+\]
+Packing disjoint $r/2$-balls in $B_{R+1}(o)$ therefore bounds
+the size of an $r$-separated set in $B_R(o)$ by $O_R(r^{-n})$.
+Maximal such sets give covers, hence $\dim_{\mathrm H}X\le N$
+by exhaustion and $n\downarrow N$.
+
+\textbf{Quadratic Cheeger energy.}
+The reference measure is Radon. By \cite[Theorem 1.5 and
+Proposition 4.13]{ES} there is a $2$-weak differentiable structure
+whose charts have dimension at most $\dim_{\mathrm H} X<2$.
+Every norm in dimension zero or one is induced by an inner product.
+Thus \cite[Corollary 6.7(ii)]{ES} gives infinitesimal Hilbertianity.
+The Newtonian minimal gradient used here agrees almost everywhere
+with the minimal relaxed slope defining Cheeger energy by
+\cite[Theorem 7.4 and Section 8.2, preprint version]{AGS},
+including for locally finite measures.
+
+\medskip\noindent
+\textbf{From reduced to full for $1<N<2$.}
+The reduced hypothesis matches \cite[Definition 3.9]{EKS}.
+Indeed bounded endpoints give bounded intermediate supports by gluing,
+and the interior inequality excludes cutoff pairs almost surely for
+the comparison coupling. By full support and quadraticity,
+\cite[Theorem 3.17(i)$\Rightarrow$(iii) and Lemma 2.15]{EKS} give an
+$\mathrm{EVI}_K$ entropy flow from every point of $\mathcal P_2(X)$.
+
+To see strong $\mathrm{CD}(K,\infty)$, take any $W_2$-geodesic
+$\mu_t$ with finite-entropy ends. For fixed $0<t<1$ start the flow
+$\eta_s$ at $\mu_t$. Put
+\[
+ A(s)=(1-t)W_2^2(\eta_s,\mu_0)+tW_2^2(\eta_s,\mu_1)
+ \ge A(0)=t(1-t)W_2^2(\mu_0,\mu_1).
+\]
+The bound follows from the triangle inequality. Combining the two
+evolution inequalities gives almost everywhere
+\[
+ \tfrac12 A'(s)+\tfrac K2 A(s)+\E(\eta_s)
+ \le (1-t)\E(\mu_0)+t\E(\mu_1).
+\]
+Integrate from $\varepsilon$ to $h$, then let $\varepsilon\downarrow0$.
+Entropy is bounded below near zero by Section~1 and $A$ is continuous.
+Drop the nonnegative increment, divide by $h$ and let $h\downarrow0$.
+Lower semicontinuity gives
+$\E(\mu_t)\le(1-t)\E(\mu_0)+t\E(\mu_1)-K A(0)/2$.
+
+By Rajala--Sturm \cite[Theorem 1.1 and Corollary 1.4]{RS} the space is
+essentially nonbranching and two absolutely continuous $\mathcal P_2$
+endpoints determine a unique optimal dynamical plan. For bounded
+endpoints every optimal coupling lifts by compact selection and every
+joining geodesic has a dynamical representation. Thus the reduced
+comparison uses the inducing coupling.
+
+Fix $K'<K$. For $0<r<1$, put $F_r(z)=\log(b_r(z)/r)$.
+By Section~1, $F_r(z)=(1-r^2)(z/6+O(z^2))$ uniformly for $|z|\le1$.
+Indeed $F_r'(0)=(1-r^2)/6$ and after division by $1-r^2$ the second
+derivative series is bounded by $C\sum_{k\ge1} k^{-4}$. Hence for
+small $l$, uniformly in $r$ and $M\ge N>1$,
+\[
+ \log\frac{\sigma_{K,M}^{(r)}(l)}{\tau_{K',M}^{(r)}(l)}
+ =\frac{(1-r^2)l^2}{M}
+ \left(\frac{K-K'}6+O_{K,K',N}(l^2)\right)\ge0 ,
+\]
+using $M-1\ge N-1$. Small balls therefore give
+$\mathrm{CD}_{\rm loc}(K',N)$ in \cite[Definition 2.2]{Li}.
+The measure is locally finite and its support a length space, so
+\cite[Theorem 1.1]{Li} gives $\mathrm{CD}(K',N)$ globally.
+For each admissible pair uniqueness fixes the plan as $K'\uparrow K$.
+Fatou gives the full comparison at $K$, including infinite cutoffs.
+
+\medskip\noindent
+\textbf{The endpoint $N=1$.}
+The hypothesis implies $\cds(K,n)$ for every $1<n<2$, so the
+preceding case gives $\mathrm{CD}(K,n)$ for all these $n$.
+For a fixed endpoint pair, uniqueness already at $n=3/2$
+identifies the plans for all $n$. Thus the full comparisons
+hold on one plan for every finite $M>1$ and every interior time.
+
+For $K>0$, two distinct points would admit bounded balls with
+positive separation $d_0$. Choose $1<n<2$ so close to one that
+$\pi\sqrt{(n-1)/K}<d_0$. The full comparison at dimension $n$
+between the normalized restrictions has infinite right side
+and finite left side, a contradiction. On a singleton all
+transport distances are zero, so the declared coefficient
+gives equality also at dimension one.
+
+For $K\le0$, fix $0<t<1$. At $K=0$ the full coefficient equals
+$t$. For $K<0$, $l>0$, put $u=l\sqrt{-K/(M-1)}$. Then
+\[
+ \log\tau_{K,M}^{(t)}(l)
+ =\frac{\log t}{M}+\frac{M-1}{M}
+ \left(-(1-t)u+\log\frac{1-e^{-2tu}}{1-e^{-2u}}\right).
+\]
+Since $(M-1)u\to0$, the limit as $M\downarrow1$ is $\log t$.
+At $l=0$ the coefficient equals $t$ throughout. On a bounded
+region containing the intermediate support, $\rho_t^{1-1/M}$
+converges to $\mathbf 1_{\{\rho_t>0\}}$ and is dominated by
+$1+\rho_t$. Dominated convergence on the left and Fatou's lemma
+on the nonnegative right side yield the required dimension-one
+comparison on the same plan.
+\end{proof}
+
+\paragraph{Convention at the singleton.}
+If $\tau_{K,1}^{(t)}(0)$ is instead defined to be $+\infty$
+for $K>0$ and the comparison at $M=1$ is required even for
+identical endpoints, a unit point mass satisfies the reduced
+condition but fails that full condition. This is the only
+exception under this alternative convention. With comparisons
+only at $M>1$ when $N=1$, the singleton again satisfies the
+condition.
+
+\begin{proof}[Conclusion of Theorem~\ref{equiv}]
+Theorems~\ref{alltimes} and~\ref{low} prove the full inequality with the
+inducing plan's own coupling. Inequality \eqref{coeffs} proves
+the converse, and Theorems~\ref{main} and~\ref{reverse} give
+the entropic equivalence in the stated ranges.
+\end{proof}
+
+\section{Tensorization for arbitrary curvature}\label{tensorsec}
+\newcommand{\CD}{\mathrm{CD}}
+\newcommand{\CE}{\mathrm{CD}^{e}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Ptwo}{\mathcal P_2}
+
+\newcommand{\W}{W_2}
+The entropic product proof uses only the preliminaries of Section~1
+and the following factor assumptions.
+All spaces are complete separable metric spaces with full-support Borel
+measures satisfying, for some base point $o$ and some $\alpha>0$,
+\begin{equation}\label{gauss}
+0<Z=\int e^{-\alpha d(o,x)^2}\,d\m(x)<\infty .
+\end{equation}
+The measures may be infinite. Products carry the product measure and
+the square root of the sum of the squared distances. We use the finite
+entropy formulation of \cite{EKS} and set $\CE(K,\infty)=\CD(K,\infty)$
+in the displacement convexity sense specified below.
+
+\begin{theorem}\label{tensor}
+Let $X,Y$ satisfy $\CE(K_X,N)$ and $\CE(K_Y,M)$, respectively, where
+$K_X,K_Y\in\R$ and $N,M\in[1,\infty]$. Then $X\times Y$ satisfies
+\[
+\CE(\min\{K_X,K_Y\},N+M).
+\]
+
+More precisely, fix two finite-entropy laws in $\Ptwo(X\times Y)$ at
+distance $W$ and any optimal coupling with coordinate squared costs
+$x^2,y^2$. Put $P=N+M$ and
+\[
+ R=K_Xx^2+K_Yy^2,\qquad x^2+y^2=W^2 .
+\]
+There is an optimal dynamical plan retaining these two costs
+whose time marginals have continuous negative relative entropy $H_t$
+and densities continuous in $L^1$ with respect to time.
+For every $0\le a<b\le1$ and $0\le t\le1$ put
+$s=(1-t)a+tb$ and $R_{ab}=(b-a)^2R$. If $P<\infty$ then
+$R/P<\pi^2$ and
+\[
+ e^{H_s/P}\ge b_{1-t}(R_{ab}/P)e^{H_a/P}
+                   +b_t(R_{ab}/P)e^{H_b/P},
+\]
+with coefficients as in Section~\ref{conditionalSec}. If $P=\infty$ then
+\[
+ H_s\ge(1-t)H_a+tH_b+\tfrac12t(1-t)R_{ab}.
+\]
+The original endpoint coupling may change.
+\end{theorem}
+
+\begin{corollary}[Finite-dimensional tensorization]\label{ordinary}
+Let $1\le N,M<\infty$ and $K=\min\{K_X,K_Y\}$. In the bounded-support
+formulation of Section~\ref{definitionssec}, we have
+\begin{align*}
+ \CD^*(K_X,N)\ \text{on }X,\quad\CD^*(K_Y,M)\ \text{on }Y
+ &\ \Longrightarrow\ \CD^*(K,N+M)\ \text{on }X\times Y,\\
+ \CD(K_X,N)\ \text{on }X,\quad\CD(K_Y,M)\ \text{on }Y
+ &\ \Longrightarrow\ \CD(K,N+M)\ \text{on }X\times Y.
+\end{align*}
+In fact either factor may satisfy any one of the three conditions.
+The product satisfies all three. For every boundedly supported
+absolutely continuous endpoint pair one optimal dynamical plan
+realizes both integral comparisons at every time and every allowed
+finite dimension.
+In this corollary finiteness of the reference measures on bounded
+sets suffices in place of \eqref{gauss}.
+\end{corollary}
+
+Sturm's correction \cite{Sturm} identifies a difficulty in earlier
+tensorization arguments involving mutual singularity of transported
+pieces. We allow overlap. For endpoints $(A,C)$ and $(B,D)$ we
+maximize $H(B,C)$ subject to the coordinate costs. This gives
+the sign needed after a single recoupling between the two conditional
+interpolations. We then select one plan by maximizing a weighted
+sum of entropies at dyadic times.
+
+\subsection{Entropy and conditional interpolation}\label{conditionalSec}
+Write $H=-\E$, applied to laws with the corresponding product
+reference measures. With the notation of Section~1,
+\begin{equation}\label{tilt}
+ H(\nu)=-\Ent_{\widehat\m}(\nu)+\alpha\int r^2\,d\nu+\log Z .
+\end{equation}
+On second-moment bounded families a lower bound on $H$ gives
+tightness by the binary entropy inequality for $\widehat\m$ on
+a compact set and its complement. Use a common sufficiently large
+$\alpha$ on products. The chain rule for the tilted probabilities
+then gives finite marginal entropies and integrable conditional
+entropies for finite-entropy laws.
+
+Recall $b_r(z)=s_z(r)/s_z(1)$ from Section~1.
+Fix $0<t<1$, suppressing $t$ in
+\[
+ F_n(a,b;s)=n\log\big(b_{1-t}(s/n)e^{a/n}+b_t(s/n)e^{b/n}\big),
+ \qquad s/n<\pi^2,
+\]
+and put $F_\infty(a,b;s)=(1-t)a+tb+t(1-t)s/2$ without a cutoff.
+Thus $\CE(K,n)$ requires that any two finite-entropy laws in $\Ptwo$
+at distance $l$ admit a constant-speed geodesic with
+$H_t\ge F_n(H_0,H_1;Kl^2)$ for every interior $t$.
+For finite $n$ this includes $Kl^2/n<\pi^2$ by \eqref{goal}.
+
+Each $F_n$ is convex and increasing in its three arguments,
+and translates with a common shift of $a,b$. This follows from
+Section~1 applied to $\log b_r$ and the convexity and monotonicity
+of $(x,y)\mapsto\log(e^x+e^y)$.
+The tangent plane at zero is $F_\infty$, since
+$(\log b_r)'(0)=(1-r^2)/6$. Hence
+\begin{equation}\label{combineprod}
+ F_P(a+c,b+d;s+u)\le F_N(a,b;s)+F_M(c,d;u).
+\end{equation}
+For finite $P=N+M$ use convexity of $F_1$ with weights $N/P,M/P$
+to $(a,b,s)/N,(c,d,u)/M$, which preserves the cutoff.
+For $P=\infty$ use $F_n\ge F_\infty$ and linearity.
+
+\begin{lemma}\label{conditional}
+Suppose $X$ satisfies $\CE(K,n)$. Let $(P,Z_0)$ and $(Q,Z_0)$ have
+finite entropy and second moments, with $P,Q$ in $X$ and a common
+label law on a space satisfying \eqref{gauss}. Set
+\[
+ l^2=\int \W^2(\law(P\mid Z_0=z),\law(Q\mid Z_0=z))\,d\mu_{Z_0}(z).
+\]
+For fixed $0<t<1$ there is a joint law $(P,P_t,Q,Z_0)$ with the given
+two marginals, conditionally optimal between $P,Q$, with
+$d(P,P_t)=t d(P,Q)$ and $d(P_t,Q)=(1-t)d(P,Q)$ almost surely.
+Moreover $Kl^2/n<\pi^2$ for finite $n$ and
+\[
+ H(P_t,Z_0)\ge F_n(H(P,Z_0),H(Q,Z_0);Kl^2).
+\]
+\end{lemma}
+\begin{proof}
+For almost every label the conditional endpoints have finite entropy
+and second moment. Glue optimal couplings through a good time-$t$
+law. Equality in the Wasserstein triangle inequality and in Minkowski's
+inequality gives endpoint optimality and the asserted distance ratios.
+
+For clarity, these triples can be selected measurably. In the product of
+the two endpoint $\Ptwo$ spaces and $\Ptwo(X^3)$ the graph is Borel.
+The conditions are marginal equalities, an optimal cost equality, support
+on the closed intermediate relation, and one Borel entropy inequality.
+The Jankov--von Neumann theorem \cite[Theorem 18.1]{Kec} gives a
+universally measurable selector on the projection. Compose with Borel
+conditional laws on their full-measure finite-entropy domain and take a
+Borel version for the label law. The conditional kernels are Borel
+as maps into $\Ptwo$ on this domain, since the second-moment map
+is Borel and the $\W$ and weak Borel structures there coincide.
+The selected intermediate laws have integrable second moments
+by $r(P_t)\le r(P)+t\,d(P,Q)$ and
+$d(P,Q)\le r(P)+r(Q)$.
+
+Apply Jensen's inequality to $F_n$ of the two conditional entropies
+and $K$ times the conditional squared Wasserstein distance.
+For finite $n$ the strict cutoff holds almost surely and hence in
+the mean. The affine lower bound $F_\infty$ is integrable, and
+\eqref{tilt} bounds the intermediate conditional entropy above by
+an integrable function. Add $H(Z_0)$ using translation equivariance
+and the chain rule $H(P,Z_0)=H(Z_0)+\int H(\law(P\mid Z_0=z))\,d\mu_{Z_0}(z)$.
+\end{proof}
+
+\subsection{Recoupling four pair laws}
+
+\begin{lemma}[Recoupling]\label{recouple}
+Let $A,B$ take values in $X$ and $C,D$ in $Y$.
+Given a law of $(A,C,B,D)$ with $(A,C)$ and $(B,D)$ of finite
+entropy and second moment, there is another law preserving
+\[
+ (A,C),\qquad (B,D),\qquad (A,B),\qquad (C,D)
+\]
+in distribution, under which
+\begin{equation}\label{crossentropy}
+ H(A,D)+H(B,C)\ge H(A,C)+H(B,D).
+\end{equation}
+In particular both terms on the left are finite. The same law satisfies
+\[
+ I(A;D)+I(B;C)\le
+ \min\{I(A;C)+I(B;D),\,I(A;B)+I(C;D)\},
+\]
+where $I$ denotes mutual information.
+\end{lemma}
+\begin{proof}
+On finite alphabets maximize joint Shannon entropy on the nonempty
+compact set of tables with the four given pair laws. Making $A,D$
+independent given $B,C$ preserves those laws and gains
+$I(A;D\mid B,C)$ by the chain rule (cf.\ \cite[Claim 39]{Csirmaz}).
+Thus this gain and, by symmetry, $I(B;C\mid A,D)$ vanish at the
+same maximum. Expanding gives
+\begin{align*}
+ &H(A,D)+H(B,C)-H(A,C)-H(B,D)\\
+ &\quad= I(A;C\mid B,D)+I(B;D\mid A,C)\\
+ &\qquad\quad-I(A;D\mid B,C)-I(B;C\mid A,D)\ge0 .
+\end{align*}
+Equivalently,
+\[
+ I(A;D)+I(B;C)\le I(A;C)+I(B;D).
+\]
+Interchanging $B,C$ in the calculation gives the simultaneous upper
+bound $I(A;B)+I(C;D)$ for the same table.
+
+In general approximate each variable separately in $L^2$ by
+finite-valued Borel functions of that variable, using separability
+and the second moments. Apply the finite assertion to these four
+quantizations. Data processing bounds each right side by its original value. The new joint laws
+are tight since their individual marginals converge. Any weak
+subsequential limit has the four prescribed pair laws. Mutual
+information is weakly lower semicontinuous since it is relative
+entropy against the product of the marginals, and relative entropy
+is jointly lower semicontinuous by its variational formula over
+bounded continuous tests. Thus both bounds survive. By
+\eqref{tilt} and the chain rule, all individual entropies are
+finite and $I(P;Q)=H(P)+H(Q)-H(P,Q)$ for each relevant pair,
+allowing infinite mutual information. The first bound has finite right side, giving \eqref{crossentropy} and the claimed finiteness.
+\end{proof}
+
+\subsection{Product interpolation and selection}\label{secondfactor}
+\begin{proof}[Proof of Theorem~\ref{tensor}]
+Fix $0<t<1$.
+Take finite-entropy $\mu_0,\mu_1\in\Ptwo(X\times Y)$ with entropies
+$h_0,h_1$ and distance $W$. Start with any optimal coupling of
+$(A,C)\sim\mu_0$ and $(B,D)\sim\mu_1$, fixing its coordinate costs
+$x^2=\mathbb E d_X(A,B)^2$, $y^2=\mathbb E d_Y(C,D)^2$.
+Put $R_X=K_Xx^2$, $R_Y=K_Yy^2$, so $R=R_X+R_Y$.
+For any coupling of these endpoints and auxiliary $U\in X$,
+\[
+ J=\mathbb E\left[\frac{d_X(A,U)^2}{t}+
+ \frac{d_X(U,B)^2}{1-t}+d_Y(C,D)^2\right]\ge W^2 .
+\]
+By weighted Cauchy--Schwarz and the triangle inequality, equality
+characterizes optimality with $d_X(A,U)=t\,d_X(A,B)$ and
+$d_X(U,B)=(1-t)d_X(A,B)$ almost surely.
+
+\textbf{Maximizing the entropy of $(B,C)$.}
+Among all couplings of the given endpoints with costs $x^2,y^2$
+maximize $r=H(B,C)$. Fixed endpoint laws give tightness and
+uniform integrability of the squared radii, hence compactness in
+$\W$ since the costs are continuous there. The maximum exists by
+\eqref{tilt} and is finite by Lemma~\ref{recouple}.
+Only the two costs are fixed in addition to the endpoints.
+
+Use Lemma~\ref{conditional} at $t$ from $A$ to $B$ given $C$,
+obtaining $U$. Attach $D$ given $(B,C)$ by its previous kernel.
+This retains both endpoints and the $Y$ cost. The $X$ cost cannot
+increase, so optimality forces equality. Thus $J=W^2$ and
+$p=H(U,C)\ge F_N(h_0,r;R_X)$.
+
+Recouple $(U,C,B,D)$ by Lemma~\ref{recouple}, retaining $UC,BD,UB,CD$
+in law. Restore $A$ given $UC$. This restores $AUC$, hence the
+endpoints and all three terms of $J$ are preserved. In particular
+the coupling is optimal and the unchanged $CD$ law fixes the split.
+Thus $r'=H(B,C)\le r$ by maximality. For $q=H(U,D)$,
+\eqref{crossentropy} gives $q\ge p+h_1-r'\ge p+h_1-r$. Hence
+\[
+ F_N(h_0-p,h_1-q;R_X)\le F_N(h_0,r;R_X)-p\le0 .
+\]
+
+\textbf{Second coordinate.}
+Interpolate $C,D$ given $U$ at $t$ by Lemma~\ref{conditional},
+obtaining $V$. Independently attach $A$ given $UC$ and $B$ given
+$UD$ by the preceding kernels. This restores $AUC,BUD$ and hence
+both endpoints and both $X$ terms of $J$. The $Y$ cost cannot
+increase, so $J\ge W^2$ forces equality with the same split.
+Consequently $(U,V)$ is a pointwise product interpolant at time $t$ and
+\begin{equation}\label{productloss}
+ H(U,V)\ge F_M(p,q;R_Y)\ge F_P(h_0,h_1;R)
+\end{equation}
+by \eqref{combineprod} applied to $(h_0-p,h_1-q)$ and
+$(p,q)$. This gives the strict cutoff for finite $P$ and also
+the usual curvature bound by $R\ge\min\{K_X,K_Y\}W^2$.
+
+\textbf{Comparison from the original endpoints.}
+Apply the construction recursively at relative time $1/2$ on each
+adjacent dyadic interval $[a,b]$. Use as input the coupling of
+its two marginals inherited from the preceding subdivision.
+At the first step use the prescribed cost split. At every insertion
+keep the old marginal laws, allowing the coupling to change.
+The new triple is optimal between its endpoints, and each half
+coupling is optimal by equality in the Wasserstein triangle
+inequality. Its coordinate costs are one quarter of those of the
+parent. Thus on $[a,b]$ the costs are $(b-a)^2(x^2,y^2)$
+and the curvature contribution is $(b-a)^2R$.
+
+For finite $P$ put $z=R/P$ and
+$f(s)=b_{1-s}(z)e^{h_0/P}+b_s(z)e^{h_1/P}$.
+Since $f''+zf=0$, its midpoint value on $[a,b]$ is
+$(f(a)+f(b))/(2c_z((b-a)/2))$. Induction gives
+$e^{H_s/P}\ge f(s)$ at all dyadic times. For infinite dimension
+the function $(1-s)h_0+sh_1+s(1-s)R/2$ has midpoint excess
+$(b-a)^2R/8$ over its endpoint average, giving the same induction.
+
+On each grid glue the adjacent couplings. The sum of their
+root mean square distances equals $W$. Thus
+$\sum_i d_i^2/\Delta\ge d_{01}^2$, with $d_i$ the step distances,
+$\Delta$ the mesh and $d_{01}$ the endpoint distance, is an equality
+almost surely by integration. This also holds coordinatewise since
+the two nonnegative gaps add. Hence distances in each coordinate
+are proportional to time differences and the total coordinate costs
+are $x^2,y^2$.
+
+\textbf{Selection on the dyadics.}
+Consider laws on the countable product indexed by dyadic times with
+these coordinate distance identities, endpoints, costs and entropy
+bounds from $0,1$. This family is nonempty by diagonal extraction
+on the grids and compact for weak convergence. Indeed each evaluation
+has radius at most twice the initial radius plus the final radius.
+Hence squared radii are uniformly integrable and the common lower
+entropy bound gives tightness by \eqref{tilt}. This suffices for
+tightness on the countable product by summable exceptional probabilities
+(extend grids by the initial point at missing times). In the limit
+each fixed finite list converges in $\W$, so the closed identities,
+costs and lower entropy bounds persist by upper semicontinuity.
+
+For an enumeration $(t_j)_{j\ge1}$ of interior dyadics maximize
+$\sum_j2^{-j}H_{t_j}$ on this family. The series converges uniformly
+by the two entropy bounds and is upper semicontinuous.
+Almost every dyadic path extends by completeness to a geodesic.
+The extension is measurable since dyadic evaluations generate the
+Borel field of continuous paths.
+Upper semicontinuity in $\W$ extends the entropy bounds to all times.
+
+\textbf{Replacement on a subinterval.}
+Suppose the selected plan fails the comparison on $[a,b]$.
+For finite $P$ put $g(s)=e^{H_s/P}$ and let $f$ solve
+$f''+(R/P)f=0$ on $[a,b]$ with the endpoint values of $g$.
+For infinite $P$ put $g=H$ and use $f''=-R$ instead.
+In both cases $f$ is the comparison function in the statement.
+By upper semicontinuity the nonempty set $\{g<f\}$ is open in
+$(a,b)$. Take a component $(u,v)$, so $g\ge f$ at its ends.
+
+The restriction to $[u,v]$ is optimal with costs
+$(v-u)^2(x^2,y^2)$ by constant coordinate speeds and optimality.
+Apply the already proved comparison from two endpoints to these
+marginals with this split. Its comparison function dominates $f$
+on $[u,v]$ by restriction of the scalar equation and positivity
+of the interior coefficients. Glue the new segment to the two
+old outer pieces by disintegration at the joins, keeping the
+outer pieces separately. Omit pieces of zero duration.
+For the resulting paths the expected sum of squared piece
+distances divided by their durations is $W^2$. As in the grid
+argument, equality with the endpoint cost forces geodesicity
+and equality in each coordinate, preserving the total split.
+Entropy is unchanged outside $(u,v)$ and strictly higher throughout it.
+The dyadic restriction is therefore admissible and improves the sum,
+since $(u,v)$ contains a dyadic time. This is impossible.
+
+Finally the comparisons give lower semicontinuity of $H$ from
+each available side by fixing the point as one endpoint and
+letting the interpolation time approach it. Together with upper
+semicontinuity this proves continuity. Since the marginals vary
+continuously in $\W$, Section~1 gives $L^1$ continuity of their densities.
+\end{proof}
+
+\subsection{Reduced and full tensorization}\label{finite}
+\begin{proof}[Proof of Corollary~\ref{ordinary}]
+For all factors Section~2 gives at most exponential volume growth,
+using \eqref{coeffs} first for a full factor. Thus \eqref{gauss} holds on both
+factors and, by multiplication with a common $\alpha$, on the product.
+The product also has full support and is complete and separable.
+
+By \eqref{coeffs} and the dimension-one convention, a full condition
+implies its reduced counterpart. Apply Theorem~\ref{main} on each factor where needed. Theorem~\ref{tensor} gives
+$\CE(K,N+M)$ on the product. Theorem~\ref{reverse} gives
+$\CD^*(K,N+M)$ there. Since $N+M\ge2$, Theorem~\ref{alltimes}
+now supplies a single inducing plan for the full comparisons.
+It works for the reduced comparisons by \eqref{coeffs}.
+\end{proof}
+
+\paragraph{Dependence on dimension.}
+The product proof never invokes Theorem~\ref{low}, even when one
+or both factors have dimension one. In particular its full conclusion
+also follows if a dimension-one full factor is only required to
+satisfy the comparisons for all $m>1$ on a common geodesic and
+coupling. Indeed apply \eqref{coeffs} at $m>1$ and let $m\downarrow1$
+in the reduced inequalities. Gluing through the intermediate law
+gives bounded support. Domination by $1+\rho_t$ on that region
+and Fatou on the right yield the missing reduced comparison.
+Iteration gives the corresponding conclusions for any finite
+number of factors.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{AGS} L. Ambrosio, N. Gigli and G. Savar\'e,
+Density of Lipschitz functions and equivalence of weak gradients
+in metric measure spaces, \emph{Rev. Mat. Iberoam.}
+\textbf{29} (2013), 969--996.
+\href{https://arxiv.org/abs/1111.3730}{arXiv:1111.3730}.
+\bibitem{BS} K. Bacher and K.-T. Sturm,
+Localization and tensorization properties of the curvature-dimension
+condition for metric measure spaces, \emph{J. Funct. Anal.}
+\textbf{259} (2010), 28--56.
+\bibitem{CM} F. Cavalletti and E. Milman,
+The globalization theorem for the curvature-dimension condition,
+\emph{Invent. Math.} \textbf{226} (2021), 1--137.
+\bibitem{Csirmaz} L. Csirmaz, Exploring the entropic region,
+\href{https://arxiv.org/abs/2509.12439}{arXiv:2509.12439}, Claim 39.
+\bibitem{Kec} A. S. Kechris, \emph{Classical Descriptive Set Theory},
+Springer, 1995.
+\bibitem{EKS} M. Erbar, K. Kuwada and K.-T. Sturm,
+On the equivalence of the entropic curvature-dimension condition
+and Bochner's inequality on metric measure spaces,
+\emph{Invent. Math.} \textbf{201} (2015), 993--1071. \href{https://arxiv.org/abs/1303.4382}{arXiv:1303.4382}.
+\bibitem{ES} S. Eriksson-Bique and E. Soultanis,
+Curvewise characterizations of minimal upper gradients and the
+construction of a Sobolev differential, \emph{Anal. PDE}
+\textbf{17} (2024), 455--498.
+\href{https://arxiv.org/abs/2102.08097}{arXiv:2102.08097}.
+\bibitem{Les} L. Leskel\"a, Stochastic relations of random variables
+and processes, \emph{J. Theoret. Probab.} \textbf{23} (2010), 523--546.
+\href{https://arxiv.org/abs/0806.3562}{arXiv:0806.3562}.
+\bibitem{LMS} M. Liero, A. Mielke and G. Savar\'e,
+Optimal Entropy-Transport problems and a new Hellinger--Kantorovich
+distance between positive measures,
+\emph{Invent. Math.} \textbf{211} (2018), 969--1117.
+\href{https://doi.org/10.1007/s00222-017-0759-8}{doi:10.1007/s00222-017-0759-8}.
+\href{https://arxiv.org/abs/1508.07941}{arXiv:1508.07941}.
+\bibitem{Li} Z. Li,
+The globalization theorem for $\mathrm{CD}(K,N)$ on locally finite
+spaces, \emph{Ann. Mat. Pura Appl.} \textbf{203} (2024), 49--70.
+\href{https://arxiv.org/abs/2212.07962}{arXiv:2212.07962}.
+\bibitem{RS} T. Rajala and K.-T. Sturm,
+Non-branching geodesics and optimal maps in strong
+$\mathrm{CD}(K,\infty)$-spaces, \emph{Calc. Var. Partial Differential Equations}
+\textbf{50} (2014), 831--846.
+\href{https://arxiv.org/abs/1207.6754}{arXiv:1207.6754}.
+\bibitem{Sturm} K.-T. Sturm, Correction to \emph{On the geometry of metric
+measure spaces. I}, \emph{Acta Math.} \textbf{231} (2023), 387--390.
+\href{https://doi.org/10.4310/ACTA.2023.v231.n2.a3}{doi:10.4310/ACTA.2023.v231.n2.a3}.
+\bibitem{V} C. Villani, \emph{Optimal Transport. Old and New},
+Grundlehren der mathematischen Wissenschaften 338, Springer, 2009.
+\end{thebibliography}
+\end{document}

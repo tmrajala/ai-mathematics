@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-assisted mathematical notes · Tapio Rajala</title>
-<meta name="description" content="Preliminary mathematical arguments curated by Tapio Rajala. Sobolev extension, functions of bounded variation and PI spaces. Each note reports its verification status.">
+<meta name="description" content="Preliminary mathematical arguments curated by Tapio Rajala. Sobolev extension, functions of bounded variation, PI spaces and curvature–dimension conditions. Each note reports its verification status.">
 <link rel="canonical" href="https://tmrajala.github.io/ai-mathematics/">
 <link rel="stylesheet" href="style.css">
 <script defer src="search.js"></script>
-</head>
+<style>
+.topic>h3{font-size:1.35rem;margin:2rem 0 .4rem;color:#184d65}
+.note summary{cursor:pointer;color:#17516e;font-weight:600}
+.note details{margin:.75rem 0}
+#notes [hidden]{display:none!important}
+</style></head>
 <body>
 <header><a href="index.html" class="brand">Tapio Rajala</a>
 <nav aria-label="Main"><a href="index.html#notes" aria-current="page">Research notes</a><a href="index.html#about">About</a><a href="https://github.com/tmrajala/ai-mathematics">GitHub ↗</a>
@@ -17,7 +22,7 @@
 <!-- Introduction. Edit these paragraphs to describe the project. -->
 <section class="hero">
   <h1>AI-assisted mathematical notes</h1>
-  <p>I’m using this repository to test a workflow for sharing AI-assisted mathematical research early, while the arguments are still being checked. For now, I’m focusing on extension problems for Sobolev and BV functions in Euclidean spaces and, more generally, in metric measure spaces. I’ve been working on these problems for the past decade.</p>
+  <p>I’m using this repository to test a workflow for sharing AI-assisted mathematical research early, while the arguments are still being checked. I’m focusing on questions I’ve studied over the past decade, including Sobolev and BV extension problems and curvature–dimension conditions.</p>
   <p>I start by looking for proof strategies that I find conceptually satisfying. My aim is to work out the details so that I can follow each step, check the proofs by hand and eventually formalize them in Lean.</p>
   <p>I expect that current or future AI tools will be able to generate Lean-verified proofs automatically for the questions considered here. Simply asking an AI tool to prove a statement is becoming a fairly trivial part of the process. Choosing an argument and presenting it in a way that I can follow takes more time, but I find this work more personally meaningful.</p>
   <p>These drafts may contain errors. Unless otherwise stated, human verification is incomplete and the proofs have not been formally verified in Lean.</p>
@@ -25,7 +30,7 @@
 
 <section id="notes">
 <div class="line">
-<h2>Research notes <span class="count" aria-live="polite">(4)</span></h2>
+<h2>Research notes <span class="count" aria-live="polite">(5)</span></h2>
 <div class="filters">
 <label><input type="search" aria-label="Search notes" placeholder="Search notes or methods"></label>
 <select aria-label="Filter by topic">
@@ -33,18 +38,20 @@
 <option value="pi">PI spaces</option>
 <option value="euclidean">Euclidean spaces</option>
 <option value="bv">BV functions</option>
-<option value="grid">Nets, grids and multicuts</option></select>
+<option value="grid">Nets, grids and multicuts</option><option value="cd">Curvature–dimension conditions</option></select>
 </div>
 </div>
 
 
+<section class="topic"><h3>Sobolev and BV extension</h3>
 <p>For Euclidean domains, start with <a href="euclidean-domains.html">Note 04</a>. For closed sets in PI spaces, <a href="linear-extension.html">Note 01</a> uses the approximation and density estimates in <a href="nonlinear-extension.html">Note 02</a>. <a href="grid-multicut.html">Note 03</a> treats the related discrete problem independently.</p>
 <article class="note" data-topics="pi euclidean bv" data-keywords="closed sets PI spaces BV linearization Poincaré trace boundary defect Whitney smoothing positive operator metric targets W11 W 1 1">
-<div><span class="id">Note 01 / v0.5</span>
-<time datetime="2026-12-27">27 Dec 2026</time></div>
+<div><span class="id">Note 01 / v0.6</span>
+<time datetime="2026-12-28">28 Dec 2026</time></div>
 <div>
 <h3><a href="linear-extension.html">Linear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</a></h3>
 <p>Does every closed BV-extension set in a PI space admit a bounded linear Sobolev extension operator?</p>
+<details><summary>Contributions and verification</summary><p>Tapio Rajala proposed separating BV linearization from the Sobolev upgrade and guided the investigation of branching. OpenAI ChatGPT 6.3 Astra developed the proofs and drafted the text. This version awaits human verification. The proofs have not been verified in Lean.</p></details>
 <div class="tags"><span class="tag">PI spaces</span><span class="tag">Closed sets</span><span class="tag">Open sets</span><span class="tag">BV functions</span></div>
 </div>
 <div class="aside"><span class="status">Verification pending</span>
@@ -57,6 +64,7 @@
 <div>
 <h3><a href="nonlinear-extension.html">Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces</a></h3>
 <p>Does the BV-extension property of a closed set in a complete doubling PI space imply the W¹,¹-extension property?</p>
+<details><summary>Contributions and verification</summary><p>Tapio Rajala initially checked v0.3, including the quantitative estimate. Anthropic Claude and Google Gemini were used to audit v0.3. The revisions to the closed representative argument and Lemmas 2.2–2.4 await human review. OpenAI ChatGPT 6.3 Astra developed the proofs and drafted the text. The proofs have not been verified in Lean.</p></details>
 <div class="tags"><span class="tag">PI spaces</span><span class="tag">Closed sets</span><span class="tag">BV functions</span></div>
 </div>
 <div class="aside"><span class="status">v0.3 initially checked · revisions pending</span>
@@ -69,6 +77,7 @@
 <div>
 <h3><a href="grid-multicut.html">Multicuts and linear extension of terminal data on nets in PI spaces</a></h3>
 <p>On a net in a PI space, how much does it cost to separate several pairs of vertices at once? Can one linear operator extend all assignments of terminal values?</p>
+<details><summary>Contributions and verification</summary><p>Tapio Rajala proposed the multicut formulation and checked earlier Euclidean arguments. OpenAI ChatGPT 6.3 Astra developed the proofs and drafted the text. This version awaits human verification. The proofs have not been verified in Lean.</p></details>
 <div class="tags"><span class="tag">PI spaces</span><span class="tag">Nets</span><span class="tag">Multicuts</span><span class="tag">Total variation</span></div>
 </div>
 <div class="aside"><span class="status">Verification pending</span>
@@ -76,18 +85,33 @@
 </div>
 </article>
 <article class="note" data-topics="euclidean bv" data-keywords="positive linearization BV mollification boundary collars common radii piecewise Poincaré inequality dyadic cubes smoothing unbounded disconnected domains W11 W 1 1">
-<div><span class="id">Note 04 / v0.2</span>
-<time datetime="2026-12-27">27 Dec 2026</time></div>
+<div><span class="id">Note 04 / v0.3</span>
+<time datetime="2026-12-28">28 Dec 2026</time></div>
 <div>
 <h3><a href="euclidean-domains.html">From nonlinear to linear Sobolev W¹,¹-extension on Euclidean domains</a></h3>
 <p>If every W¹,¹ function on a Euclidean domain extends to the whole space, can the extensions be chosen by one bounded linear operator?</p>
-<details><summary>Contributions and verification</summary><p>Tapio Rajala directed the investigation, proposed several proof strategies and contributed to the refinement of the arguments. OpenAI ChatGPT 6.3 Astra developed substantial parts of the proofs and drafted the manuscript. Rajala completed an initial human verification of all arguments in an intermediate version. The subsequent revisions await human verification. No version has been formally verified in Lean.</p></details>
+
+<details><summary>Contributions and verification</summary><p>Tapio Rajala directed the investigation, proposed several proof strategies and contributed to the refinement of the arguments. OpenAI ChatGPT 6.3 Astra developed substantial parts of the proofs and drafted the manuscript. Rajala completed an initial human verification of all arguments in internal draft v0.19. The subsequent revisions await human verification. No version has been formally verified in Lean.</p></details>
 <div class="tags"><span class="tag">Euclidean domains</span><span class="tag">BV functions</span><span class="tag">Boundary collars</span></div>
 </div>
 <div class="aside"><span class="status">Earlier version checked · revisions pending</span>
 <div class="buttons"><a class="main" href="euclidean-domains.html">Read note →</a><a href="euclidean-domains.pdf" aria-label="PDF of Note 04">PDF</a></div>
 </div>
 </article>
+</section>
+<section class="topic"><h3>Curvature–dimension conditions</h3>
+<p>These conditions describe lower bounds on Ricci curvature using optimal transport. Note 05 studies when different formulations agree and how curvature bounds pass to products.</p>
+<article class="note" data-topics="cd" data-keywords="CD(K,N) CD*(K,N) CDᵉ(K,N) curvature dimension Ricci entropic entropy products nonbranching">
+<div><span class="id">Note 05 / v0.1</span>
+<time datetime="2026-12-28">28 Dec 2026</time></div>
+<div><h3><a href="curvature-dimension.html">Equivalence and tensorization of curvature–dimension conditions</a></h3>
+<p>Do the full, reduced and entropic curvature–dimension conditions agree without a nonbranching assumption? How do they behave under products?</p>
+<details><summary>Contributions and verification</summary><p>Tapio Rajala proposed the questions, guided the investigation and contributed to the presentation. OpenAI ChatGPT 6.3 Astra developed the proof arguments and drafted the manuscript. Independent human verification is pending.</p></details>
+<div class="tags"><span class="tag">Curvature–dimension</span><span class="tag">Optimal transport</span><span class="tag">Tensorization</span></div>
+</div>
+<div class="aside"><span class="status">Verification pending</span>
+<div class="buttons"><a class="main" href="curvature-dimension.html">Read note →</a><a href="curvature-dimension.pdf" aria-label="PDF of Note 05">PDF</a></div>
+</div></article></section>
 <p id="empty" hidden>No matching notes. <button>Clear filters</button></p>
 </section>
 

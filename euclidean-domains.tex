@@ -6,7 +6,7 @@
 \usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Linear Sobolev extension on domains}
-\fancyhead[R]{\small Note 04 / v0.2\quad\thepage}
+\fancyhead[R]{\small Note 04 / v0.3\quad\thepage}
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{cor}[thm]{Corollary}
 \newtheorem{lem}[thm]{Lemma}
@@ -37,7 +37,7 @@
 \setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
 \hypersetup{pdftitle={From nonlinear to linear Sobolev extension on Euclidean domains}}
 \thispagestyle{empty}
-\noindent{\small\sffamily\color{ink}NOTE 04 \quad / \quad v0.2 \quad / \quad VERIFICATION DRAFT \quad / \quad 27 DECEMBER 2026}
+\noindent{\small\sffamily\color{ink}NOTE 04 \quad / \quad v0.3 \quad / \quad VERIFICATION DRAFT \quad / \quad 28 DECEMBER 2026}
 \par\bigskip
 {\noindent\LARGE\bfseries From nonlinear to linear Sobolev \(W^{1,1}\)-extension\\[3pt]
 on Euclidean domains\par}
@@ -71,7 +71,9 @@ where \(C_n\) depends only on \(n\). The same operator satisfies
 \]
 \end{thm}
 The open mapping theorem supplies a finite \(M\) under
-surjectivity. Throughout \(C_n\) depends only on dimension and
+surjectivity. For nonempty $\Omega$, restriction is contractive
+and $\W(\Omega)$ contains a nonzero function, so $M\ge1$.
+Throughout \(C_n\) depends only on dimension and
 may change between estimates. Use real functions, equality almost
 everywhere and the norm
 \[
@@ -82,159 +84,128 @@ domains see Garc\'ia-Bravo and Rajala \cite{GR}. For bounded simply connected
 planar domains the qualitative assertion follows from Koskela,
 Rajala and Zhang \cite[Corollary 1.2]{KRZ}.
 
+The linearization step also gives a result for arbitrary measurable
+sets. Here $BV(D)$ uses the restricted metric and Lebesgue measure,
+with variation defined by relaxation of asymptotic Lipschitz constants.
+\begin{cor}\label{bvdata}
+Let $D\subseteq\R^n$ be measurable. If each $v\in BV(D)$ has a
+$BV(\R^n)$ extension of norm at most $M\|v\|_{BV(D)}$, there is
+a positive linear extension of norm at most $C_nM$, contractive
+on bounded data in the supremum norm.
+\end{cor}
+\begin{proof}
+For $k=0$ the least extension cost in Theorem~\ref{strong}
+satisfies $q_0(v)\le M\|v\|_{BV(D)}$. Restrict the operator
+of that theorem to $BV(D)$.
+\end{proof}
+
+\clearpage
 \step{Strategy}
 
 We choose radii once for the whole BV unit ball. At each radius
-we compare the exterior values in a thin collar with a mollified
-average of the interior data. The error is continuous under local
+we compare exterior values in a thin collar with nearby interior
+values. The error is continuous under local
 $L^1$ convergence on bounded windows. Summability excludes boundary
 variation without counting the full variation on every nested collar.
 
-Section~\ref{scales} constructs individual extensions passing all
-tests with a common bound. Sections~\ref{partsec}--\ref{BVsec} use
-a partition estimate independent of target dimension and separation
-to impose linearity. The pointwise approximation error transfers the
-tests to the linear operator. Lemma~\ref{smooth} gives both the preliminary interior smoothing and the final exterior smoothing.
+Section~\ref{scales} constructs a single cost $Q$ combining the BV norm
+and all collar tests. Every datum admits an extension with controlled
+$Q$. Sections~\ref{partsec}--\ref{BVsec} prove a general linearization
+theorem for pairwise costs. A partition estimate independent of target
+dimension and finite-dimensional separation give simultaneous bounds
+for finite lists. Compactness gives one operator for all data.
+We use the same Whitney smoothing
+\cite[Theorem~3.1]{GR} inside $\Omega$ at the start and outside
+$\overline\Omega$ at the end.
 
 \step{Contributions and verification}
 {\small Tapio Rajala directed the investigation, proposed several proof
 strategies and contributed to the refinement of the arguments. OpenAI
 ChatGPT 6.3 Astra developed substantial parts of the proofs and
 drafted the manuscript. Rajala completed an initial human verification
-of all arguments in an intermediate version. The subsequent revisions
+of all arguments in internal draft v0.19. The subsequent revisions
 await human verification. No version has been formally verified in
 Lean.\par}
-\clearpage
 \section{Preliminaries and density estimates}
 Write $X=\R^n$ and use open balls. Write $Du$ for the distributional
 derivative and $|Du|$ for its total variation measure. We use the
 Euclidean BV results in \cite[Chapters 3--4]{AFP}. Put
 $\Per(A;B)=|D\one_A|(B)$ and $\Per(A)=\Per(A;X)$. Partitions are
 understood up to Lebesgue null sets. 
-Set $E=\overline\Omega$ and $O=X\setminus E$. We also write $b(u)$ for $b(u|_\Omega)$
-when $u$ is defined on $X$. From now on assume the extension bound $M$ of Theorem~\ref{both}.
+Set $E=\overline\Omega$ and $O=X\setminus E$. From now on assume the extension bound $M$ of Theorem~\ref{both}.
 \begin{lem}\label{densitylem}
-Let $\Omega\subset\R^n$ be an open set with the extension bound $M$
-of Theorem~\ref{both}. There is \(c=c(n,M)>0\) such that
+For some $c_n>0$ depending only on dimension,
 \begin{equation}\label{density}
- |\Omega\cap B(x,r)|\ge c r^n\qquad (x\in\overline\Omega,\ 0<r\le1).
+ |\Omega\cap B(x,r)|\ge c_n M^{-n}r^n
+ \qquad (x\in E,\ 0<r\le1).
 \end{equation}
-In particular \(\mathcal L^n(\partial\Omega)=0\).
+In particular $\mathcal L^n(\partial\Omega)=0$.
 \end{lem}
 \begin{proof}
-For \(n\ge2\), the extension bound and the Sobolev inequality on
-\(\R^n\) give
+We adapt the cutoff argument of Haj{\l}asz, Koskela and Tuominen
+\cite[Lemma~11]{HKT}. For $x\in\Omega$ write
+$\delta(r)=|\Omega\cap B(x,r)|/|B(x,r)|$ and $\alpha=1-1/n$.
+Extend the restriction of a cutoff equal to one on $B(x,r/2)$,
+zero outside $B(x,r)$ and of slope at most $2/r$.
+The whole-space Sobolev inequality (in dimension one,
+$\|U\|_\infty\le\|U'\|_1$) gives
 \[
- \|u\|_{L^{n/(n-1)}(\Omega)}
- \le C_n M\|u\|_{\W(\Omega)} .
+ |\Omega\cap B(x,r/2)|^\alpha\le C_n M r^{-1}|\Omega\cap B(x,r)|,
+ \qquad \delta(r)\ge(c_n/M)\delta(r/2)^\alpha .
 \]
-This inequality holds with the same constant on each connected
-component of \(\Omega\), since extension by zero to the other
-components preserves the Sobolev norm. Applying Haj{\l}asz, Koskela
-and Tuominen \cite[Theorem~1(a)]{HKT} to each component gives
-\eqref{density} for centers in \(\Omega\). The dependence of \(c\)
-only on \(n\) and \(M\) follows from the proof of \cite[Lemma~11]{HKT}
-and the iteration following it.
-
-In dimension one, let \(I\) be a bounded component and extend the
-constant one on \(I\), zero on the other components, to \(U\in\W(\R)\).
-Choosing the extension with the stated bound gives
-\(1\le\|U\|_\infty\le\|U'\|_1\le M|I|\).
-Thus every component has length at least \(1/M\), which gives
-\eqref{density} for centers in \(\Omega\).
-
-For each fixed \(r>0\), continuity of \(x\mapsto|\Omega\cap B(x,r)|\)
-extends the estimate to \(\overline\Omega\). The Lebesgue differentiation
-theorem now gives \(\mathcal L^n(\partial\Omega)=0\).
+Iterate until the smaller ball lies in $\Omega$ and use
+$\sum_{j\ge0}\alpha^j=n$. Continuity in the center gives
+\eqref{density} on $E$. The differentiation theorem then gives
+$|\partial\Omega|=0$.
 \end{proof}
 
-Put $K=\partial\Omega$, $K_s=\{x:\dist(x,K)<s\}$ and
-$I_s=K_s\cap\Omega$. The case $\Omega=X$ is immediate and will be
+Put $K=\partial\Omega$ and $K_s=\{x:\dist(x,K)<s\}$. The case $\Omega=X$ is immediate and will be
 omitted. Write $a(v)=\|v\|_{L^1(\Omega)}+|Dv|(\Omega)$ and
 $N(F)=\|F\|_{L^1(X)}+|DF|(X)$. An extension $F\in BV(X)$ of $v$
 is called strong if $|DF|(K)=0$. Use the cutoff
 $\eta_s=\min(1,(2-\dist(\cdot,K)/s)_+)$.
 
-\begin{lem}[Smoothing on an open set]\label{smooth}
-Let $\varnothing\ne D\subsetneq X$ be open, $\delta(x)=\dist(x,X\setminus D)$,
-$h=\delta/8$ and $D(t)=\{x\in D:\delta(x)<t\}$. With a fixed
-nonnegative smooth probability kernel $\varphi$ compactly supported
-in the unit ball put
-\[
- S_Dv(x)=\int v(x+h(x)z)\varphi(z)\,dz,\qquad x\in D .
-\]
-This positive linear contraction in the supremum norm maps $BV(D)$
-to $\W(D)$. For $0<t\le\infty$,
-\begin{equation}\label{inner}
- \int_{D(t)}\left(|S_Dv|+|\nabla S_Dv|+
-             \frac{|v-S_Dv|}{\delta}\right)
- \le C_n\left(\int_{D(2t)}|v|+|Dv|(D(2t))\right).
-\end{equation}
-The zero extension $Z_D(v-S_Dv)$ belongs to $BV(X)$ and its
-derivative is the extension by zero of $D(v-S_Dv)$ in $D$.
-\end{lem}
-\begin{proof}
-For smooth $v$, $|z|\le1$ and $0\le a\le1$, the maps
-$x\mapsto x+ah(x)z$ are bi-Lipschitz onto their images with
-distance ratios between $7/8$ and $9/8$. They send $D(t)$ into
-$D(9t/8)$. Change variables after applying the chain rule to the
-average and using
-\[
- \frac{|v(x)-v(x+h(x)z)|}{\delta(x)}
- \le \tfrac18\int_0^1|\nabla v(x+ah(x)z)|\,da .
-\]
-This gives \eqref{inner} with $9t/8$ in place of $2t$.
-
-Take smooth strict approximants in $D$. The kernel
-$h(x)^{-n}\varphi((y-x)/h(x))$ and its first $x$ derivatives
-are bounded uniformly in $y$ wherever $\delta(x)$ is bounded
-below, for a.e. $x$. Thus the averages converge locally in
-$\W$ by volume convergence. Use Fatou for the last term and
-the upper bound for the approximating variations on the relatively
-closed set $\{\delta\le9t/8\}\subset D(2t)$ in $D$, by strictness.
-For $t=\infty$ use the total masses.
-
-Finally multiply $w=v-S_Dv$ by $\min(1,(\delta/s-1)_+)$ before
-extending by zero. The product-rule error is at most
-$2\int_{D(2s)}|w|/\delta\to0$, and the weighted derivatives
-converge in variation to the zero extension of $Dw$. This gives
-the assertion by testing against compactly supported fields.
-\end{proof}
+For open $A\subseteq D\subseteq X$ use the Whitney operator
+$S_{D,A}$ of Garc\'ia-Bravo and Rajala \cite[Theorem~3.1]{GR}.
+It is linear and bounded on $BV(D)$ with dimensional norm,
+leaves $w$ unchanged off $A$, and is Sobolev on $A$.
+The zero extension of $S_{D,A}w-w$ has no variation on $\partial A$.
+The construction \cite[(3.3)]{GR} uses a nonnegative partition
+of unity and cube averages on $A$, hence is positive and
+$L^\infty$-contractive.
 
 \begin{lem}\label{base}
-Every $v\in BV(\Omega)$ has a strong extension with $N(F)\le C_n M a(v)$.
+Every $v\in BV(\Omega)$ has a strong extension $F$ with $N(F)\le C_n M a(v)$.
 \end{lem}
 \begin{proof}
-Extend $S_\Omega v$ by hypothesis and add
-$Z_\Omega(v-S_\Omega v)$. Lemma~\ref{smooth} gives the bound
-since $M\ge1$. Neither derivative charges $K$, by $|K|=0$ for
-the first term and the zero extension formula for the second.
+Put $w=S_{\Omega,\Omega}v$ and extend $w$ by hypothesis to
+$U\in\W(X)$. Write $Z$ for zero extension from $\Omega$ and set
+$F=U+Z(v-w)$. The correction vanishes on $O$ and its derivative
+does not charge $K$, so $N(Z(v-w))=a(v-w)\le C_n a(v)$.
+Also $|DU|(K)=0$ since $|K|=0$, and $N(U)\le M a(w)$.
 \end{proof}
 
 \section{Selecting common radii}\label{scales}
-For $m\ge1$ put $L_m=K\cap\overline B(0,m)$, and use
-$(L_m)_s$ for its open $s$-neighborhood. Fix an even nonnegative smooth
-kernel $\rho$ of integral one supported in $B(0,1)$, positive on
-$\overline B(0,3/4)$. Put $\rho_r(x)=r^{-n}\rho(x/r)$ and, for $0<r<1$,
+To treat unbounded domains, we observe the collar at radius $r$
+only inside $B(0,1/r)$. For $0<r<1$ put
+$C_r=O\cap K_{r/2}\cap B(0,1/r)$ and $\rho_r=\one_{B(0,r)}/|B(0,r)|$.
+By \eqref{density}, for some $0<\gamma=\gamma(n,M)<1$,
 \[
- C_{m,r}=O\cap(L_m)_{r/2},\qquad
- p_r=\rho_r*\one_\Omega,\qquad
- \mathcal A_r v=\frac{\rho_r*(\one_\Omega v)}{p_r}\quad\text{on }C_{m,r}.
+ p_r(x):=(\rho_r*\one_\Omega)(x)\ge\gamma
+ \qquad\text{if }\dist(x,E)<r/2,
 \]
-Here $\one_\Omega v$ denotes zero extension as an integrable function.
-On $C_{m,r}$ we have $p_r\ge\gamma(n,M)>0$ by \eqref{density}, since
-a ball of radius $r/4$ centered on $L_m$ lies in $B(x,3r/4)$.
-We test the exterior against this interior average by
+since $B(x,r)$ contains a ball of radius $r/2$ centered in $E$.
+Use the pairwise test
 \begin{equation}\label{test}
- D_{m,r}(F)=\frac1r\int_{C_{m,r}}p_r|F-\mathcal A_r(F|_\Omega)|\,dx .
+ \mathcal D_r(F)=\frac1r\int_{C_r}\int_\Omega
+      \rho_r(x-y)|F(x)-F(y)|\,dy\,dx .
 \end{equation}
-The weight cancels the denominator, leaving $|p_r F-\rho_r*(\one_\Omega F)|$ in the integral. Thus this is a seminorm continuous
-in $L^1_{\rm loc}(X)$ for fixed $m,r$, with value zero for an empty
-window. Moreover
+This seminorm is continuous in $L^1_{\rm loc}(X)$ for fixed $r$
+since it is bounded by $2r^{-1}\|F\|_{L^1(B(0,1/r+r))}$. Moreover
 \begin{equation}\label{trans}
- D_{m,r}(F)\le |DF|(K_{3r}).
+ \mathcal D_r(F)\le |DF|(K_{3r}).
 \end{equation}
-Indeed, by the triangle inequality the test is at most
+Indeed, enlarging the integration region bounds the test by
 \[
  \frac1r\int \rho_r(h)\int_{K_{r/2}}|F(x)-F(x-h)|\,dx\,dh .
 \]
@@ -244,329 +215,358 @@ less than $r$ and pass to the limit. In particular \eqref{trans}
 has no density constant.
 
 \begin{lem}\label{detect}
-If $r_m\downarrow0$ and $D_{m,r_m}(F)\to0$ for $F\in BV(X)$,
+If $r_m\downarrow0$ and $\mathcal D_{r_m}(F)\to0$ for $F\in BV(X)$,
 then $|DF|(K)=0$.
 \end{lem}
 \begin{proof}
 Take a strong extension $G$ of $F|_\Omega$ by Lemma~\ref{base}.
-Then $D_{m,r_m}(G)\to0$ by \eqref{trans}. Since $H=F-G$ vanishes
+Then $\mathcal D_{r_m}(G)\to0$ by \eqref{trans}. Since $H=F-G$ vanishes
 on $\Omega$ and $|K|=0$, for $r=r_m$ we have
 \[
- r^{-1}\int_{(L_m)_{r/2}}|H|
- \le \gamma^{-1}D_{m,r}(H)
- \le \gamma^{-1}\big(D_{m,r}(F)+D_{m,r}(G)\big)\longrightarrow0 .
+ r^{-1}\int_{K_{r/2}\cap B(0,1/r)}|H|
+ \le \gamma^{-1}\mathcal D_r(H)
+ \le \gamma^{-1}\big(\mathcal D_r(F)+\mathcal D_r(G)\big)\longrightarrow0 .
 \]
-For a smooth compactly supported vector field $\phi$, test $DH$
-against $\eta_{r/4}\phi$. For all sufficiently large $m$ its
-divergence vanishes a.e. outside $(L_m)_{r/2}$ and is bounded by
-$C_\phi/r$. Integration by parts and the preceding limit give
-$\int_K\phi\cdot dDH=0$ by dominated convergence. Thus $DH$ vanishes
-on $K$, and so does $DF$.
+For each fixed ball $B=B(0,l)$, lower semicontinuity and the product
+rule give
+\[
+ |DH|(B)\le\liminf_m |D((1-\eta_{r_m/4})H)|(B)
+ \le |DH|(B\setminus K).
+\]
+Indeed the cutoffs remove $K$, and their gradient term tends to zero
+by the preceding estimate since eventually $B\subset B(0,1/r_m)$.
+Exhausting $X$ gives $|DH|(K)=0$, hence $|DF|(K)=0$.
 \end{proof}
 
-\begin{prop}\label{common}
-There exist $1>R_1>R_2>\cdots\to0$ such that each $v\in BV(\Omega)$
-has an extension $F$ satisfying
-\begin{equation}\label{sum}
- N(F)+\sum_{m\ge1}D_{m,R_m}(F)\le C_n M a(v).
+\begin{lem}[The cost of one additional test]\label{common}
+For a finite sum $J$ of tests $\mathcal D_r$, including the empty
+sum, write
+\[
+ c(J)=\sup_{a(v)=1}\ \inf_{F\ {\rm strongly\ extending}\ v}
+                 \big(N(F)+J(F)\big).
+\]
+Then $c(J)$ is finite and for a dimensional constant $C_*$
+independent of $J$,
+\begin{equation}\label{addtest}
+ \limsup_{t\downarrow0}c(J+\mathcal D_t)
+ \le\max\{c(J),C_* M\}.
 \end{equation}
-\end{prop}
+\end{lem}
 \begin{proof}
-For a strong extension $F$ of $v$, we have $N(F)=a(v)+N_O(F)$,
-where $N_O(F)=\|F\|_{L^1(O)}+|DF|(O)$. Put
-\[
- J_m(F)=N_O(F)+\sum_{j=1}^m D_{j,R_j}(F),\qquad J_0=N_O .
-\]
-We choose $R_m<R_{m-1}/2$ ($R_0=1$) so that
-\begin{equation}\label{ind}
- \inf_{F\ {\rm strong\ extension\ of}\ v} J_m(F)
- \le A_m a(v),\qquad A_m=(2-2^{-m})A,\qquad A=C_* M ,
-\end{equation}
-where $C_*$ is a sufficiently large dimensional constant.
-Lemma~\ref{base} proves the initial case.
+Finiteness follows from Lemma~\ref{base} and \eqref{trans}.
 
-\step{Separating the limit from the concentration}
-Suppose \eqref{ind} holds through $m-1$ and no choice of $R_m$
-works. For candidate radii $t_i\downarrow0$ choose violating $v_i$
-with $a(v_i)=1$. By Lemma~\ref{base} and ambient local BV compactness
-we may assume $v_i\to v$ in $L^1(\Omega\cap B(0,l))$ for each $l$,
-with $a(v)\le1$. Passing to a further subsequence and relabeling, take
+\step{Concentration near the boundary and at infinity}
+Choose $t_i\downarrow0$ realizing the limsup in \eqref{addtest} and
+$a(v_i)=1$ with the corresponding infima within $1/i$ of the suprema.
+Lemma~\ref{base} and ambient BV compactness give, after extraction,
+$v_i\to v$ in $L^1(\Omega\cap B(0,l))$ for each $l$, with $a(v)\le1$.
+Fix $\eps>0$ and choose an open $U\Subset\Omega$ with
+$\mu_v(\Omega\setminus U)<\eps$, where $\mu_f=|f|\,dx+|Df|$ on $\Omega$.
+Take $0\le\chi\le1$ smooth, compactly supported in $\Omega$ and
+equal to one on $U$. Put
 \[
- 3t_i<1/i,\qquad \|v_i-v\|_{L^1(\Omega\cap B(0,2i))}<i^{-2}.
+ h_i=(1-\chi)(v_i-v),\qquad k_i=\chi(v_i-v).
 \]
-Let $\psi_i$ be one on $B(0,i)$, zero off $B(0,2i)$, with values
-in $[0,1]$ and Lipschitz constant $1/i$. Put
-\[
- \xi_i=(1-\eta_{1/i})\psi_i,\qquad
- h_i=(1-\xi_i)(v_i-v),\qquad k_i=\xi_i(v_i-v).
-\]
-Then $k_i$ has compact support in $\Omega$ and
+The product-rule error tends to zero since $\chi$ is fixed.
+Lower semicontinuity on $U$ gives
 \begin{equation}\label{loss}
- \limsup_i a(h_i)\le 1-a(v).
-\end{equation}
-Indeed the product-rule error is at most $(i+1/i)i^{-2}$.
-Write $\mu_w=|w|\,dx+|Dw|$ in $\Omega$. For every open $U\Subset\Omega$
-we have $\xi_i=1$ on $U$ eventually, so lower semicontinuity gives
-\[
  \limsup_i a(h_i)
- \le \limsup_i(\mu_{v_i}+\mu_v)(\Omega\setminus U)
- \le 1-\mu_v(U)+\mu_v(\Omega\setminus U).
-\]
-Exhaust $\Omega$ to obtain \eqref{loss}.
+ \le\limsup_i(\mu_{v_i}+\mu_v)(\Omega\setminus U)
+ \le 1-\mu_v(U)+\eps\le 1-a(v)+2\eps .
+\end{equation}
 
 \step{Removing the exterior limit}
 Take strong extensions $H_i$ of $h_i$ by Lemma~\ref{base}. Passing
 to a subsequence, $H_i\to H$ locally in $L^1(X)$, $H=0$ on $\Omega$
-and $N(H)\le\liminf_i N(H_i)$. Subtracting $H$ could introduce a
-jump. Instead put
-\[
- H_s=\rho_s*H,\qquad V_s=\operatorname{med}(0,H,2H_s-H).
-\]
-This clips $2H_s-H$ to the interval between $0$ and $H$.
-Thus $V_s=0$ on $\Omega$, $\|V_s-H\|_1\le2\|H_s-H\|_1\to0$
-and $|DV_s|\le 2|DH|+2|\nabla H_s|\,dx$ by the Lipschitz
-composition bound.
+and $N(H)\le\liminf_i N(H_i)$.
 
-We claim $|DV_s|(K)\to0$. By \eqref{density} the approximate
-limit of $H$ on $K$, wherever it exists, is zero. There $|DH|$
-vanishes by coarea applied to both signs. Hence $|DH|$ on $K$
-is carried by jump points by the BV fine properties
-\cite[Chapter~3]{AFP}. At such a point with traces $a,b$,
-evenness of $\rho$ gives $2H_s\to a+b$ by the half-ball limits.
-The two traces of $V_s$ therefore both tend to
-$\operatorname{med}(0,a,b)$. The jump formula and dominated
-convergence give the claim since $|DV_s|\le2|DH|$ on $K$.
+We claim the following estimate with a dimensional constant
+\begin{equation}\label{strip}
+ \limsup_{s\downarrow0}s^{-1}\int_{K_s}|H|\,dx\le C_n |DH|(K).
+\end{equation}
+First consider $A=\{|H|>t\}$ of finite perimeter, $t>0$, and
+write $\nu=|D\one_A|$. Cover $K_s$ by balls $B=B(x,2s)$ centered
+at a maximal $s$-separated subset of $K$. Their doubles have bounded
+overlap. Call $z$ good if
+$\nu(B(z,s))\ge c_n s^{n-1}$, with $c_n$ less than the perimeter
+density at reduced boundary points \cite[Chapter~3]{AFP}.
+If $B$ contains a good point then $|A\cap B|/s\le C_n\nu(2B)$.
+Otherwise the BV Poincaré inequality on $B$ gives
+$|A\cap B|/s\le C(n,M)\nu(B)$ since $A$ misses a fixed fraction
+of $B$ by \eqref{density}. Hence
+\[
+ s^{-1}|A\cap K_s|\le C_n\nu(K_{4s})
+       +C(n,M)\nu(\{z:z\text{ is not good at scale }s\}).
+\]
+For each such $t$ the last mass tends to zero by the perimeter density theorem and
+dominated convergence. The bound $C(n,M)\Per(A)$ is integrable
+in $t$ by coarea. Layer cake and reverse Fatou now give
+\eqref{strip}, using $|D(|H|)|\le|DH|$.
 
-For fixed $s$ mollify once more. Since $V_s=0$ on $\Omega$,
+Put $W_i=(1-\eta_{1/i})H$. Then $W_i=0$ on $\Omega$ and near $K$,
+$W_i\to H$ in $L^1(X)$ since $|K|=0$, and
+$\limsup_i N(W_i)\le C_n N(H)$ by the product rule and \eqref{strip}.
+Consequently $U_i=H_i-W_i$ strongly extends $h_i$, tends to zero
+locally in $L^1(X)$ and satisfies
 \[
- \limsup_{r\downarrow0} b(\rho_r*V_s)\le |DV_s|(K).
+ \limsup_i N(U_i)\le C_n\limsup_i N(H_i)\le C_n M(1-a(v)+2\eps)
 \]
-Indeed the gradient integral on $\Omega$ is bounded by
-$|DV_s|((\overline\Omega)_r)$, using the open $r$-neighborhood,
-and the volume term tends to zero. Choose $s_i\downarrow0$ and
-then $r_i\downarrow0$ so $W_i=\rho_{r_i}*V_{s_i}\to H$ in $L^1(X)$
-and $b(W_i)\le 1/(iM)$. Extend $W_i|_\Omega$ to $G_i\in\W(X)$
-of norm at most $1/i$ by hypothesis. Then
-$U_i=H_i-W_i+G_i$ strongly extends $h_i$ since $|K|=0$,
-and $U_i\to0$ locally in $L^1(X)$. By \eqref{loss},
-\[
- \limsup_i N(U_i)\le\limsup_i N(H_i)+4N(H)
- \le C_n M(1-a(v)).
-\]
+by \eqref{loss}.
 
-\step{Paying only for the new test}
-Take a fixed strong extension $G$ of $v$ with
-$J_{m-1}(G)\le A_{m-1}a(v)+\eps$. Write $Zk_i$ for zero extension.
-Then $F_i=G+U_i+Zk_i$ strongly extends $v_i$ and converges locally
-in $L^1$ to $G$. Thus all old tests converge to those of $G$.
-Since $Zk_i$ vanishes on $O$ and on $K_{2t_i}$,
+\step{Comparison with the limiting datum}
+For any strong extension $G$ of $v$, put $F_i=G+U_i+Zk_i$, where $Z$ denotes zero extension. This strongly extends $v_i$ and converges
+locally in $L^1$ to $G$, so $J(F_i)\to J(G)$. Since $F_i$ and $G$
+charge no variation on $K$, comparing their costs separately on
+$\Omega$ and $O$ gives
 \[
- N_O(F_i)\le N_O(G)+N(U_i),\qquad
- D_{m,t_i}(F_i)\le |DG|(K_{3t_i})+N(U_i)
+ N(F_i)\le N(G)+1-a(v)+N(U_i).
 \]
-by \eqref{test}--\eqref{trans}. The first term in the second bound
-tends to zero by strength. Hence
-\begin{align*}
- \limsup_i [J_{m-1}(F_i)+D_{m,t_i}(F_i)]
- &\le J_{m-1}(G)+2\limsup_i N(U_i)\\
- &\le A_{m-1}a(v)+\eps+C_n M(1-a(v))\\
- &\le A_{m-1}+\eps ,
-\end{align*}
-choosing $C_*$ so that $C_n M\le A$. Taking $\eps<A_m-A_{m-1}$
-contradicts the violations.
+The fixed support of $\chi$ stays away from $K$, so
+$\mathcal D_{t_i}(Zk_i)=0$ eventually by \eqref{test}. Hence
+$\mathcal D_{t_i}(F_i)\le |DG|(K_{3t_i})+N(U_i)$ by \eqref{trans},
+and the first term tends to zero. Taking the infimum over $G$ and
+using homogeneity gives
+\[
+ \limsup_{t\downarrow0}c(J+\mathcal D_t)
+ \le c(J)a(v)+C_* M(1-a(v)+2\eps).
+\]
+Let $\eps\downarrow0$ to obtain \eqref{addtest} since $0\le a(v)\le1$.
+\end{proof}
 
-Finally fix $v$ and choose strong extensions $F_m$ with
-$J_m(F_m)\le A_m a(v)+1/m$. For each $l\le m$ we have
-\[
- N(F_m)+\sum_{j=1}^l D_{j,R_j}(F_m)
- \le (1+2A)a(v)+1/m .
-\]
-Extract a locally $L^1$ convergent subsequence. Its limit extends
-$v$. Lower semicontinuity of $N$ and continuity of each fixed test
-give the same bound without $1/m$ for every $l$. Let $l\to\infty$
-to obtain \eqref{sum}. Lemma~\ref{detect} gives strength for the limit.
+\begin{prop}[A common extension cost]\label{single}
+There are radii $1>R_1>R_2>\cdots\to0$ and $L\le C_nM$ such that
+each $v\in BV(\Omega)$ has an extension $F\in BV(X)$ satisfying
+\begin{equation}\label{cost}
+ Q(F):=N(F)+\sum_{j=1}^\infty\mathcal D_{R_j}(F)\le L a(v).
+\end{equation}
+The functional $Q$ is convex and lower semicontinuous in local $L^1$,
+has compact sublevel sets there and is finite only on strong extensions
+of the corresponding restrictions.
+\end{prop}
+\begin{proof}
+Fix $L=2\max\{c(0),C_*M\}\le C_nM$ by Lemma~\ref{base}.
+Starting with $R_0=1$, choose $R_m<R_{m-1}/2$ so that
+$c(J_m)<L$ for $J_m=\sum_{j=1}^m\mathcal D_{R_j}$.
+Use \eqref{addtest} and $c(J_{m-1})<L$, starting with $J_0=0$.
+For fixed $v$ consider all BV extensions, without imposing strongness. The sets satisfying
+$N(F)+J_m(F)\le L a(v)$ are nonempty by homogeneity (use zero for
+$v=0$), nested and compact in local $L^1$ by BV compactness and
+lower semicontinuity. Their intersection gives \eqref{cost}.
+The same compactness applies to sublevels of $Q$, a supremum of
+convex lower semicontinuous partial costs. Finiteness forces
+$\mathcal D_{R_j}(F)\to0$, so Lemma~\ref{detect} applies.
 \end{proof}
 
 \section{A piecewise Poincaré inequality uniform in the target}\label{partsec}
-Use the $\ell^1$ norm for labels and write
-$g_F=\sum_{i=1}^k|\nabla F_i|$.
-
-Friedrich's piecewise Poincaré inequality
-\cite[Theorem~2.3]{Friedrich} for vector-valued GSBV functions
-uses a common refinement of componentwise partitions. Its constants
-depend on the number of components. For Lemma~\ref{diagonal} we need a
-bound independent of the number $k$ of coordinates.
+Friedrich's piecewise Poincaré inequality \cite[Theorem~2.3]{Friedrich}
+combines componentwise partitions, with constants depending on target
+dimension. For Theorem~\ref{strong} we need a uniform bound. We use
+only distances between labels.
 
 \begin{lem}\label{part}
-Let $F$ be smooth and compactly supported with values in $\ell^1_k$. For a bounded set $A$ of finite perimeter and $r>0$
-there is a countable partition of $A$ into sets $S$ satisfying
-$\|F(x)-F(y)\|_1\le r$ for a.e. $(x,y)\in S\times S$ and
+Let $F:\R^n\to(Y,d)$ be Lipschitz with $Y$ any metric space.
+Let $g_F$ be bounded, nonnegative and measurable with
+$|\nabla d_z|\le g_F$ a.e. for each $z$, where $d_z(u)=d(F(u),F(z))$.
+For a bounded set $A$ of finite perimeter and $r>0$ there is a
+countable partition of $A$ into sets $S$ satisfying
+$d(F(x),F(y))\le r$ for a.e. $(x,y)\in S\times S$ and
 \begin{equation}\label{partcost}
  \sum_S\Per(S)\le C_n\left(\Per(A)+r^{-1}\int_A g_F\right).
 \end{equation}
 \end{lem}
 \begin{proof}
-Rescale $F$ by $32/r$ so it suffices to obtain diameter at most $32$
-at cost $C_n(\Per(A)+\int_A g_F)$. Write $g=g_F$ after rescaling.
+Rescale $d,g_F$ by $32/r$ and write $g$ for the new bound.
+Use half-open dyadic cubes $Q$ of side $s_Q$.
 
-\step{One cut}
-Let $U$ be bounded of finite perimeter, $0\le w\le1$ of finite
-variation and $0\le p\le1$ Lipschitz. For some $0<t<1$ cutting
-$U$ by $\{wp>t\}$ increases summed perimeter by at most
-\begin{equation}\label{split}
- 2|Dw|(X)+2\int_U w|\nabla p|.
-\end{equation}
-Indeed average by coarea on $wp\one_U$ and $(1-wp)\one_U$
-at complementary thresholds $t,1-t$. The two sets partition $U$ modulo volume for a.e. $t$.
-For smooth $w$ the weights
-on $|D\one_U|$ sum to one and the other terms are bounded by
-\eqref{split}. Mollify $w$ and use lower semicontinuity of the two
-variations for the general case. For Lipschitz $w$ the first
-term may likewise be restricted to $U$ by the product rule.
-
-\step{One block per scale}
-Choose a dyadic $s_*>\operatorname{diam}A$ and put $U=A$.
-At increasing dyadic scales $s<s_*$ minimize
+\step{Fixed spatial blocks}
+Starting with $U=A$, choose a smallest dyadic cube $R$ with
+$\int_{U\cap R}g>s_R^{n-1}$, record $D=U\cap R$ and remove it
+from $U$. Repeat while possible, then record the remainder.
+Boundedness of $g$ bounds the selected sides away from zero,
+so disjointness of the removed masses gives finite termination.
+Each removal increases summed perimeter by at most
+$2\Per(R)=4ns_R^{n-1}$ by the BV product rule. Thus
 \[
- \Per(H)+s^{-1}|H|-\int_{U\cap H}g
+ \sum_D\Per(D)\le\Per(A)+4n\int_A g,\qquad
+ \int_{D\cap Q}g\le2s_Q^{n-1}\quad\text{for every dyadic }Q .
 \]
-over finite-volume sets of finite perimeter in $X$. A minimizer
-exists by local BV compactness and lower semicontinuity: the last
-term is continuous under local volume convergence since $U$ is
-bounded and $g$ bounded. Choose the empty set at all sufficiently
-small scales, where $s^{-1}\ge\|g\|_\infty$.
-Record $D_s=U\cap H$ at scale $s$ and replace $U$ by $U\setminus H$.
-Set $D_{s_*}$ equal to the final remainder. Ignore null blocks.
+Indeed strict subcubes of $R$ obey the bound with factor one
+by minimality. Summing over the children gives the bound on $R$,
+hence on its ancestors by nesting.
 
-Comparison with the empty set pays
-$\Per(H)+|D_s|/s$ from $\int_{D_s} g$.
-The split costs at most $2\Per(H)$ by \eqref{split}. Comparison
-with $H\cup B$ and perimeter subadditivity give
-$\int_{U\setminus H}\one_B g\le\Per(B)+|B|/s$ for the pre-split
-$U$. Thus by coarea each block $D=D_s$ of scale $s$, including the last,
-inherits the trace bound from the preceding scale $s/2$:
-\begin{equation}\label{growth}
- \sum_s\Per(D_s)+\sum_{s<s_*}|D_s|/s\le\Per(A)+2\int_A g,\qquad
- \int_{D_s} w g\le |Dw|(X)+\frac2s\int_X w
- \quad(0\le w\in BV(X)).
-\end{equation}
-\step{Choosing a label}
-For a block $D$ of scale $s$, use the half-open dyadic cubes
-of side $s$ as roots, with all their descendants. Start with the
-density-one points belonging to $D$ as targets. Put $v=F-F(x)$
-for a target $x$.
-Among all remaining targets $x$ and cubes $S$ of the tree
-containing $x$, choose a pair of largest side length satisfying
-\[
- Z=S\cap D\cap\{\|v\|_1\le1\},\qquad |Z|>|S|/2 .
-\]
-Small cubes qualify by differentiation and continuity. Always test
-on the original $D$. Cut the current remainder by \eqref{split}
-with $p=\min(1,(2-\|v\|_1/8)_+)$ and the weight $w$ below.
-Remove the resulting piece and its targets. Its label diameter is
-at most $32$. If $S$ is a root, use a cutoff $w$ equal to one on $S$, zero
-off $2S$, with Lipschitz constant $2/s$ (use $w=1$ on the final
-block). This happens at most once per root since majorities
-intersect. Bounded overlap and \eqref{split} give total root cost
-$C_n(\int_D g+|D|/s)$, omitting $|D|/s$ for the final block,
-which meets at most $2^n$ roots.
-
-\step{One scalar test on the parent}
-Otherwise let $P$ be the parent of $S$, write $s_Q$ for the side of
-a cube $Q$ and set
-\[
- \nu_x=\one_{\{\|v\|_1\le2\}}(\one_D g\,dx+|D\one_D|),\qquad
- h_z=1-\one_D(1-\|F-F(z)\|_1)_+\quad(z\in Z).
-\]
-The Lipschitz factor vanishes where $\|v\|_1>2$ and has gradient
-bounded by $g$. Thus $|Dh_z|\le\nu_x$ for every $z\in Z$.
-
-Choose $z$ with $\int_P h_z\le C_n s_P\nu_x(P^\circ)$.
-Indeed at density points $z\in Z$ the averages of $h_z$ over the
-dyadic descendants containing $z$ tend to zero. Telescope from $P$
-using cube Poincaré \cite[Chapter~3]{AFP} to compare each mean with
-the next. This gives
-\[
- (h_z)_P\le C_n\sum_{Q\ni z,\ Q\subseteq P}
-                   s_Q\,\nu_x(Q^\circ)/|Q|
-\]
-over dyadic subcubes including $P$. Integrating over $Z$ costs at
-most $2C_n s_P\nu_x(P^\circ)$ by disjoint interiors at each scale.
-Now use $|Z|>2^{-n-1}|P|$.
-
-Put $h=h_z$ and $w=\one_P\min(1,2(h+h_P))$ with $h_P$ the mean.
-At every remaining target $y\in P$ the parent test failed. On at
-least half of $P$ we have $u\notin D$ or $\|F(y)-F(u)\|_1>1$,
-so $h(y)+h(u)\ge1$. Thus $w(y)=1$ and the cut removes all remaining
-targets in $P$ within label distance eight of $F(x)$.
-
-For nonnegative $b\in BV(P^\circ)$,
+For each fixed block $D$ and bounded finite-perimeter set $V$ we have
 \begin{equation}\label{blocktrace}
- |D(\one_P b)|(X)\le C_n\left(|Db|(P^\circ)+s_P^{-1}\int_P b\right).
+ \int_{D\cap V}g\le C_n\Per(V).
 \end{equation}
-For smooth data bound each endpoint value on a normal segment by
-the line average plus the integral of the absolute derivative.
-Integrate over faces and pass by strict approximation (dilate slightly,
-then mollify). Apply \eqref{blocktrace} to the truncated weight.
-Since $s_P\le s$, \eqref{growth} gives
-$|Dw|(X)+\int_D wg\le C_n\nu_x(P^\circ)$. This pays for
-\eqref{split} since the remainder lies in $D$ and $|\nabla p|\le g/8$.
+Take maximal dyadic cubes with more than half their volume in
+$V$ and retain the inclusion-maximal cubes among their parents.
+These disjoint parents cover $V$ up to null sets by differentiation
+and boundedness. Each has $V$-fraction between $2^{-n-1}$ and $1/2$.
+Thus $s_Q^{n-1}\le C_n\Per(V;Q^\circ)$ by cube Poincaré.
+Sum the growth bound over these parents.
 
-\step{Summation}
-The selected scales never increase. Parents containing a fixed point
-are nested in decreasing order, allowing equality. Every later center
-there survived all those earlier cuts, so the corresponding labels
-are pairwise more than eight apart. At most one is within two of the
-label at the point. Hence $\sum\nu_x(P^\circ)\le\int_D g+\Per(D)$.
-There are finitely many selections at each scale by boundedness of
-$F(D)$ and separation at a common parent. Every target is eventually
-removed since its tests persist. Sum the cut costs, dropping the
-nonnegative perimeter of the remainder at each finite truncation,
-and use \eqref{growth}.
+\step{Choosing a parent}
+Let $U$ now denote the unassigned part of $D$, initially $D$.
+Throughout the selection we use the literal level sets and set
+differences, discarding null pieces only after all cuts are made.
+Targets are points of $U$ of density one for $D$ off all dyadic faces. Among targets $x$ and cubes $S$ containing $x$ maximize
+$s_S$ subject to
+\[
+ Z=S\cap D\cap\{d_x\le1\},\qquad |Z|>|S|/2 .
+\]
+Small cubes qualify by continuity and differentiation, and large
+ones fail by boundedness. The chosen scales never increase since
+$D$ is fixed. Write $P$ for the parent of $S$ and put
+\[
+ \nu_x=\one_{\{d_x\le2\}}(\one_D g\,dx+|D\one_D|).
+\]
+For $z\in Z$ put $w_z=\one_D(1/2-d_z)_+$. The product rule gives
+$|Dw_z|\le\nu_x$ since $d_x\le3/2$ on $\{d_z\le1/2\}$.
+Write $(w_z)_Q$ for the average on $Q$. At every density-one point
+$z$ of $D$ in $Z$, the averages on shrinking cubes containing $z$
+tend to $1/2$ by continuity of $d_z$. Keeping this $z$ fixed,
+telescope from $P$ down to $z$. Cube Poincaré \cite[Chapter~3]{AFP}
+bounds each child-parent difference by the term for its parent, giving
+\[
+ 0\le\tfrac12-(w_z)_P
+ \le C_n\sum_{Q\ni z,\ Q\subseteq P}
+                \frac{s_Q}{|Q|}\nu_x(Q^\circ).
+\]
+Integrating over $Z$ gives an upper bound
+$C_n\sum_{Q\subseteq P}s_Q\nu_x(Q^\circ)\le C_n s_P\nu_x(P^\circ)$
+by disjointness of interiors at each scale. Since $|Z|>2^{-n-1}|P|$,
+we can fix $z\in Z$ with
+\begin{equation}\label{labelcoarea}
+ \int_P(\tfrac12-w_z)\,dy\le C_n s_P\nu_x(P^\circ).
+\end{equation}
+
+\step{Localizing the cut}
+We need $V\subseteq P$ containing every target in $U\cap P$
+with $\Per(V)\le C_n\nu_x(P^\circ)$. Put $h=1/2-w_z$.
+The BV trace inequality on a cube, scaled from the unit cube
+\cite[Chapter~3]{AFP}, gives
+\[
+ |D(h\one_P)|(X)
+ \le C_n\left(|Dh|(P^\circ)+s_P^{-1}\int_P h\right)
+ \le C_n\nu_x(P^\circ)
+\]
+by \eqref{labelcoarea}. This includes the cost on the faces.
+By coarea take $V=P\cap\{h>t\}$ at some $1/4<t<1/2$ with the
+required perimeter bound. If $|V|\ge |P|/2$, replace it by $P$ since
+\eqref{labelcoarea} then bounds $s_P^{n-1}$ by $C_n\nu_x(P^\circ)$.
+Otherwise $P\setminus V$ is a strict majority in $D$ with $d_z<1/2$.
+Every target $y$ in $U\cap P$ must have $d_z(y)>1/2$, since
+otherwise this majority would qualify $y$ on $P$, contradicting maximality.
+Thus all these targets lie in $V$.
+
+\step{Cutting and summing}
+Split $U$ by $V$ at cost at most $2\Per(V)$ in summed perimeter.
+On $B=U\cap V$ cut at a level $8<a<16$ of $d_x$.
+Put $p=\min(1,(2-d_x/8)_+)$. Since $|\nabla p|\le g/8$
+almost everywhere and the boundary weights sum to one, the BV
+product rule gives
+\[
+ |D(p\one_B)|(X)+|D((1-p)\one_B)|(X)
+ \le \Per(B)+\tfrac14\int_B g .
+\]
+Apply coarea at the complementary thresholds $t$ and $1-t$,
+$0<t<1$. For almost every $t$ the two superlevel sets partition
+$B$ up to a null set at $a=16-8t$. Thus the mean increase in
+summed perimeter for $8<a<16$ is at most
+\[
+ \tfrac14\int_B g\le C_n\Per(V)\le C_n\nu_x(P^\circ)
+\]
+by \eqref{blocktrace} and the preceding estimate for $V$.
+Choose a level within the bound, assign $B\cap\{d_x<a\}$ as one
+piece and reunite the rest. The piece has label diameter at most
+$32$ and removes all targets in $U\cap P$ with $d_x\le8$.
+
+For fixed $D$, the parent interiors containing a given point are
+nested in decreasing order. Each later center lies in the earlier parents and survived their
+cuts, so their labels are pairwise more than eight apart. At most
+one lies within two of the label at the point. Hence the charges
+sum to at most $C_n(\int_D g+\Per(D))$.
+At each scale finitely many parents meet $D$, and total boundedness
+of $F(D)$ permits only finitely many centers per parent.
+Every target is eventually assigned since its small cubes remain
+eligible until then. Sum the perimeter increases at finite stages,
+discard the residual perimeter and sum over the fixed blocks to
+obtain \eqref{partcost}.
 \end{proof}
 
-\section{From constrained approximation to linear extension}\label{diagsec}\label{BVsec}
-Use $|z|=\sum_i|z_i|$ for vectors in $\R^k$ and
-$\|F\|_{BV}=\sum_i\|F_i\|_{BV(X)}$ for vector-valued BV functions.
+\begin{cor}[Variable tolerance]\label{tol}
+With $F,g_F$ as in Lemma~\ref{part}, let $\tau\ge0$ be compactly
+supported and Lipschitz with $|\nabla\tau|\le g_F$ a.e.
+There is a countable partition of $\{\tau>0\}$ into pieces $S$ with
+$m_S=\operatorname{ess\,inf}_S\tau>0$ such that
+\[
+ d(F(x),F(y))\le m_S\ \text{for a.e. }(x,y)\in S^2,\qquad
+ \sum_S m_S\Per(S)\le C_n\int_{\{\tau>0\}} g_F\,dx .
+\]
+\end{cor}
+\begin{proof}
+For each $j\in\mathbb Z$ choose $t_j\in(2^j,2^{j+1})$ with null
+level set and $2^j\Per(\{\tau>t_j\})$ at most twice the integral of
+$\Per(\{\tau>t\})$ over this interval. By coarea on $\{\tau>0\}$ and subtraction of
+superlevel indicators, $A_j=\{t_j<\tau<t_{j+1}\}$ satisfy
+$\sum_j 2^j\Per(A_j)\le C_n\int_{\{\tau>0\}} g_F\,dx$.
+Apply Lemma~\ref{part} on $A_j$ at scale $2^j$, multiply
+\eqref{partcost} by $2^j$ and sum, using $2^j\le m_S\le 4\cdot2^j$
+on nonnull pieces from this band.
+\end{proof}
 
-\begin{lem}[Approximation in a closed set]\label{diagonal}
-Let $W\subset\R^k$ be closed with $0\in W$. For every
-$F\in BV(X;\R^k)$ there exists $V\in BV(X;\R^k)$ such that
+\section{Linearization for pairwise costs}\label{diagsec}\label{BVsec}
+Let $D\subset X=\R^n$ be measurable and $k:X\times D\to[0,\infty]$
+measurable. With $0\cdot\infty=0$ put
+\[
+ Q_k(f)=N(f)+\int_{X\times D} k(x,y)|f(x)-f(y)|\,dx\,dy,\qquad
+ q_k(v)=\inf_{f|_D=v}Q_k(f).
+\]
+Here $f\in BV(X)$ and $v$ is defined up to null sets on $D$.
+The data $v$ with $q_k(v)<\infty$ form a vector space $\mathcal V$.
+
+For a related minimax argument passing from individual extensions
+to a single linear operator on finite metrics, see Makarychev and
+Makarychev \cite[Theorems~4.3--4.4]{MM}. Here the operator acts on
+scalar data and the constant is independent of the kernel and the set.
+
+\begin{thm}\label{strong}
+There is a positive linear extension $B:\mathcal V\to BV(X)$ with
+\begin{equation}\label{sum}
+ Q_k(Bv)\le C_n q_k(v),\qquad \|Bv\|_\infty\le\|v\|_\infty .
+\end{equation}
+\end{thm}
+\begin{proof}
+The convex functional $Q_k$ has compact sublevel sets in local $L^1$
+by BV compactness and Fatou's lemma along a.e. convergent subsequences.
+Thus each $v\in\mathcal V$ has a minimizing extension.
+
+\step{Constrained approximation}
+For $m$ coordinates and weights $\lambda_i>0$ use
+$|z|=\sum_i\lambda_i|z_i|$, $\|F\|_{BV}=\sum_i\lambda_i N(F_i)$.
+For every closed $W\subset\R^m$ containing zero and vector of BV functions $F$
+we claim there is a vector $V$ satisfying
 \begin{equation}\label{diag}
- V(x)\in W,\qquad |V(x)-F(x)|\le3\dist(F(x),W)\quad\text{a.e.},\qquad
+ V\in W,\quad |V-F|\le 2\dist(F,W)\quad\text{a.e.},\qquad
  \|V\|_{BV}\le C_n\|F\|_{BV}.
 \end{equation}
-In particular $V=F$ almost everywhere on $\{F\in W\}$.
-\end{lem}
-\begin{proof}
-First suppose $F$ is smooth with compact support. Put
-$d=\dist(F,W)$ and $A_r=\{r<d<2r\}$. Since $|\nabla d|\le g_F$,
-coarea and subtraction of the superlevel indicators give
-\[
- \int_0^1\sum_{j\in\mathbb Z}2^{j+\theta}\Per(A_{2^{j+\theta}})\,d\theta
- =\frac1{\log 2}\int_0^\infty\Per(A_r)\,dr
- \le\frac{3}{2\log 2}\int_X g_F\,dx .
-\]
-Choose a shift with the sum at most twice this bound and all
-endpoint levels null. This is possible since only countably many
-positive levels have positive volume. For $r=2^{j+\theta}$ the
-bands are bounded and partition $\{d>0\}$ up to null sets.
-
-On each band apply Lemma~\ref{part} at scale $r$. On every nonnull
-piece $S$ take $w_S\in W$ within $2r$ of a value of $F$ within $r$
-of almost every other value on $S$, using Fubini. Then
-$|F-w_S|\le3r$ a.e. on $S$ and also $|D\one_S|$-a.e. by continuity
-and locality on $\{|F-w_S|>3r\}$. Consequently
+For smooth compactly supported $F$ apply Corollary~\ref{tol}
+with $\tau=\dist(F,W)$ and $g_F=\sum_i\lambda_i|\nabla F_i|$,
+which controls all required gradients by the chain rule.
+On each nonnull $S$ the essential range of $F|_S$ is compact,
+has diameter at most $m_S$ and contains a point at distance $m_S$
+from $W$. Choose $w_S\in W$ nearest to that point. Then
+$|F-w_S|\le2m_S$ a.e. on $S$ and also $|D\one_S|$-a.e. by
+continuity and locality on $\{|F-w_S|>2m_S\}$. By the product rule,
 \[
  \|(w_S-F)\one_S\|_{BV}
- \le 3r(|S|+\Per(S))+\int_S g_F\,dx .
+ \le 2m_S(|S|+\Per(S))+\int_S g_F\,dx .
 \]
-Here the product rule sums the boundary terms to
-$\int |F-w_S|\,d|D\one_S|$, independently of $k$.
-By \eqref{partcost}, the choice of shift and $r<d\le |F|$ on
-each band, the sum of these bounds is at most $C_n\|F\|_{BV}$.
-Thus the series defining $V=F+\sum_S(w_S-F)\one_S$ converges
-absolutely in BV. $V$ satisfies \eqref{diag}, including on the zero set of $d$.
+Indeed the weighted boundary terms sum to
+$\int |F-w_S|\,d|D\one_S|$. Since $m_S\le\tau\le|F|$ a.e. on $S$,
+Corollary~\ref{tol} bounds the sum by $C_n\|F\|_{BV}$. Thus
+$V=F+\sum_S(w_S-F)\one_S$ converges absolutely in BV and
+satisfies \eqref{diag}, including on $\{\tau=0\}$.
 
 For general $F$ take smooth compactly supported approximants
 converging in $L^1$ with convergence of the BV norms, by cutoff
@@ -575,82 +575,73 @@ a diagonal subsequence to obtain almost everywhere convergence of
 both inputs and outputs. Closedness of $W$ and continuity of distance
 give the pointwise conclusions. Lower semicontinuity on an exhaustion
 gives the norm bound.
-\end{proof}
 
-\begin{prop}[Positive linear strong extension]\label{strong}
-Under the assumptions of Theorem~\ref{both} there is a positive linear
-$B:BV(\Omega)\to BV(X)$ with $Bv=v$ on $\Omega$,
-$N(Bv)\le C_n M a(v)$ and $|DBv|(K)=0$ for every $v$.
-It also preserves upper bounds for the absolute value, i.e. $\|Bv\|_\infty\le\|v\|_\infty$.
-\end{prop}
-\begin{proof}
-\step{Preserving the interior data}
-For a list $v_1,\ldots,v_k\in BV(\Omega)$ choose extensions $F_i$ by
-Proposition~\ref{common}. Let $W_F$ be the closed convex hull of zero
-and the essential range of $F|_\Omega$. A countable base gives
-$F\in W_F$ a.e. on $\Omega$. Require $V$ to agree with $F$ there
-and to lie in $W_F$ a.e. on $X$. This preserves every homogeneous
-linear relation and inequality of the inputs, and every coordinate
-bound $|v_i|\le c_i$.
 
-For $\lambda_i>0$ apply Lemma~\ref{diagonal} to $\Lambda F$ and
-$\Lambda W_F$, with $\Lambda=\operatorname{diag}(\lambda_i)$.
-Scaling back gives a feasible $V$ with
-\begin{equation}\label{weightedlist}
- \sum_i\lambda_i N(V_i)\le C_n\sum_i\lambda_i N(F_i),\qquad
- \sum_i\lambda_i|V_i-F_i|
- \le3\inf_{z\in W_F}\sum_i\lambda_i|F_i-z_i|\quad\text{a.e.}
-\end{equation}
-For $x\in C_{m,r}$ use
-$z=\mathcal A_r(F|_\Omega)(x)$ coordinatewise. This is a probability average
-of values in the closed convex set $W_F$, and it is also
-$\mathcal A_r(V|_\Omega)(x)$ since $V=F$ on $\Omega$. Consequently
+\step{Weighted bounds}
+For a finite list $v_1,\ldots,v_m\in\mathcal V$ choose minimizing extensions $F_i$.
+Let $W$ be the closed convex hull of zero and the essential range of
+$(v_i)_i$ on $D$. Thus $F(y)\in W$ for a.e. $y\in D$ by second
+countability. Call $V$ feasible if it extends this list and lies in
+$W$ a.e. Such a choice preserves linear relations, positivity and
+coordinate supremum bounds.
+
+For any positive weights, \eqref{diag} gives a feasible $V$ since
+it fixes $F$ wherever $F\in W$. For almost every $(x,y)\in X\times D$,
 \[
- \sum_i\lambda_i |V_i(x)-z_i|
- \le 4\sum_i\lambda_i |F_i(x)-z_i|.
+ |V(x)-V(y)|\le |V(x)-F(x)|+|F(x)-F(y)|\le3|F(x)-F(y)|.
 \]
-Multiply by $p_r/r$ and integrate to get
-\begin{equation}\label{transfer}
- \sum_i\lambda_i D_{m,r}(V_i)\le 4\sum_i\lambda_i D_{m,r}(F_i).
+Integrating against $k$ and using \eqref{diag} gives
+\begin{equation}\label{weightedcost}
+ \sum_i\lambda_i Q_k(V_i)\le\sum_i\lambda_i b_i,\qquad b_i=C_n q_k(v_i).
 \end{equation}
-For $Q(f)=N(f)+\sum_{m\ge1}D_{m,R_m}(f)$ we therefore have
-$\sum_i\lambda_i Q(V_i)\le C_n M\sum_i\lambda_i a(v_i)$
-by \eqref{weightedlist}, \eqref{transfer} and \eqref{sum}.
 
 \step{Simultaneous bounds}
-The attainable finite upper bounds for $(Q(V_i))_i$ form a convex
-upward closed set. It is closed since $Q$ is lower semicontinuous
-in local $L^1$ by finite truncation, its balls are compact there
-by $Q\ge N$, and feasibility passes to a.e. limits. The set contains
-$(C_n M a(v_i))_i$. Otherwise strict separation gives nonnegative
-weights contradicting the preceding estimate. Zero weights can be
-increased slightly since all costs are nonnegative.
+The set
+\[
+ \mathcal C=\{c\in\R^m: \text{there exists a feasible }V\text{ with }Q_k(V_i)\le c_i\text{ for every }i\}
+\]
+is convex by convexity of $W$ and $Q_k$. It is closed since
+convergent cost bounds give uniform BV bounds, so a subsequence
+of the corresponding extensions converges in $L^1_{\rm loc}$ to a feasible limit
+and $Q_k$ is lower semicontinuous.
+If $(b_i)_i\notin\mathcal C$, strict separation gives
+$\inf_{c\in\mathcal C}\sum_i\lambda_i c_i>\sum_i\lambda_i b_i$
+with $\lambda_i\ge0$ since $\mathcal C$ is closed under coordinatewise
+increases. But \eqref{weightedcost} with weights $\lambda_i+\eps$
+bounds this infimum by $\sum_i(\lambda_i+\eps)b_i$ since costs are
+nonnegative. Letting $\eps\downarrow0$ gives a contradiction.
 
-Take the product over $v\in BV(\Omega)$ of the compact balls
-$\{f:Q(f)\le C_n M a(v)\}$. Agreement, linearity, positivity and
-the supremum bounds are closed conditions. Every finite family is
-satisfied by the list construction, so compactness gives a simultaneous
-choice $Bv$.
-Lemma~\ref{detect} gives $|DBv|(K)=0$.
+\step{One operator}
+In the product over $v\in\mathcal V$ of the compact sets
+$\{f:Q_k(f)\le C_n q_k(v)\}$ impose feasibility on every finite list.
+These conditions are closed in local $L^1$. Any finite collection
+is satisfied by treating the combined list since projection preserves
+feasibility on sublists. Product compactness gives simultaneous choices
+$Bv$. Applying feasibility to $(u,v,\alpha u+\beta v)$ gives linearity,
+and singletons give agreement, positivity and the supremum bound.
 \end{proof}
 
+\clearpage
 \section{Proof of the main theorem}\label{smoothsec}
 \begin{proof}[Proof of Theorem~\ref{both}]
-Choose $B$ by Proposition~\ref{strong}. Put $v=(Bu)|_O$ and
-\[
- Tu=Bu-Z_O(v-S_Ov),
-\]
-omitting the correction if $O$ is empty. This equals $u$ on
-$\Omega$ and $S_Ov$ on $O$, so linearity, positivity and the
-supremum bound follow from the corresponding properties of $B$
-and the average. By Lemma~\ref{smooth} the correction has no
-variation on $X\setminus O$. Thus $|DTu|(K)=0$ and $Tu$ is
-Sobolev on both open sets. Consequently $DTu$ is absolutely
-continuous on $X$ and $\|Tu\|_{\W(X)}\le C_n N(Bu)\le C_n M b(u)$.
+Take $D=\Omega$ and $k(x,y)=\sum_j R_j^{-1}\one_{C_{R_j}}(x)
+\rho_{R_j}(x-y)$. By Tonelli and \eqref{test}, $Q_k=Q$ in
+Proposition~\ref{single}, so $q_k(u)\le L a(u)$ on $BV(\Omega)$.
+Theorem~\ref{strong} gives a positive linear extension $B$ there
+with $Q(Bu)\le C_n M a(u)$, hence $|DBu|(K)=0$ by Proposition~\ref{single}.
+
+For $u\in\W(\Omega)$ set $Tu=S_{X,O}(Bu)$, using the identity
+if $O$ is empty. This preserves $u$ on $\Omega$, positivity and
+the supremum bound. The correction vanishes on $\Omega$ and its
+derivative does not charge $\partial O$, so it has no variation
+on $K$ (it vanishes locally on $K\setminus\partial O$).
+Thus $|DTu|(K)=0$. Since $Tu$ is Sobolev on $\Omega$ and $O$,
+$DTu$ is absolutely continuous on $X$ and
+$\|Tu\|_{\W(X)}\le C_n N(Bu)\le C_n M b(u)$.
 \end{proof}
 
 \begin{thebibliography}{99}
-\small\setlength{\itemsep}{1pt}
+\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{AFP} L. Ambrosio, N. Fusco and D. Pallara,
 \emph{Functions of Bounded Variation and Free Discontinuity Problems}.
 Oxford University Press, 2000, Chapters 3--4.
@@ -671,5 +662,9 @@ Numbering follows \href{https://arxiv.org/abs/2105.05467}{arXiv:2105.05467}.
 \emph{Planar \(W^{1,1}\)-extension domains}.
 \href{https://doi.org/10.4171/JEMS/1820}{J. Eur. Math. Soc., published online 25 September 2026}.
 Numbering follows \href{https://arxiv.org/abs/2512.09167}{arXiv:2512.09167}.
+\bibitem{MM} K. Makarychev and Y. Makarychev,
+\emph{Metric extension operators, vertex sparsifiers and Lipschitz extendability}.
+Israel J. Math. \textbf{212} (2016), no.~2, 913--959.
+Numbering follows \href{https://arxiv.org/abs/1006.4607}{arXiv:1006.4607}.
 \end{thebibliography}
 \end{document}

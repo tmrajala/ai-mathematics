@@ -4,7 +4,7 @@ Tapio Rajala
 
 [Open the research collection](https://tmrajala.github.io/ai-mathematics/)
 
-I’m using this repository to test a workflow for sharing AI-assisted mathematical research early, while the arguments are still being checked. For now, I’m focusing on extension problems for Sobolev and BV functions in Euclidean spaces and, more generally, in metric measure spaces. I’ve been working on these problems for the past decade.
+I’m using this repository to test a workflow for sharing AI-assisted mathematical research early, while the arguments are still being checked. I’m focusing on questions I’ve studied over the past decade, including Sobolev and BV extension problems and curvature–dimension conditions.
 
 I start by looking for proof strategies that I find conceptually satisfying. My aim is to work out the details so that I can follow each step, check the proofs by hand and eventually formalize them in Lean.
 
@@ -16,7 +16,7 @@ I direct these investigations with assistance from OpenAI’s ChatGPT 6.3 Astra,
 
 ## Notes
 
-1. **Note 01 · Linear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces** · v0.5 · 27 December 2026 · 27 pages  
+1. **Note 01 · Linear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces** · v0.6 · 28 December 2026 · 25 pages  
    [Proof guide](https://tmrajala.github.io/ai-mathematics/linear-extension.html) · [PDF](linear-extension.pdf) · [LaTeX](linear-extension.tex)  
    The proposed BV operator is positive and preserves L∞ bounds. The Sobolev operator is linear. Corollary 1.2 treats open sets. Human verification is pending.
 2. **Note 02 · Nonlinear Sobolev W¹,¹-extension from closed BV-extension sets in PI spaces** · v0.4 · 24 December 2026 · 10 pages  
@@ -25,15 +25,21 @@ I direct these investigations with assistance from OpenAI’s ChatGPT 6.3 Astra,
 3. **Note 03 · Multicuts and linear extension of terminal data on nets in PI spaces** · v0.4 · 27 December 2026 · 7 pages  
    [Proof guide](https://tmrajala.github.io/ai-mathematics/grid-multicut.html) · [PDF](grid-multicut.pdf) · [LaTeX](grid-multicut.tex)  
    Weighted cuts on graph balls give a multicut estimate and a positive linear extension of terminal data. Human verification of this proof is pending.
-4. **Note 04 · From nonlinear to linear Sobolev W¹,¹-extension on Euclidean domains** · v0.2 · 27 December 2026 · 8 pages  
+4. **Note 04 · From nonlinear to linear Sobolev W¹,¹-extension on Euclidean domains** · v0.3 · 28 December 2026 · 8 pages  
    [Proof guide](https://tmrajala.github.io/ai-mathematics/euclidean-domains.html) · [PDF](euclidean-domains.pdf) · [LaTeX](euclidean-domains.tex)  
-   The continuous proof proposes a positive linear extension with norm at most Cₙ M. Tapio Rajala directed the investigation, proposed several proof strategies and contributed to the refinement of the arguments. OpenAI ChatGPT 6.3 Astra developed substantial parts of the proofs and drafted the manuscript. Rajala completed an initial human verification of all arguments in an intermediate version. The subsequent revisions await human verification. No version has been formally verified in Lean.
+   The continuous proof proposes a positive linear extension with norm at most Cₙ M. Tapio Rajala directed the investigation, proposed several proof strategies and contributed to the refinement of the arguments. OpenAI ChatGPT 6.3 Astra developed substantial parts of the proofs and drafted the manuscript. Rajala completed an initial human verification of all arguments in internal draft v0.19. The subsequent revisions await human verification. No version has been formally verified in Lean.
+
+5. **Note 05 · Equivalence and tensorization of curvature–dimension conditions** · v0.1 · 28 December 2026 · 28 pages  
+   [Proof guide](https://tmrajala.github.io/ai-mathematics/curvature-dimension.html) · [PDF](curvature-dimension.pdf) · [LaTeX](curvature-dimension.tex)  
+   Tapio Rajala proposed the questions, guided the investigation and contributed to the presentation. OpenAI ChatGPT 6.3 Astra developed the proof arguments and drafted the manuscript. Independent human verification is pending.
 
 ## Reading routes
 
+- Note 05 is independent of the extension notes. For entropic tensorization, read Sections 1 and 10.
+
 - Start with Note 04 for Euclidean domains. Its proof is independent of the other notes.
 - For closed sets in PI spaces, Note 01 uses Lemmas 2.4 and 3.1 of Note 02. Appendix A of Note 01 proves the required partition estimate for arbitrary metric targets.
-- Note 03 treats the discrete problem on nets. Notes 01 and 04 share ideas with it, but neither depends on its multicut theorem. The [Euclidean grid proof from v0.2](grid-multicut-v0.2.pdf) and its [LaTeX source](grid-multicut-v0.2.tex) remain available separately.
+- Note 03 treats the discrete problem on nets. Notes 01 and 04 share ideas with it, but neither depends on its multicut theorem. The [Euclidean grid proof from v0.3](grid-multicut-v0.3.pdf) and its [LaTeX source](grid-multicut-v0.3.tex) remain available separately.
 
 ## Comments and feedback
 
