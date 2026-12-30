@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite covers and successive mergers · Tapio Rajala</title>
+<meta name="description" content="A four-page proof of the planar case of the Besicovitch 1/2 conjecture using finite covers and the width inequality of Wang and Zhao.">
+<link rel="canonical" href="https://tmrajala.github.io/ai-mathematics/besicovitch.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Finite covers and successive mergers",
+  "description": "A four-page proof of the planar case of the Besicovitch 1/2 conjecture using finite covers and the width inequality of Wang and Zhao.",
+  "dateCreated": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "version": "0.1",
+  "url": "https://tmrajala.github.io/ai-mathematics/besicovitch.html",
+  "editor": {
+    "@type": "Person",
+    "name": "Tapio Rajala"
+  },
+  "citation": "https://arxiv.org/abs/2612.46731v1",
+  "keywords": ["Besicovitch", "Geometric measure theory", "Rectifiability", "Hausdorff measure"],
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://tmrajala.github.io/ai-mathematics/besicovitch.pdf",
+      "encodingFormat": "application/pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://tmrajala.github.io/ai-mathematics/besicovitch.tex",
+      "encodingFormat": "application/x-tex"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header><a href="index.html" class="brand">Tapio Rajala</a>
+<nav aria-label="Main"><a href="index.html#notes">Research notes</a><a href="index.html#about">About</a><a href="https://github.com/tmrajala/ai-mathematics">GitHub ↗</a>
+</nav>
+</header>
+<main>
+<article class="paper">
+<a href="index.html#notes">← All notes</a>
+<div class="kicker">Note 06 &nbsp; / &nbsp; v0.1 &nbsp; / &nbsp; 30 Dec 2026</div>
+<h1>Finite covers and successive mergers</h1><span class="status">Verification pending</span>
+<p>A four-page proof of the planar case of the Besicovitch 1/2 conjecture using finite covers and the width inequality of Wang and Zhao.</p>
+<div class="buttons"><a class="main" href="besicovitch.pdf">Read PDF · 4 pages</a><a href="besicovitch.tex" download>Download LaTeX</a><a href="https://arxiv.org/abs/2612.46731v1">Wang and Zhao ↗</a></div>
+<h2>When does density force rectifiability?</h2>
+<p>Let E be a Borel set in the plane with finite one-dimensional Hausdorff measure. Suppose its lower one-dimensional density exceeds 1/2 at almost every point of E. Then countably many Lipschitz curves cover E up to a set of zero length.</p>
+<p>This is Corollary 1.2 of Wang and Zhao’s <a href="https://arxiv.org/abs/2612.46731v1"><em>Besicovitch’s 1/2 problem in Hilbert spaces</em></a>. This planar presentation uses only elementary analysis and standard measure theory.</p>
+<h2>Guide to the proof</h2>
+<ol>
+<li><a href="besicovitch.pdf#page=1">Two covering costs · p. 1</a><br>Compare diameter with average directional width and obtain uniform estimates on a compact set.</li>
+<li><a href="besicovitch.pdf#page=2">Cuts from finite covers · p. 2</a><br>Shortest paths on a finite graph approximate Euclidean distances. Fatou’s lemma controls the time a limiting path spends outside the set.</li>
+<li><a href="besicovitch.pdf#page=3">Width savings · p. 3</a><br>Integrate a two-colour inequality over planar cuts and track the savings at each merger.</li>
+<li><a href="besicovitch.pdf#page=4">The final contradiction · p. 4</a><br>Control the mass outside the compact set and compare two disjoint endpoint balls with the diameter of the remaining block.</li>
+</ol>
+<h2>Contributions and verification</h2>
+<p>Zhouzhe Wang and Shiliang Zhao proved the theorem and introduced the width argument used here. Tapio Rajala directed the search for a shorter planar proof. OpenAI ChatGPT developed the simplifications and drafted the note. Human verification is pending. The proof has not been formalized in Lean.</p>
+<p><a href="https://tmrajala.github.io/ai-mathematics/besicovitch.html">Permanent link</a> · <a href="https://github.com/tmrajala/ai-mathematics/commits/main/besicovitch.tex">Revision history</a></p>
+
+</article>
+</main>
+<footer><span>Tapio Rajala · Mathematical research notes</span><a href="https://github.com/tmrajala/ai-mathematics/issues">Comments and feedback ↗</a>
+</footer>
+</body>
+</html>

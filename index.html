@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-assisted mathematical notes · Tapio Rajala</title>
-<meta name="description" content="Preliminary mathematical arguments curated by Tapio Rajala. Sobolev extension, functions of bounded variation, PI spaces and curvature–dimension conditions. Each note reports its verification status.">
+<meta name="description" content="Preliminary mathematical arguments curated by Tapio Rajala. Sobolev extension, functions of bounded variation, PI spaces, curvature–dimension conditions and geometric measure theory. Each note reports its verification status.">
 <link rel="canonical" href="https://tmrajala.github.io/ai-mathematics/">
 <link rel="stylesheet" href="style.css">
 <script defer src="search.js"></script>
@@ -30,7 +30,7 @@
 
 <section id="notes">
 <div class="line">
-<h2>Research notes <span class="count" aria-live="polite">(5)</span></h2>
+<h2>Research notes <span class="count" aria-live="polite">(6)</span></h2>
 <div class="filters">
 <label><input type="search" aria-label="Search notes" placeholder="Search notes or methods"></label>
 <select aria-label="Filter by topic">
@@ -38,7 +38,7 @@
 <option value="pi">PI spaces</option>
 <option value="euclidean">Euclidean spaces</option>
 <option value="bv">BV functions</option>
-<option value="grid">Nets, grids and multicuts</option><option value="cd">Curvature–dimension conditions</option></select>
+<option value="grid">Nets, grids and multicuts</option><option value="cd">Curvature–dimension conditions</option><option value="gmt">Geometric measure theory</option></select>
 </div>
 </div>
 
@@ -111,6 +111,16 @@
 </div>
 <div class="aside"><span class="status">Verification pending</span>
 <div class="buttons"><a class="main" href="curvature-dimension.html">Read note →</a><a href="curvature-dimension.pdf" aria-label="PDF of Note 05">PDF</a></div>
+</div></article></section>
+<section class="topic"><h3>Geometric measure theory</h3>
+<article class="note" data-topics="gmt euclidean" data-keywords="Hausdorff measure lower density 1/2 conjecture Fatou graph distances planar geometric measure theory">
+<div><span class="id">Note 06 / v0.1</span><time datetime="2026-12-30">30 Dec 2026</time></div>
+<div><h3><a href="besicovitch.html">Finite covers and successive mergers</a></h3>
+<p>A four-page proof of the planar case of the Besicovitch 1/2 conjecture using finite covers and the width inequality of Wang and Zhao.</p>
+<details><summary>Contributions and verification</summary><p>Zhouzhe Wang and Shiliang Zhao proved the theorem and introduced the width argument used here. Tapio Rajala directed the search for a shorter planar proof. OpenAI ChatGPT developed the simplifications and drafted the note. Human verification is pending. The proof has not been formalized in Lean.</p></details>
+<div class="tags"><span class="tag">Besicovitch 1/2 problem</span><span class="tag">Rectifiability</span></div></div>
+<div class="aside"><span class="status">Verification pending</span>
+<div class="buttons"><a class="main" href="besicovitch.html">Read note →</a><a href="besicovitch.pdf" aria-label="PDF of Note 06">PDF</a></div>
 </div></article></section>
 <p id="empty" hidden>No matching notes. <button>Clear filters</button></p>
 </section>
