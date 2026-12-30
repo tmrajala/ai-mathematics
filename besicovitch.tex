@@ -1,11 +1,11 @@
 \documentclass[10pt,a4paper]{article}
-\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage[margin=21mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,hyperref}
 \definecolor{ink}{HTML}{135868}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Finite covers and successive mergers in the planar Besicovitch problem}}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Finite covers and successive mergers in the Besicovitch problem in Hilbert spaces}}
 \pagestyle{fancy}\fancyhf{}
-\lhead{\small\sffamily\color{ink}BESICOVITCH $1/2$ PROBLEM\quad / \quad PLANAR PROOF}
-\rhead{\small\sffamily\color{ink}30 December 2026}
+\lhead{\small\sffamily\color{ink}BESICOVITCH $1/2$ PROBLEM\quad / \quad HILBERT SPACES}
+\rhead{\small\sffamily\color{ink}Note 06 v0.2\quad / \quad 30 December 2026}
 \lfoot{\small\sffamily AI research draft for Tapio Rajala\quad / \quad Human verification pending}
 \rfoot{\small\thepage}
 \newcommand{\HH}{\mathcal H}
@@ -14,104 +14,88 @@
 \newcommand{\osc}{\operatorname{osc}}
 \newcommand{\diam}{\operatorname{diam}}
 \newcommand{\hd}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par\smallskip}
-\linespread{1.035}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.01}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \setlength{\emergencystretch}{2em}
 \begin{document}
 {\LARGE\bfseries Finite covers and successive mergers\par}
-{\large A planar proof of the Besicovitch $1/2$ conjecture\par}
+{\large A short proof of the Besicovitch $1/2$ theorem in Hilbert spaces\par}
 \medskip
-\textbf{Theorem (\href{https://arxiv.org/abs/2612.46731v1}{Wang--Zhao, Corollary 1.2}).}
-Let $E\subset\R^2$ be Borel with $\HH^1(E)<\infty$ and put $\mu=\HH^1|_E$.
+\textbf{Theorem (\href{https://arxiv.org/abs/2612.46731v1}{Wang--Zhao, Theorem 1.1}).}
+Let $H$ be a real or complex Hilbert space. Let $E\subset H$ be Borel with $\HH^1(E)<\infty$ and put $\mu=\HH^1|_E$.
 If $\liminf_{r\downarrow0}\mu(B(x,r))/(2r)>1/2$ for $\mu$-almost every $x$, then $E$ is countably $1$-rectifiable.
 
-The proof uses only elementary analysis and standard measure theory. We use a finite graph to obtain the cuts and give the width argument of Wang and Zhao in Section 3.
+We use the Gaussian width, combinatorial inequality and localization of Zhouzhe Wang and Shiliang Zhao, \href{https://arxiv.org/abs/2612.46731v1}{\emph{Besicovitch's $1/2$ problem in Hilbert spaces}}, Sections 2--3. Here a shortest chain gives the cuts directly. We estimate the cost of a single terminal block by replacing its initial sets in a cover.
 
-\hd{1 \quad Two covering costs}
-Write $D$ for diameter, set $D(\varnothing)=0$ and let $e_\theta=(\cos\theta,\sin\theta)$. For nonempty bounded sets put
-\[
- W(F)=\tfrac12\int_0^\pi\osc_{z\in F}(z\cdot e_\theta)\,d\theta,
- \qquad D(F)\le W(F)\le C D(F),\qquad C=\pi/2.
-\]
-Indeed $\frac12\int_0^\pi |v\cdot e_\theta|\,d\theta=|v|$. Set $W(\varnothing)=0$. Both costs are continuous for Hausdorff convergence of nonempty compact sets.
+Pass to the real part of the inner product and the closed real span of $E$. Countable covers at scales $1/n$ give a countable dense subset of $E$ by taking a point of $E$ per piece meeting it, so this span is separable. Write $D$ for diameter, with $D(\varnothing)=0$.
 
-For $w=D,W$ take $\HH_{w,h}$ to be the covering cost using countably many compact sets of diameter $<h$, and $\HH_w$ its limit as $h\downarrow0$. These are the usual metric outer measures in the limit, with $\HH_D=\HH^1$ and $\HH^1\le\HH_W\le C\HH^1$. Let $\nu=\HH_w|_E$.
+If the conclusion fails, remove a countable union of Lipschitz curves on compact intervals maximizing the covered mass, obtained by uniting a maximizing sequence. The Borel remainder $P$ has positive mass and meets every such curve in an $\HH^1$-null set.
 
-\textbf{Finite covers.} Given a nonempty compact $F\subset E$ and $h,\tau>0$, there is a finite cover by nonempty compact $V_i\subset F$ with $D(V_i)<h$ and $\sum_i w(V_i)\le\HH_w(F)+\tau$. Take a countable cover at half the scale with error $\tau/2$. Enlarge its members to open neighbourhoods whose closures have diameter $<h$ and total cost increase below $\tau/2$, using continuity and summable errors. Pass to a finite subcover, discard sets missing $F$, and intersect the closures with $F$. If $F$ has no isolated points, every resulting set has positive diameter.
+\hd{1 \quad Local estimates for covering costs}
+Use $Y=H$ with cost $w=D$, or a compact subspace $Y=K_0\subset E$ with the width cost below. In each case $w$ is monotone on bounded closed subsets of $Y$, $D\le w\le CD$, and $w(F_s)\to w(F)$ for closed $s$-neighbourhoods in $Y$ as $s\downarrow0$. Write $\HH_{w,h}$ for the infimum of total cost over countable closed covers of mesh $<h$ (all diameters $<h$). Its limit $\HH_w$ as $h\downarrow0$ is a metric outer measure by separation of sets at positive distance. Taking closures gives $\HH_D=\HH^1$, so $\HH^1\le\HH_w\le C\HH^1$. Put $\nu=\HH_w|_{E\cap Y}$.
 
-\textbf{Ball selection.} For balls of bounded radii, take maximal disjoint subfamilies in descending dyadic radius classes, respecting earlier choices. Every ball meets a selected ball of at least half its radius, so lies in its fivefold enlargement. The selected family is countable by separability.
+For compact $X\subset E\cap Y$ and $h,\tau>0$ there is a finite compact cover inside $X$ of mesh $<h$ and cost at most $\HH_w(X)+\tau$. Enlarge a countable cover at half the scale and half the error to open neighbourhoods whose closures have diameter $<h$ and total cost increase below $\tau/2$, using summable errors. Take a finite subcover by open sets meeting $X$ and intersect their closures with $X$. If $X$ has no isolated points, every piece has positive diameter.
 
-\textbf{Local estimate.} For $\nu$-almost every $x\in E$ and each $\epsilon>0$, all sufficiently small compact sets $F$ containing $x$ satisfy $\nu(F)\le(1+\epsilon)w(F)$.
+For any family of open balls of bounded radii, take maximal disjoint subfamilies in descending dyadic radius classes, respecting earlier choices. Every ball meets a selected ball of at least half its radius, hence lies in its fivefold enlargement. The selection is countable by separability.
 
-Indeed, for each violating $F$ with $D(F)<h$, take an open ball of radius $2D(F)$ centred in $F$. The diameters are positive. Select disjoint balls whose fivefold enlargements cover the family. For the resulting disjoint $F_i$ put $G=E\setminus\bigcup_i F_i$. Since $\HH_{w,h}(G)\le\nu(G)$, covering $G$ separately gives
+For fixed $\epsilon>0$ let $O_{w,\epsilon,h}$ be the union of closed $F\subset Y$ with $D(F)<h$ and $\nu(F)>(1+\epsilon)w(F)$. This is open in $Y$ since each violation persists for a small closed thickening. For each such $F$ take a ball of radius $2D(F)>0$ centred in $F$. Apply the selection above. The corresponding $F_i$ are disjoint, and covering $G=(E\cap Y)\setminus\bigcup_i F_i$ separately at cost arbitrarily close to $\HH_{w,h}(G)\le\nu(G)$ gives
 \[
  \epsilon\sum_i D(F_i)\le\sum_i(\nu(F_i)-w(F_i))
- \le \nu(E)-\HH_{w,h}(E)\longrightarrow0 .
+ \le \nu(E\cap Y)-\HH_{w,h}(E\cap Y)\longrightarrow0.
 \]
-Thus all points with arbitrarily small violations form an $\HH^1$-null set, by covering them at scale $21h$ at cost at most $20\sum_i D(F_i)$. The union $O_{w,\epsilon,h}$ of all violating $F$ of diameter $<h$ is open. Indeed, each violation persists for a sufficiently small closed thickening, by continuity of $w$ and monotonicity of $\nu$. For fixed $\epsilon$ these open sets decrease to a null set as $h\downarrow0$, so $\mu(O_{w,\epsilon,h})\to0$. Take countably many $\epsilon\downarrow0$.
+The fivefold balls cover $O_{w,\epsilon,h}$ with total diameter at most $20\sum_i D(F_i)$. Thus the decreasing limit is $\HH^1$-null, so $\mu(O_{w,\epsilon,h})\to0$.
 
-\textbf{Reduction.} If the conclusion fails, there is a purely unrectifiable Borel subset of positive measure. Indeed, remove a countable union of Lipschitz curves maximizing the mass covered, obtained by uniting a maximizing sequence. By the local estimate and the density hypothesis we can choose a compact subset $K$ of this remainder of positive mass, $0<a<1/4$ and $r_0>0$ with
+Choose $0<a<1/4$ and $r_0>0$ giving the first bound below on a positive-mass Borel subset of $P$, using countably many parameters, rational radii and continuity from below. Shrink $r_0$ so removing $O_{D,a,r_0}$ leaves positive mass. Restrict to a small ball and use inner regularity in the complete separable space $H$ to take a positive-mass compact $K_0$ in what remains with $2D(K_0)<r_0$. Taking closures gives
 \begin{equation}
- \mu(B(x,r))\ge (1+4a)r,\qquad
- \mu(F)\le(1+a)D(F),\qquad
- \HH_W(F)\le(1+o(1))W(F)\quad(F\subset K).
+ \mu(B(x,r))\ge(1+4a)r,\qquad \mu(F)\le(1+a)D(F)
 \end{equation}
-Here $x\in K$, $0<r<r_0$, and the middle bound holds for every Borel $F$ meeting $K$ of diameter $<r_0$ by closure. The last bound is uniform for compact $F\subset K$ as $D(F)\to0$. To see uniformity, first fix $a$ and a radius threshold on a Borel subset of positive mass using rational radii for the lower bound and continuity from below. Shrink the threshold to $r_0$ and remove $O_{D,a,r_0}$, retaining positive mass. For each $m\ge1$ remove $O_{W,1/m,h_m}$, choosing $h_m$ so the losses sum to less than half the retained mass. Take a positive-mass compact subset by regularity and replace it by the support of its restricted measure. In particular $K$ has no isolated points.
-\newpage
-\hd{2 \quad Cuts from finite covers}
-Fix $M>2$. We seek a sequence of compact partitions $K=K^0\mathbin{\dot\cup} K^1$ with $p\in K^0$, $q\in K^1$ and
-\begin{equation}
- g=|p-q|=\dist(K^0,K^1)\to0,\qquad
- \eta(B(p,Mg))=o(g),\qquad \eta=\mu|_{\R^2\setminus K}.
-\end{equation}
-First choose $x\in K$ with $\eta(B(x,s))=o(s)$. Indeed, for $\epsilon,h>0$ apply the ball selection to all $B(z,s)$ with $z\in K$, $0<s<h$ and $\eta(B(z,s))>\epsilon s$. The fivefold enlargements cover their centres and have total diameter at most
-\[
- \frac{10}{\epsilon}\,\eta\{y:\dist(y,K)<h\}\longrightarrow0
- \qquad(h\downarrow0),
-\]
-since $K$ is closed and $\eta(K)=0$. Thus for each $\epsilon=1/m$ the centres with arbitrarily small such radii form an $\HH^1$-null set. Choose $x$ outside their countable union.
+for $x\in K_0$, $0<r<r_0$, and Borel $F\subset H$ meeting $K_0$ with $D(F)<r_0$.
 
-\textbf{Lemma (uniform approximation by graph distances).} Let $K\subset\R^2$ be nonempty, compact and purely unrectifiable. Fix $0<A<\infty$. For any finite cover $\mathcal V=(V_i)$ of $K$ by nonempty compact subsets of $K$ with $\max_i D(V_i)<h$ and $\sum_i D(V_i)\le A$, give edge $ij$ of the complete graph length $\dist(V_i,V_j)$. Let $d_{\mathcal V}(u,v)$ be the shortest path distance between vertices whose sets contain $u$ and $v$, respectively. Then
+\textbf{Packing.} For finite $r$-separated $U\subset K_0$ with at least two points apply (1) to the disjoint balls of radius $r/2$ and their union of diameter at most $D(U)+r\le 2D(K_0)$. Thus
 \[
- 0\le |u-v|-d_{\mathcal V}(u,v)=o(1)\qquad(h\downarrow0)
+ \#U\,(1+4a)r/2\le (1+a)(D(U)+r),\qquad \#U\le 2+2D(U)/r.
 \]
-uniformly over all such covers and all $u,v\in K$.
-
-\emph{Proof.} Vertices with intersecting sets are at zero distance, so the choices are immaterial. The direct edge gives $d_{\mathcal V}(u,v)\le |u-v|$. If uniformity fails, take $h_j\downarrow0$, covers $\mathcal V_j$ and $u_j,v_j\in K$ with $d_j=d_{\mathcal V_j}(u_j,v_j)\le |u_j-v_j|-\epsilon$ for some fixed $\epsilon>0$.
-
-Follow a simple shortest path, deleting cycles if necessary. Realize each edge by a segment between closest points. In each visited set join its entry and exit points by a chord, starting at $u_j$ and ending at $v_j$. The edge segments have total length $d_j$. The chords stay within $h_j$ of $K$ and have total length at most $A$, since each index occurs once.
-
-Traverse the path at unit speed, then wait at $v_j$ until time $L=D(K)+A$. The resulting maps $\gamma_j$ are $1$-Lipschitz and uniformly bounded. Diagonal extraction at rational times and the common Lipschitz bound give a uniformly convergent subsequence with limit $\gamma$. Relabel this subsequence and take all subsequent limits along it. Write $u=\gamma(0)$ and $v=\gamma(L)$.
-
-Put $U=\{s\in[0,L]:\gamma(s)\notin K\}$. Each $s\in U$ eventually satisfies $\dist(\gamma_j(s),K)>h_j$, which can occur only during edge traversals. Fatou's lemma gives
-\[
- \mathcal L^1(U)\le\liminf_j\mathcal L^1\{s:\dist(\gamma_j(s),K)>h_j\}\le\liminf_j d_j.
-\]
-Pure unrectifiability gives $\HH^1(\gamma([0,L]\setminus U))=0$, while $\HH^1(\gamma(U))\le\mathcal L^1(U)$ since $\gamma$ is $1$-Lipschitz. Orthogonal projection of the path onto the line through $u,v$ covers $[u,v]$. Hence
-\[
- |u-v|\le\HH^1(\gamma([0,L]))\le\mathcal L^1(U)\le\liminf_j d_j\le |u-v|-\epsilon,
-\]
-a contradiction. \hfill$\square$
-
-\textbf{Finite-valued approximation.} Return to the chosen $K,x$. Given $\epsilon>0$, use Section 1 with $A=\HH^1(K)+1$ to choose a cover as above with $h$ small enough for error $\le\epsilon$. For $v_i\in V_i$ put $d_i=d_{\mathcal V}(x,v_i)$ and set
-\[
- f(z)=\min_i\{d_i+\dist(z,V_i)\}\qquad(z\in\R^2).
-\]
-This map is $1$-Lipschitz and equals $d_i$ on $V_i$ since $d_i\le d_j+\dist(V_j,V_i)$. Thus $f(K)$ is finite, $f(x)=0$ and $|z-x|-\epsilon\le f(z)\le|z-x|$ on $K$.
-
-\textbf{Choosing a cut.} Take $y\in K\setminus\{x\}$ tending to $x$ and put $r=|x-y|/2$. Choose $f$ with $\epsilon=r/3$. For $t\in(0,r)\setminus f(K)$ the sets $\{f<t\}$ and $\{f>t\}$ split $K$ into compact parts containing $x$ and $y$, respectively. Their closest points $p_t,q_t$ satisfy
-\[
- 0<g_t=|p_t-q_t|\le2r,\qquad |p_t-x|<4r/3,\qquad f(p_t)<t<f(q_t).
-\]
-Apply the ball selection to $B(p_t,Mg_t)$, writing $B(p_i,Mg_i)$ for the selected balls. Each original ball contains the segment $[p_t,q_t]$, so the images of the fivefold enlargements cover almost all of $(0,r)$. Hence
-\[
- r\le 10M\sum_i g_i,\qquad
- \sum_i\eta(B(p_i,Mg_i))\le\eta(B(x,(4/3+2M)r))=o(r).
-\]
-For each $r$ some selected ratio $\eta(B(p_i,Mg_i))/g_i$ is at most $10M\eta(B(x,(4/3+2M)r))/r$, by summing with weights $g_i$. Since $g_i\le 2r$, this proves (2).
+The second bound holds also for singletons. Here $r$-separated allows equality.
 
 \newpage
-\hd{3 \quad The width saving of Wang and Zhao}
-Consider finitely many indexed compact sets $B_i$ of positive diameter, one distinguished and at least one ordinary. They may overlap. Blocks are distinguished by their indices even when their sets coincide. Suppose each ordinary $i$ has diametral endpoints $p_i,q_i$ with points $p_i',q_i'$ in other members, indexed by $\alpha_i,\beta_i$, such that
+\hd{2 \quad Gaussian width on the compact set}
+On any finite-dimensional real subspace take $f(v)=\sqrt{\pi/2}\langle G,v\rangle$ for a standard Gaussian vector $G$. Its density factors in every orthonormal basis, so restriction to smaller subspaces preserves the law of the functional and $\mathbb E|f(v)|=|v|$, $\mathbb E|f(v)|^2=\pi|v|^2/2$. For finite nonempty $T$ put $W(T)=\mathbb E\osc_T f$ on its span. Extend by the supremum over finite subsets, with $W(\varnothing)=0$. Monotonicity on common spans gives consistency, and pairs give $W\ge D$.
+
+Let nonempty finite $T\subset K_0$ of diameter $\le R$ lie within distance $s\in(0,R]$ of nonempty compact $A\subset K_0$. Set $\rho_k=4^{-k}s$. For $k\ge1$ take maximal $\rho_k$-separated $T_k\subset T$, stopping at $T_k=T$. For $x\in T_k$ take a nearest point $p_k(x)$ in the preceding net, using $A$ first and putting $T_0=p_1(T_1)$. Then $|x-p_k(x)|\le\rho_{k-1}$. On the common finite span the oscillation increment is at most the oscillation of $f(x-p_k(x))$ on $T_k$. By Cauchy--Schwarz and $\#T_k\le 4R/\rho_k$,
+\[
+ W(T_k)-W(T_{k-1})\le\Big(2\sum_{x\in T_k}\mathbb E|f(x-p_k(x))|^2\Big)^{1/2}
+ \le 8\cdot2^{-k}\sqrt{\pi Rs}.
+\]
+Summing yields $W(T)\le W(A)+8\sqrt{\pi Rs}$ (Wang--Zhao, Lemma 3.7). Taking a singleton in $T$ for $A$ and $R=s=D(T)>0$ gives $W\le CD$ on $K_0$, $C=8\sqrt\pi$. Taking $R=D(K_0)$ gives $W(A_s)\to W(A)$ for neighbourhoods relative to $K_0$.
+
+Apply Section 1 in $K_0$ with $w=W$. Remove $O_{W,1/m,h_m}$ for each $m\ge1$, taking $h_m$ so small that the total mass removed is below $\mu(K_0)/2$. Take a positive-mass compact subset of what remains and let $K$ be the support of its restricted measure. Then $K$ has no isolated points and $\HH_W(F)\le(1+o(1))W(F)$ uniformly for compact $F\subset K$ as $D(F)\to0$.
+
+\hd{3 \quad Cuts by shortest chains}
+Fix $M>2$ and put $\eta=\mu|_{H\setminus K}$. Choose $x\in K$ with $\eta(B(x,s))=o(s)$. Indeed, for $\epsilon>0$ apply ball selection to $B(z,s)$ with $z\in K$, $s<h$ and $\eta(B(z,s))>\epsilon s$. The fivefold balls have total diameter at most $10\eta(\{\dist(\cdot,K)<h\})/\epsilon\to0$. Thus the centres with arbitrarily small such radii are $\HH^1$-null. Take $\epsilon=1/m$.
+
+For $y\in K\setminus\{x\}$ set $r=|x-y|/2$. Consider all ordered pairs $p,q$ realizing the gap of any partition of $K$ into two nonempty compact sets, with $|p-x|<r$ and $g=|p-q|\le2r$. Select disjoint $B(p_i,Mg_i)$ from these $B(p,Mg)$ as in Section 1. Each such pair lies in a common fivefold enlargement since $M>1$. We claim
+\[
+  r\le 10M\sum_i g_i.
+\]
+Assume the reverse strict inequality. For $h>0$ take a finite compact cover of $K$ inside $K$ of mesh $<h$ and total diameter at most $\mu(K)+1$ by Section 1 with $w=D$. Allow a step between points of $K$ if both lie in one cover member or in one of the selected fivefold balls.
+
+\textbf{Reachability.} A finite chain from $x$ can reach $K\setminus B(x,r)$. Otherwise the reachable set and its complement are nonempty compact sets, since each is a union of members of the finite cover. Their gap is at most $2r$ by $x,y$. A closest pair, ordered with the reachable point first, therefore lies in a common fivefold ball, a contradiction.
+
+\textbf{Length bound.} Choose such a chain with the fewest steps. Assign to each step a cover member or fivefold ball allowing it. No set can be used twice, since the two steps and all intervening steps could be replaced by one. Thus cover steps have total length at most $\mu(K)+1$ and ball steps have total length at most $10M\sum_i g_i<r$.
+
+Join successive vertices by segments at unit speed, waiting at the end on a common interval $[0,T_*]$ with $T_*=\mu(K)+1+r$. All paths lie in the compact image of $K^2\times[0,1]$ under $(b,c,t)\mapsto(1-t)b+tc$. For $h\downarrow0$ take a uniformly convergent subsequence by diagonal extraction at rational times and the common Lipschitz bound. Its $1$-Lipschitz limit $\gamma$ ends at distance at least $r$ from $x$. Along this subsequence each time in $U=\{t:\gamma(t)\notin K\}$ eventually lies on a ball step, since cover steps stay within $h$ of $K$. Fatou's lemma and pure unrectifiability give
+\[
+ r\le\HH^1(\gamma([0,T_*]))=\HH^1(\gamma(U))\le\mathcal L^1(U)\le10M\sum_i g_i<r,
+\]
+where the first inequality follows by applying the distance to $x$ along the path. This proves the claim.
+
+\newpage
+\textbf{Choosing a cut.} The selected balls have total $\eta$-mass at most $\eta(B(x,(1+2M)r))=o(r)$. Since $\sum_i g_i\ge r/(10M)$, we may choose a cut with $\eta(B(p_i,Mg_i))/g_i\le 10M\eta(B(x,(1+2M)r))/r$. Letting $y\to x$ gives compact partitions $K=K^0\mathbin{\dot\cup}K^1$ and $p\in K^0,q\in K^1$ with
+\begin{equation}
+ g=|p-q|=\dist(K^0,K^1)\to0,\qquad \eta(B(p,Mg))=o(g).
+\end{equation}
+
+\hd{4 \quad The width saving of Wang and Zhao}
+Consider finitely many indexed compact sets $B_i\subset K_0$ of positive diameter, one distinguished and at least one ordinary. They may overlap. Blocks are distinguished by their indices even when their sets coincide. Suppose each ordinary $i$ has diametral endpoints $p_i,q_i$ with points $p_i',q_i'$ in other members, indexed by $\alpha_i,\beta_i$, such that
 \[
  |p_i-p_i'|+|q_i-q_i'|\le(1-\delta)D(B_i),\qquad 0<\delta<1.
 \]
@@ -122,13 +106,13 @@ Draw the two arrows $i\to\alpha_i,i\to\beta_i$ for each ordinary $i$. Choose a s
 \end{equation}
 
 To prove (3), colour $\bigcup_{i\in I} B_i$ black and white, using both colours. Let $m$ count mixed members in $I$, $b$ count opposite-colour pairs $p_i,q_i$ in $S$, and $e$ count colour changes along the two arrows per $i\in S$ joining endpoints to their primed points. We claim $2m-b+e\ge2$.
-As $b\le m$, only $m=b\le1$ remains. Then $B_z$ is monochromatic, say white. Let $T\subset S$ consist of all-black members. If $T$ is nonempty and proper, its two or more outside neighbours are mixed or receive a colour change, so $m+e\ge2$. If $T=S$, the arrows into $z$ give $e\ge2$. If $T$ is empty, the unique mixed member has a black endpoint pointing to white, so $e\ge1$.
+As $b\le m$, only $m=b\le1$ remains. Then $B_z$ is monochromatic, say white. Let $T\subset S$ consist of all-black members. If $T$ is nonempty and proper, its two or more outside neighbours are mixed or receive a colour change, so $m+e\ge2$. If $T=S$, the arrows into $z$ give $e\ge2$. If $T$ is empty, some member is mixed since black occurs. The unique mixed member has a black endpoint pointing to white, so $e\ge1$.
 
-Cut $\bigcup_{i\in I} B_i$ by half-planes. Integrate $2(m-1)\ge b-e$ over thresholds between the extreme projections, then against $\tfrac12 d\theta$. Mixed indicators yield widths and colour changes yield distances. The same $I$ works for all cuts, so
+Choose finite subsets $F_i\subset B_i$ containing all specified points in their assigned blocks, including the primed points at the targets. Require all $F_i$ nonempty. The same colour argument applies to the $F_i$. Cut by $f\le t$ and $f>t$ for the common Gaussian functional of Section 2. Integrate $2(m-1)\ge b-e$ over thresholds between the extreme values, then take expectation. Mixed indicators give widths and colour changes give distances. We obtain first for the $F_i$ and then for the $B_i$
 \[
- 2\Delta\ge\sum_{i\in S}\big(D(B_i)-|p_i-p_i'|-|q_i-q_i'|\big),
+ 2\Delta\ge\sum_{i\in S}\big(D(B_i)-|p_i-p_i'|-|q_i-q_i'|\big).
 \]
-proving (3).
+Indeed, any finite subset of the union can be included in $\bigcup F_i$, while $W(F_i)\le W(B_i)$. Taking the supremum for the union proves (3).
 
 \textbf{Successive mergers.} Whenever the hypothesis holds, replace the members of $I$ by their union, retaining the distinguished mark if present. For any current member $B$ write
 \[
@@ -144,17 +128,16 @@ For a parent $P$ formed by merging the blocks indexed by $I$, the exact identiti
  e(P)=\Delta+\sum_{i\in I}e(B_i),\qquad
  W(P)-W(B_z)=\sum_{i\in S}W(B_i)-\Delta\le (L-1)\Delta
 \]
-by (3). Thus $e\ge0$ by induction. Follow the child $B_z$ at each merger from a block back to a leaf. The savings $\Delta$ along this path sum to at most the total $e$ of the block. Adding the width inequalities along the path proves (4). The child $B_z$ need not carry the mark.
+by (3). Now $e(P)\ge e(B_z)+\Delta$ by induction, so $W(P)\le m(P)+(L-1)e(P)$ follows from (4) for $B_z$. This child need not carry the mark.
 
-Each merger reduces the block count. Unless only one block remains, some ordinary $B$ at termination satisfies $\dist(p,U)+\dist(q,U)>(1-\delta)D(B)$ for every diametral pair in $B$, where $U$ is the union of the other blocks. Indeed both distances are attained.
-
-\hd{4 \quad Localizing the cover}
+Each merger reduces the block count. Unless only one block remains, at termination some ordinary $B$ satisfies $\dist(p,U)+\dist(q,U)>(1-\delta)D(B)$ for every diametral pair in $B$, where $U$ is the union of the others. Indeed both distances are attained.
+\newpage
+\hd{5 \quad Localizing the cover}
 Set $\delta=a/(1+4a)$. Choose $R$ large and then $0<t<1/2$ small so that
 \[
  (1+4a)(R-2)>(1+a)(1+t)(R+1),\qquad 4CLt<1.
 \]
-\newpage
-Use (2) with $M=R+1$, discarding finitely many gaps so $2(R+1)g<r_0$ and $g<t^2$. For some $s\in[2g,Rg]$ and one colour $K^\sigma$, the part of that colour in the shell $||z-p|-s|<t^2g$ has diameter at most $2tg$. Otherwise each $s$ gives four disjoint balls of radius $tg$ about points of $K$, two per colour since $2t<1$. These lie in the shell of half-width $t(1+t)g$. Each point contributes over an interval of length at most $2t(1+t)g$. Integration in $s$ and (1) give
+Use (2) with $M=R+1$, discarding finitely many gaps so $2(R+1)g<r_0$ and $g<t^2$. For some $s\in[2g,Rg]$ and one colour $K^\sigma$, the part of that colour in the shell $||z-p|-s|<t^2g$ has diameter at most $2tg$. Otherwise each $s$ gives four disjoint balls of radius $tg$ about points of $K$, two per colour since $2t<1$. These lie in the shell of half-width $t(1+t)g$. Each point contributes over an interval of length at most $2t(1+t)g$. Integrating the shell mass in $s$ and using (1) gives
 \[
  4(1+4a)tg^2(R-2)\le 2t(1+t)g\,\mu(B(p,(R+1)g))
  \le 4t(1+t)(1+a)(R+1)g^2,
@@ -165,32 +148,26 @@ Take $A_0=X\cap\overline B(z,2tg)$ with $z$ in the thin shell in $X$ if possible
 \begin{equation}
  B(x,t^2g)\cap K\subset X\qquad(x\in X\setminus A_0).
 \end{equation}
-\hd{5 \quad Controlling the mass outside the compact set}
+\hd{6 \quad Controlling the mass outside the compact set}
 By the finite cover construction in Section 1, cover $X$ by compact $A_1,\ldots,A_N\subset X$ of positive diameter $<g^2$ with total width at most $\HH_W(X)+g^2$. Put $d_*=\min_{1\le i\le N}D(A_i)$.
 
-For $x\in X\setminus A_0$ take the supremum $s_x$ of radii $u\in[d_*,t^2g]$ with $\eta(B(x,u))>au$, omitting centres with no such radius. By monotonicity $as_x\le\eta(B(x,s_x))\le\eta(B(p,Mg))=o(g)$, even if the supremum is not attained. Select disjoint $B(y,s_y)$ so every retained $x$ has $|x-y|<3s_y$ and $s_x\le2s_y$ for some selected $y$ (the usual dyadic ball selection). There are finitely many by $s_y\ge d_*$. Add the sets $A_y=X\cap\overline B(y,3s_y)$ to the ordinary cover. For small $g$, $s_y<3s_y<t^2g$, hence $\eta(B(y,3s_y))\le3as_y$. Using (1), (5) and disjointness of the original balls gives
+For $x\in X\setminus A_0$ take the supremum $s_x$ of radii $u\in[d_*,t^2g]$ with $\eta(B(x,u))>au$, omitting centres with no such radius. By monotonicity $as_x\le\eta(B(x,s_x))\le\eta(B(p,Mg))=o(g)$, even if the supremum is not attained. Select disjoint $B(y,s_y)$ so every retained $x$ has $|x-y|<3s_y$ and $s_x\le2s_y$ for some selected $y$ (the usual dyadic ball selection). There are finitely many by compactness of $X$ and $s_y\ge d_*$. Add the sets $A_y=X\cap\overline B(y,3s_y)$ to the ordinary cover. For small $g$, $s_y<3s_y<t^2g$, hence $\eta(B(y,3s_y))\le3as_y$. Using (1), (5) and disjointness of the original balls gives
 \[
  (1+a)D(A_y)\ge\mu(A_y)\ge 3(1+3a)s_y,\qquad
  \sum_y W(A_y)\le(6C/a)\eta(B(p,Mg))=o(g).
 \]
 Thus each retained $x$ belongs to an added set of diameter $>2s_y\ge s_x$.
 
-\hd{6 \quad Why the mergers stop}
-Start the mergers with the ordinary sets $A_1,\ldots,A_n$ just constructed and the distinguished $A_0$. Write $H=\HH_W(X)\le C\mu(X)=O(g)$ and $T=\sum_{i=1}^n W(A_i)\le H+o(g)$. The largest ordinary leaf width is $o(g)$. By (1) choose $\epsilon_g\to0$, $\epsilon_g\ge0$, such that $\HH_W(F)\le(1+\epsilon_g)W(F)$ for every compact $F\subset X$, since $D(X)\le2Rg$.
+\hd{7 \quad Why the mergers stop}
+Start the mergers with the ordinary sets $A_1,\ldots,A_n$ just constructed and the distinguished $A_0$. Write $H_X=\HH_W(X)\le C\mu(X)=O(g)$ and $T=\sum_{i=1}^n W(A_i)\le H_X+o(g)$. The largest ordinary leaf width is $o(g)$. By Section 2 choose $\epsilon_g\to0$, $\epsilon_g\ge0$, such that $\HH_W(F)\le(1+\epsilon_g)W(F)$ for every compact $F\subset X$, since $D(X)\le2Rg$.
 
-At any stage let $\mathcal P$ be the current family and $B_0$ its marked block. In the initial ordinary cover replace the leaves of \emph{all ordinary blocks at once} by their unions, keeping the ordinary leaves of $B_0$. This still covers $X$, as does $\mathcal P$ itself. Subadditivity gives
+Consider any terminal block $B$. In the initial ordinary cover remove its ordinary leaves and insert $B$, still covering $X$. By subadditivity of $\HH_W$ and the uniform estimate on compact subsets of $X$
 \[
- \frac H{1+\epsilon_g}\le T-\sum_{B\in\mathcal P\setminus\{B_0\}} e(B),\qquad
- \frac H{1+\epsilon_g}\le T+W(A_0)-\sum_{B\in\mathcal P}e(B).
+ H_X/(1+\epsilon_g)\le T-e(B)+\mathbf 1_{\{B\ \mathrm{marked}\}}W(A_0).
 \]
-As $H=O(g)$ and $T\le H+o(g)$, we obtain uniformly over all stages
-\begin{equation}
- 0\le\sum_{B\in\mathcal P\setminus\{B_0\}}e(B)=o(g),\qquad
- e(B_0)\le W(A_0)+o(g).
-\end{equation}
-Thus (4) gives $W(B_0)\le L W(A_0)+o(g)\le4CLtg+o(g)<g$, and every ordinary block has width $o(g)<t^2g$. A single block would contain $X$ with $D(X)>g$. Hence the process stops with an ordinary $B$ and diametral endpoints $p',q'$ whose distances to the union $U$ of the others sum to more than $(1-\delta)D$, where $D=D(B)$.
+Thus $e(B)=o(g)$ uniformly for ordinary blocks, and $e(B)\le W(A_0)+o(g)$ for the marked block. By (4) ordinary widths are $o(g)<t^2g$ and the marked width is at most $LW(A_0)+o(g)\le4CLtg+o(g)<g$. A single block would contain $X$ with $D(X)>g$. Thus there is an ordinary $B$ with diametral endpoints $p',q'$ whose distances to the union $U$ of the other blocks sum to more than $(1-\delta)D$, where $D=D(B)$.
 
-Although the blocks can overlap, every initial set containing $x\in B\setminus U$ belongs to $B$ and $x\notin A_0$. For such $x$ we have $\eta(B(x,D))\le aD$. Indeed, all leaves have diameter $\ge d_*$. If the bound failed, $d_*\le D<t^2g$ would give $s_x\ge D$ and an added set containing $x$ of diameter $>D$, impossible inside $B$.
+Although the blocks can overlap, every initial set containing $x\in B\setminus U$ belongs to $B$ and $x\notin A_0$. For such $x$ we have $\eta(B(x,D))\le aD$. Indeed, every leaf of this ordinary block has diameter $\ge d_*$. If the bound failed, $d_*\le D<t^2g$ would give $s_x\ge D$ and an added set containing $x$ of diameter $>D$, impossible inside $B$.
 
 Let $u_0=\dist(p',U)$ and $v_0=\dist(q',U)$. Put $u=\min(u_0,D)$ and $v=\min(v_0,D-u)$. Then $(1-\delta)D<u+v=\min(u_0+v_0,D)\le D$. The corresponding open balls are disjoint and avoid $U$. Every positive-radius centre is in $B\setminus U$, so (5) puts all their $K$-mass in $B$. The loss per ball is at most $aD$, including zero radii. By (1) we conclude
 \[

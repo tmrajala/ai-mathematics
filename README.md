@@ -33,13 +33,13 @@ I direct these investigations with assistance from OpenAI’s ChatGPT 6.3 Astra,
    [Proof guide](https://tmrajala.github.io/ai-mathematics/curvature-dimension.html) · [PDF](curvature-dimension.pdf) · [LaTeX](curvature-dimension.tex)  
    Tapio Rajala proposed the questions, guided the investigation and contributed to the presentation. OpenAI ChatGPT 6.3 Astra developed the proof arguments and drafted the manuscript. Independent human verification is pending.
 
-6. **Note 06 · Finite covers and successive mergers** · v0.1 · 30 December 2026 · 4 pages  
+6. **Note 06 · Finite covers and successive mergers** · v0.2 · 30 December 2026 · 4 pages  
    [Proof guide](https://tmrajala.github.io/ai-mathematics/besicovitch.html) · [PDF](besicovitch.pdf) · [LaTeX](besicovitch.tex)  
-   A shorter planar proof of [Wang and Zhao’s theorem](https://arxiv.org/abs/2612.46731v1) on the Besicovitch 1/2 problem. Human verification is pending.
+   A proof of [Wang and Zhao’s theorem](https://arxiv.org/abs/2612.46731v1) on the Besicovitch 1/2 problem in real and complex Hilbert spaces using shortest chains and successive mergers. Human verification is pending. [Earlier planar proof (v0.1)](https://github.com/tmrajala/ai-mathematics/blob/a3c182ec131341cee8a2523d12838a056c11b898/besicovitch.pdf).
 
 ## Reading routes
 
-- Note 06 is independent of Notes 01–05. The graph approximation lemma is on page 2.
+- Note 06 is independent of Notes 01–05. Page 2 introduces Gaussian width and the shortest-chain argument. Page 4 estimates a single terminal block.
 
 - Note 05 is independent of the extension notes. For entropic tensorization, read Sections 1 and 10.
 
